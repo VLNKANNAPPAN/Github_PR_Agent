@@ -1,0 +1,11 @@
+diff --git a/app/service.py b/app/service.py
+--- a/app/service.py
++++ b/app/service.py
+@@ -1,6 +1,6 @@
+-def collect(event, events=[]):
++def collect(event, events=None):
+     """Start a fresh list whenever the caller does not supply one."""
+     if events is None:
+         events = []
+     events.append(event)
+     return events

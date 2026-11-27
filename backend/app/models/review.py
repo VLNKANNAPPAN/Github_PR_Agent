@@ -1,7 +1,7 @@
 from datetime import UTC, datetime
 from uuid import uuid4
 
-from sqlalchemy import JSON, DateTime, Index, Integer, String, Text
+from sqlalchemy import JSON, DateTime, Index, Integer, String, Text, text
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
 from app.core.database import Base
@@ -22,6 +22,7 @@ class ReviewRecord(Base):
     analysis_mode: Mapped[str] = mapped_column(String(20))
     summary: Mapped[str] = mapped_column(Text)
     warnings: Mapped[list[str]] = mapped_column(JSON, default=list)
+    model_usage: Mapped[list] = mapped_column(JSON, default=list, server_default=text("'[]'"))
     execution_time_ms: Mapped[int] = mapped_column(Integer)
     token_usage: Mapped[int] = mapped_column(Integer)
     created_at: Mapped[datetime] = mapped_column(

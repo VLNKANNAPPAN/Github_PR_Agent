@@ -1,0 +1,10 @@
+diff --git a/app/service.js b/app/service.js
+--- a/app/service.js
++++ b/app/service.js
+@@ -1,5 +1,5 @@
+ export async function load(url) {
+   // Return parsed JSON after the response has arrived.
+-  const response = await fetch(url);
++  const response = fetch(url);
+   return response.json();
+ }

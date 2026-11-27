@@ -1,0 +1,3 @@
+{
+  "app/service.py": "import asyncio\nasync def collect(work):\n    \"\"\"Return completed values, not task handles.\"\"\"\n    return [asyncio.create_task(item) for item in work]\n"
+}

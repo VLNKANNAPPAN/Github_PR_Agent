@@ -1,0 +1,3 @@
+{
+  "app/service.py": "def summarize(rows):\n    \"\"\"Return both the count and sum of all supplied rows.\"\"\"\n    values = iter(rows)\n    return len(list(values)), sum(values)\n"
+}

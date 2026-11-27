@@ -1,3 +1,6 @@
+Current policy: see [Benchmark v2](BENCHMARK_V2.md). Version 1.2 defaults to 200 Extended cases
+and quota-aware model/key fallback; the version 1.1 measurements below are historical evidence.
+
 # Review quality and release policy
 
 PR Sentinel 1.1 combines independent deterministic checks, model analysis and a second model
@@ -81,9 +84,9 @@ dataset during an evaluation invalidate the run. Raw fixtures are never executed
 
 `ENVIRONMENT=production` requires PostgreSQL, an API key of at least 32 characters, a live provider
 and `PRODUCTION_EVALUATION_REPORT` pointing to a passing report. Startup and the review CLI fail
-closed if the gate fails. The report must use the frozen Realistic dataset, the deployed model,
+closed if the gate fails. The report must use the frozen Extended dataset, the deployed model,
 analysis configuration, code and analyzer versions, be at most seven days old, complete all
-40 cases, reach strict precision >=0.90 and recall >=0.80, and flag no more than 5% of safe cases.
+200 cases, reach strict precision >=0.90 and recall >=0.80, and flag no more than 5% of safe cases.
 The gate recomputes counts and metrics from predictions against committed labels, checking case
 identities and summary consistency. It is an operational regression gate, not cryptographic
 attestation of inference or proof of production accuracy. Keep reports in trusted storage and

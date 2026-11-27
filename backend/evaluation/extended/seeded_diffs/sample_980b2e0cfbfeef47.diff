@@ -1,0 +1,10 @@
+diff --git a/app/service.ts b/app/service.ts
+--- a/app/service.ts
++++ b/app/service.ts
+@@ -1,5 +1,5 @@
+ type Role = "admin" | "viewer";
+ export function allowed(role: Role): boolean {
+   // Only administrators can manage records.
+-  return role !== "admin";
++  return role === "admin";
+ }

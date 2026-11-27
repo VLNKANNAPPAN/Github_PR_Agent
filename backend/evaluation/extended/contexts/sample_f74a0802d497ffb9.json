@@ -1,0 +1,4 @@
+{
+  "app/service.py": "from app.policy import Account\ndef identifier(value):\n    \"\"\"Return the persisted account identifier.\"\"\"\n    account = Account(value)\n    return account.account_id\n",
+  "app/policy.py": "from dataclasses import dataclass\n\n@dataclass\nclass Account:\n    account_id: int\n"
+}

@@ -32,6 +32,8 @@ def configuration_fingerprint(settings: Settings) -> str:
         "llm_provider",
         "provider_model",
         "groq_reasoning_effort",
+        "groq_fallback_model",
+        "groq_enable_model_fallback",
         "max_tool_iterations",
         "max_tool_calls",
         "max_token_budget",
@@ -46,6 +48,10 @@ def configuration_fingerprint(settings: Settings) -> str:
         "tool_timeout_seconds",
     )
     payload = {field: getattr(settings, field) for field in fields}
+    payload["groq_primary_key_configured"] = bool(settings.groq_api_key.get_secret_value())
+    payload["groq_fallback_key_configured"] = bool(
+        settings.groq_api_key_fallback.get_secret_value()
+    )
     return hashlib.sha256(json.dumps(payload, sort_keys=True).encode()).hexdigest()
 
 
@@ -57,6 +63,10 @@ def pipeline_fingerprint() -> str:
         root / "utils/redaction.py",
         root / "schemas/finding.py",
         root / "core/config.py",
+        root / "schemas/provider.py",
+        root / "schemas/evaluation.py",
+        root / "services/evaluation_service.py",
+        root / "core/quality.py",
     ]
     for path in sorted(paths):
         digest.update(path.relative_to(root).as_posix().encode())
@@ -152,6 +162,7 @@ async def run_evaluation(
     provider: str | None = None,
     tolerance: int = 2,
     progress=None,
+    resume_cases: dict[str, CaseResult] | None = None,
 ) -> EvaluationReport:
     cases, digest = load_dataset(root)
     pipeline_digest = pipeline_fingerprint()
@@ -163,6 +174,16 @@ async def run_evaluation(
     detection_totals = [0, 0, 0]
     severity_correct = detection_matches = 0
     negative_with_findings = 0
+    resume_cases = resume_cases or {}
+    labels = {case.id: case.expected for case in cases}
+    if any(
+        key not in labels or value.case_id != key or value.expected != labels[key]
+        for key, value in resume_cases.items()
+    ):
+        raise ValueError("Checkpoint cases or labels do not match the selected dataset")
+    slices = {name: {} for name in ("model", "language", "family", "split")}
+    model_tokens = {}
+    resumed = 0
     for index, case in enumerate(cases, 1):
         diff = (root / "seeded_diffs" / case.diff_file).read_text(encoding="utf-8")
         agent = ReviewAgent(client, settings)
@@ -170,30 +191,24 @@ async def run_evaluation(
         predictions: list[Finding] = []
         warnings = []
         status = "completed"
+        previous = resume_cases.get(case.id)
+        model_usage = []
+        evaluated_at = datetime.now(UTC)
+        execution_time_ms = None
         try:
-            parsed = parse_diff(diff, settings.max_files)
-            redactor = Redactor(diff)
-            context = (
-                json.loads((root / "contexts" / case.context_file).read_text(encoding="utf-8"))
-                if case.context_file
-                else {}
-            )
-            result = await agent.run(
-                parsed,
-                {"repository": "evaluation/seeded", "case_id": f"case-{index:02d}"},
-                redactor,
-                registry=ToolRegistry(
-                    parsed,
-                    settings,
-                    redactor,
-                    ContextRetriever(
-                        parsed, redactor, max_file_bytes=settings.max_file_bytes, contents=context
-                    ),
-                ),
-            )
-            predictions, warnings = result.findings, result.warnings
-            if not result.complete:
-                status = "failed"
+            if previous and previous.status == "completed":
+                predictions = previous.findings
+                warnings = previous.warnings
+                agent.token_usage = previous.token_usage
+                model_usage = previous.model_usage
+                evaluated_at = previous.evaluated_at
+                execution_time_ms = previous.execution_time_ms
+                resumed += 1
+            else:
+                result = await _evaluate_case(case, index, root, diff, agent, settings)
+                predictions, warnings = result.findings, result.warnings
+                if not result.complete:
+                    status = "failed"
         except AgentError as exc:
             status = "failed"
             code = (
@@ -202,6 +217,8 @@ async def run_evaluation(
                 else "validation_or_budget"
             )
             warnings = [f"Evaluation case stopped: {code}. Coverage is incomplete."]
+        if not model_usage:
+            model_usage = agent.model_usage
         expected_indices, prediction_indices = match_findings(case.expected, predictions, tolerance)
         detection_expected, detection_predictions = match_findings(
             case.expected, predictions, tolerance, require_severity=False
@@ -212,7 +229,6 @@ async def run_evaluation(
             detection_totals[1] + len(predictions) - detected,
             detection_totals[2] + len(case.expected) - detected,
         ]
-        # A second maximum matching restricted to exact severities measures agreement separately.
         severity_correct += len(expected_indices)
         detection_matches += detected
         tp, fp, fn = (
@@ -221,6 +237,20 @@ async def run_evaluation(
             len(case.expected) - len(expected_indices),
         )
         totals = [totals[0] + tp, totals[1] + fp, totals[2] + fn]
+        used = set()
+        for event in model_usage:
+            if event.status == "succeeded":
+                used.add(event.model)
+                model_tokens[event.model] = model_tokens.get(event.model, 0) + event.token_usage
+        for dimension, group in (
+            ("model", "+".join(sorted(used)) or "unavailable"),
+            ("language", case.language),
+            ("family", case.family),
+            ("split", case.split),
+        ):
+            if group:
+                prior = slices[dimension].get(group, [0, 0, 0])
+                slices[dimension][group] = [a + b for a, b in zip(prior, (tp, fp, fn), strict=True)]
         if not case.expected:
             harmless_fp += fp
             negative_with_findings += bool(predictions)
@@ -247,9 +277,20 @@ async def run_evaluation(
                 expected=case.expected,
                 matched_expected_indices=sorted(expected_indices),
                 matched_prediction_indices=sorted(prediction_indices),
-                execution_time_ms=int((perf_counter() - started) * 1000),
+                execution_time_ms=execution_time_ms
+                if execution_time_ms is not None
+                else int((perf_counter() - started) * 1000),
                 token_usage=agent.token_usage,
                 warnings=warnings,
+                model_usage=model_usage,
+                evaluated_at=evaluated_at,
+                attempt_count=previous.attempt_count + (previous.status != "completed")
+                if previous
+                else 1,
+                family=case.family,
+                language=case.language,
+                scenario_id=case.scenario_id,
+                split=case.split,
             )
         )
         if progress is not None:
@@ -264,6 +305,7 @@ async def run_evaluation(
             result.warnings.append(
                 "Evaluation invalidated: code, configuration or dataset changed during the run."
             )
+    models = sorted(model_tokens)
     return EvaluationReport(
         summary=EvaluationSummary(
             **metrics(*totals).model_dump(),
@@ -271,7 +313,9 @@ async def run_evaluation(
             completed_cases=sum(result.status == "completed" for result in results),
             failed_cases=sum(result.status == "failed" for result in results),
             provider=provider or settings.llm_provider,
-            model=settings.provider_model if provider != "mock" else None,
+            model=(models[0] if len(models) == 1 else "mixed")
+            if models
+            else (settings.provider_model if provider != "mock" else None),
             generated_at=datetime.now(UTC),
             dataset_sha256=digest,
             line_tolerance=tolerance,
@@ -290,8 +334,41 @@ async def run_evaluation(
             negative_cases_with_findings=negative_with_findings,
             pipeline_sha256=pipeline_digest,
             configuration_sha256=configuration_digest,
+            dataset_name=root.name,
+            models_used=models,
+            model_token_usage=model_tokens,
+            metrics_by_model={key: metrics(*counts) for key, counts in slices["model"].items()},
+            metrics_by_language={
+                key: metrics(*counts) for key, counts in slices["language"].items()
+            },
+            metrics_by_family={key: metrics(*counts) for key, counts in slices["family"].items()},
+            metrics_by_split={key: metrics(*counts) for key, counts in slices["split"].items()},
+            resumed_cases=resumed,
         ),
         cases=results,
+    )
+
+
+async def _evaluate_case(case, index, root, diff, agent, settings):
+    parsed = parse_diff(diff, settings.max_files)
+    redactor = Redactor(diff)
+    context = (
+        json.loads((root / "contexts" / case.context_file).read_text(encoding="utf-8"))
+        if case.context_file
+        else {}
+    )
+    return await agent.run(
+        parsed,
+        {"repository": "evaluation/seeded", "case_id": f"case-{index:02d}"},
+        redactor,
+        registry=ToolRegistry(
+            parsed,
+            settings,
+            redactor,
+            ContextRetriever(
+                parsed, redactor, max_file_bytes=settings.max_file_bytes, contents=context
+            ),
+        ),
     )
 
 
@@ -330,6 +407,21 @@ def save_report(report: EvaluationReport, path: Path) -> None:
         f"{case.metrics.false_positives} | {case.metrics.false_negatives} | {case.token_usage} |"
         for case in report.cases
     )
+    breakdown = ""
+    for dimension, values in (
+        ("Model combinations", summary.metrics_by_model),
+        ("Languages", summary.metrics_by_language),
+        ("Evaluation splits", summary.metrics_by_split),
+    ):
+        if values:
+            breakdown += f"\n## {dimension}\n\n| Slice | TP | FP | FN | Precision | Recall | F1 |\n"
+            breakdown += "| --- | ---: | ---: | ---: | ---: | ---: | ---: |\n"
+            for key, value in sorted(values.items()):
+                breakdown += (
+                    f"| {key} | {value.true_positives} | {value.false_positives} | "
+                    f"{value.false_negatives} | {value.precision:.4f} | "
+                    f"{value.recall:.4f} | {value.f1:.4f} |\n"
+                )
     path.with_suffix(".md").write_text(
         f"# PR Sentinel evaluation\n\nProvider: {summary.provider}; "
         f"model: {summary.model or 'none'}\n\n"
@@ -348,6 +440,6 @@ def save_report(report: EvaluationReport, path: Path) -> None:
         "Authored regressions do not establish real-world accuracy. Offline runs measure "
         "deterministic tools only.\n\n"
         "| Case | Status | TP | FP | FN | Tokens |\n"
-        "| --- | --- | ---: | ---: | ---: | ---: |\n" + rows + "\n",
+        "| --- | --- | ---: | ---: | ---: | ---: |\n" + rows + "\n" + breakdown,
         encoding="utf-8",
     )

@@ -1,0 +1,3 @@
+{
+  "app/service.py": "def lookup(db, supplied):\n    \"\"\"Accept numeric account identifiers supplied as strings.\"\"\"\n    query = \"SELECT * FROM accounts WHERE id=\" + str(supplied)\n    return db.execute(query)\n"
+}

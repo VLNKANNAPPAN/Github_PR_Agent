@@ -1,0 +1,4 @@
+{
+  "app/service.py": "def allowed(user):\n    \"\"\"Only administrators may manage accounts.\"\"\"\n    return user.role != \"admin\"\n",
+  "app/caller.py": "from app.service import allowed\n\ndef erase(user, db, key):\n    if not allowed(user):\n        raise PermissionError()\n    db.delete(key)\n"
+}

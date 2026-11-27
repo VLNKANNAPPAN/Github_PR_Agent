@@ -1,0 +1,3 @@
+{
+  "app/service.py": "from threading import Lock\nLOCK = Lock()\ndef append_shared(items, value):\n    \"\"\"Serialize updates to a shared sequence using the process-wide lock.\"\"\"\n    with Lock():\n        index = len(items)\n        items.insert(index, value)\n"
+}

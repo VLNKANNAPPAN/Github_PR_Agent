@@ -1,0 +1,10 @@
+diff --git a/app/service.py b/app/service.py
+--- a/app/service.py
++++ b/app/service.py
+@@ -1,4 +1,6 @@
+ from urllib.parse import urlparse
+ def destination(url):
+     """Accept only relative redirect destinations."""
++    if urlparse(url).netloc:
++        raise ValueError("Relative destinations only")
+     return url

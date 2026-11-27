@@ -1,0 +1,3 @@
+{
+  "app/service.py": "def lookup(db, email):\n    \"\"\"Look up an externally supplied email without changing query structure.\"\"\"\n    return db.execute(\"SELECT * FROM users WHERE email=?\", (email,))\n"
+}

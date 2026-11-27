@@ -1,0 +1,12 @@
+diff --git a/app/service.py b/app/service.py
+--- a/app/service.py
++++ b/app/service.py
+@@ -1,8 +1,6 @@
+ from urllib.parse import urlparse
+ import requests
+ ALLOWED = {"reports.example.com"}
+ def fetch(url):
+     """Fetch reports only from an approved hostname."""
+-    if urlparse(url).hostname not in ALLOWED:
+-        raise ValueError("Unapproved hostname")
+     return requests.get(url, timeout=5).text

@@ -33,6 +33,13 @@ export function ReviewDetails() {
   const { data: review, loading, error, refresh } = useResource(loader);
   if (loading) return <Loading />;
   if (error || !review) return <ErrorState message={error} retry={refresh} />;
+  const models = [
+    ...new Set(
+      (review.model_usage || [])
+        .filter((event) => event.status === "succeeded")
+        .map((event) => event.model),
+    ),
+  ];
   return (
     <>
       <Link className="back-link" to="/reviews">
@@ -84,6 +91,9 @@ export function ReviewDetails() {
           Review summary
         </h2>
         <p>{review.summary}</p>
+        {models.length > 0 && (
+          <p className="subtle">Models used: {models.join(", ")}</p>
+        )}
       </section>
       {review.warnings.length > 0 && (
         <aside className="notice">

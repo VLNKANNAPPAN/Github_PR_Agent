@@ -1,0 +1,3 @@
+{
+  "app/service.py": "async def save(cache, key, value):\n    \"\"\"Persist the value before returning.\"\"\"\n    await cache.set(key, value)\n    return value\n"
+}

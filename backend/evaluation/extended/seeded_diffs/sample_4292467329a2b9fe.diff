@@ -1,0 +1,9 @@
+diff --git a/app/service.ts b/app/service.ts
+--- a/app/service.ts
++++ b/app/service.ts
+@@ -1,4 +1,4 @@
+ export function newestFirst(events: number[]): number[] {
+   // Return reverse order without modifying the caller's array.
+-  return events.reverse();
++  return [...events].reverse();
+ }

@@ -1,0 +1,9 @@
+diff --git a/app/service.ts b/app/service.ts
+--- a/app/service.ts
++++ b/app/service.ts
+@@ -1,4 +1,4 @@
+ export function accepts(value: unknown): boolean {
+   // Return false for null and all non-array inputs.
+-  return typeof value === "object" && value.includes("allowed");
++  return Array.isArray(value) && value.includes("allowed");
+ }

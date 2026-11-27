@@ -1,0 +1,3 @@
+{
+  "app/service.py": "def expired(now, deadline):\n    \"\"\"A job is expired at or after its exact deadline.\"\"\"\n    return now >= deadline\n"
+}

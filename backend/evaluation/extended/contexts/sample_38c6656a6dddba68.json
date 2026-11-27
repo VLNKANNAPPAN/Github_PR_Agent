@@ -1,0 +1,3 @@
+{
+  "app/service.py": "def reset(account_id, token_owner, new_password, db):\n    \"\"\"A reset token can change only the password of its bound account.\"\"\"\n    if account_id != token_owner:\n        raise PermissionError(\"Wrong account\")\n    db.reset(account_id, new_password)\n"
+}

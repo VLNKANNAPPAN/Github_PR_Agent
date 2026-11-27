@@ -1,0 +1,3 @@
+{
+  "app/service.py": "import hmac\ndef verify(expected, supplied):\n    \"\"\"Compare externally supplied signatures in constant time.\"\"\"\n    return expected == supplied\n"
+}

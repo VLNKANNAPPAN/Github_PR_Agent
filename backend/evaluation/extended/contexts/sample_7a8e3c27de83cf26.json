@@ -1,0 +1,3 @@
+{
+  "app/service.py": "import hmac\ndef sign(message, secret):\n    \"\"\"Sign with the caller's private deployment secret.\"\"\"\n    return hmac.digest(secret, message, \"sha256\")\n"
+}

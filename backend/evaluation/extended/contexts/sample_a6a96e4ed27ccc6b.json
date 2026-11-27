@@ -1,0 +1,3 @@
+{
+  "app/service.py": "def page(rows, offset, size):\n    \"\"\"Return up to size records starting at offset.\"\"\"\n    return rows[offset:offset + size]\n"
+}

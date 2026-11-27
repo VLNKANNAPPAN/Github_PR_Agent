@@ -1,0 +1,3 @@
+{
+  "app/service.py": "def total(rows):\n    \"\"\"Sum every row, including collections with multiple entries.\"\"\"\n    result = 0\n    for value in rows:\n        result += value\n        return result\n"
+}

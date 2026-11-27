@@ -1,0 +1,4 @@
+{
+  "app/service.py": "from app.policy import fetch_value\nasync def current(client):\n    \"\"\"Return the fetched value, not a coroutine.\"\"\"\n    return fetch_value(client)\n",
+  "app/policy.py": "async def fetch_value(client):\n    return await client.get()\n"
+}

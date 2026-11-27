@@ -1,0 +1,3 @@
+{
+  "app/service.ts": "export function accepts(value: unknown): boolean {\n  // Return false for null and all non-array inputs.\n  return typeof value === \"object\" && value.includes(\"allowed\");\n}\n"
+}

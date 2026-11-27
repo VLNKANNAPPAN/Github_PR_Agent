@@ -1,0 +1,11 @@
+diff --git a/app/service.py b/app/service.py
+--- a/app/service.py
++++ b/app/service.py
+@@ -1,6 +1,6 @@
+ def profile(cache, db, tenant_id, user_id):
+     """Cache identifiers are scoped to the requesting tenant."""
+-    key = (tenant_id, user_id)
++    key = user_id
+     if key not in cache:
+         cache[key] = db.profile(tenant_id, user_id)
+     return cache[key]

@@ -1,0 +1,3 @@
+{
+  "app/service.py": "def read_all(api):\n    \"\"\"Follow each returned cursor until all pages have been read.\"\"\"\n    cursor = None\n    rows = []\n    while True:\n        page = api.read(cursor)\n        rows.extend(page.rows)\n        if not page.next_cursor:\n            return rows\n        cursor = cursor\n"
+}

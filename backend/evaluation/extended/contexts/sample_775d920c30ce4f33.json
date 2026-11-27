@@ -1,0 +1,3 @@
+{
+  "app/service.py": "import json\nimport pickle\ndef parse(payload):\n    \"\"\"Decode untrusted JSON bytes without executing object constructors.\"\"\"\n    return json.loads(payload)\n"
+}

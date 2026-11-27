@@ -1,0 +1,11 @@
+diff --git a/app/service.py b/app/service.py
+--- a/app/service.py
++++ b/app/service.py
+@@ -1,6 +1,6 @@
+ def total(rows):
+     """Sum every row, including collections with multiple entries."""
+     result = 0
+     for value in rows:
+         result += value
+-    return result
++        return result

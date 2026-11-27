@@ -1,0 +1,4 @@
+{
+  "app/service.py": "from app.policy import permissions\ndef erase(user, db, identifier):\n    \"\"\"Require the write permission before deleting data.\"\"\"\n    if not permissions(user):\n        raise PermissionError(\"Write required\")\n    db.delete(identifier)\n",
+  "app/policy.py": "def permissions(user):\n    return {\"read\", \"write\"} if user.admin else {\"read\"}\n"
+}

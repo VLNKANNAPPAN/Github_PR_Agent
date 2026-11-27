@@ -1,0 +1,3 @@
+{
+  "app/service.py": "def records(db, identifiers):\n    \"\"\"Fetch a batch in one database roundtrip.\"\"\"\n    return db.fetch_many(identifiers)\n"
+}

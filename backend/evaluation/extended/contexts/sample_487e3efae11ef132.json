@@ -1,0 +1,3 @@
+{
+  "app/service.py": "from datetime import datetime, timezone\ndef due(deadline):\n    \"\"\"Compare against a timezone-aware UTC deadline.\"\"\"\n    return datetime.now() >= deadline\n"
+}

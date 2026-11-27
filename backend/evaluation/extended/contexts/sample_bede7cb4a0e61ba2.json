@@ -1,0 +1,3 @@
+{
+  "app/service.py": "from urllib.parse import urlparse\ndef destination(url):\n    \"\"\"Accept only relative redirect destinations.\"\"\"\n    if urlparse(url).netloc:\n        raise ValueError(\"Relative destinations only\")\n    return url\n"
+}

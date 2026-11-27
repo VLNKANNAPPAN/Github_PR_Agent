@@ -1,0 +1,3 @@
+{
+  "app/service.js": "export function merge(target, input) {\n  // input is parsed untrusted JSON and cannot modify target's prototype.\n  for (const key of Object.keys(input)) {\n    target[key] = input[key];\n  }\n  return target;\n}\n"
+}

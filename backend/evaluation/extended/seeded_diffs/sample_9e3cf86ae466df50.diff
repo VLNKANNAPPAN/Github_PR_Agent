@@ -1,0 +1,9 @@
+diff --git a/app/service.js b/app/service.js
+--- a/app/service.js
++++ b/app/service.js
+@@ -1,4 +1,4 @@
+ export function label(profile) {
+   // A missing profile must produce an empty label.
+-  return profile.name;
++  return profile?.name ?? "";
+ }

@@ -1,0 +1,3 @@
+{
+  "app/service.js": "export function timeout(options) {\n  // Zero is a valid explicit immediate timeout.\n  return options.timeoutMs ?? 5000;\n}\n"
+}

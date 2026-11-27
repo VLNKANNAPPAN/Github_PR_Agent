@@ -38,6 +38,7 @@ def serialize_review(record: ReviewRecord) -> Review:
         summary=record.summary,
         findings=findings,
         warnings=record.warnings,
+        model_usage=record.model_usage or [],
         execution_time_ms=record.execution_time_ms,
         token_usage=record.token_usage,
         created_at=record.created_at.replace(tzinfo=UTC)
@@ -119,6 +120,7 @@ class ReviewService:
                 record.warnings.append(f"Provider failure: {exc.__cause__.code}.")
         record.execution_time_ms = int((perf_counter() - start) * 1000)
         record.token_usage = agent.token_usage
+        record.model_usage = [event.model_dump(mode="json") for event in agent.model_usage]
         self.session.add(record)
         self.session.commit()
         logger.info(

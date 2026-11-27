@@ -1,0 +1,11 @@
+diff --git a/app/service.ts b/app/service.ts
+--- a/app/service.ts
++++ b/app/service.ts
+@@ -1,6 +1,6 @@
+ type Event = {kind: "created"; payload: string} | {kind: "deleted"; id: number};
+ export function label(event: Event): string {
+   // Created events have a payload; deleted events do not.
+-  if (event.kind === "created") return event.payload.toUpperCase();
++  if (event.kind === "deleted") return event.payload.toUpperCase();
+   return "";
+ }

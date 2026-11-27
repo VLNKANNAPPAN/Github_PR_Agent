@@ -14,7 +14,7 @@ from app.services.evaluation_service import (
 
 
 def release_errors(
-    report: EvaluationReport, settings: Settings, dataset_root: Path = DATASET_ROOT / "realistic"
+    report: EvaluationReport, settings: Settings, dataset_root: Path = DATASET_ROOT / "extended"
 ) -> list[str]:
     summary = report.summary
     errors = []
@@ -49,7 +49,34 @@ def release_errors(
         errors.append("Summary coverage or negative-case counts are inconsistent.")
     if summary.provider not in {"groq", "openai"} or summary.provider != settings.llm_provider:
         errors.append("A live evaluation from the configured provider is required.")
-    if summary.model != settings.provider_model:
+    if settings.llm_provider == "groq":
+        allowed = {settings.groq_model}
+        if settings.groq_enable_model_fallback:
+            allowed.add(settings.groq_fallback_model)
+        observed = {
+            event.model
+            for case in report.cases
+            for event in case.model_usage
+            if event.status == "succeeded"
+        }
+        expected_model = next(iter(observed)) if len(observed) == 1 else "mixed"
+        if (
+            not observed
+            or set(summary.models_used) != observed
+            or not observed <= allowed
+            or summary.model != expected_model
+        ):
+            errors.append("Model provenance does not match the configured routing policy.")
+        if any(
+            case.status == "completed"
+            and not any(
+                event.status == "succeeded" and event.phase == "output"
+                for event in case.model_usage
+            )
+            for case in report.cases
+        ):
+            errors.append("Completed Groq cases require actual output-stage model provenance.")
+    elif summary.model != settings.provider_model:
         errors.append("The evaluated model does not match the configured model.")
     if summary.dataset_sha256 != digest or summary.total_cases != len(cases):
         errors.append("The evaluation does not match the required regression dataset.")
@@ -63,14 +90,24 @@ def release_errors(
         errors.append("Strict precision must be at least 0.90.")
     if summary.recall < 0.8:
         errors.append("Strict recall must be at least 0.80.")
-    if summary.negative_cases < 20 or summary.total_cases - summary.negative_cases < 20:
-        errors.append("At least 20 positive and 20 negative cases are required.")
+    if summary.negative_cases < 100 or summary.total_cases - summary.negative_cases < 100:
+        errors.append("At least 100 positive and 100 negative cases are required.")
     if (
         summary.negative_cases
         and summary.negative_cases_with_findings / summary.negative_cases > 0.05
     ):
         errors.append("Negative-case false-positive rate must not exceed 0.05.")
     now = datetime.now(UTC)
+    if any(
+        case.evaluated_at is None
+        or case.evaluated_at.tzinfo is None
+        or now - case.evaluated_at > timedelta(days=7)
+        or case.evaluated_at > now + timedelta(minutes=5)
+        for case in report.cases
+    ):
+        errors.append(
+            "Individual case timestamps must be timezone-aware and less than seven days old."
+        )
     created = summary.generated_at
     if (
         created.tzinfo is None
@@ -78,7 +115,7 @@ def release_errors(
         or now - created > timedelta(days=7)
     ):
         errors.append("The live report must be timezone-aware and less than seven days old.")
-    return errors
+    return list(dict.fromkeys(errors))
 
 
 def assert_production_quality(settings: Settings) -> None:

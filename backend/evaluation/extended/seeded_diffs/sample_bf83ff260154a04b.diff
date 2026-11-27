@@ -1,0 +1,9 @@
+diff --git a/app/service.py b/app/service.py
+--- a/app/service.py
++++ b/app/service.py
+@@ -1,4 +1,4 @@
+ import asyncio
+ async def fetch(client):
+     """Cancel a cooperative request that exceeds the caller's two-second budget."""
+-    return await client.get()
++    return await asyncio.wait_for(client.get(), timeout=2)

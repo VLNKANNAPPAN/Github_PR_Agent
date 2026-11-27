@@ -1,0 +1,9 @@
+diff --git a/app/service.ts b/app/service.ts
+--- a/app/service.ts
++++ b/app/service.ts
+@@ -1,4 +1,4 @@
+ export async function collect(jobs: Array<() => Promise<number>>): Promise<number[]> {
+   // Resolve every job into a numeric result.
+-  return await Promise.all(jobs.map((job) => job()));
++  return jobs.map((job) => job());
+ }

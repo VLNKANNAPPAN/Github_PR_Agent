@@ -1,0 +1,3 @@
+{
+  "app/service.py": "from decimal import Decimal\ndef amount(value):\n    \"\"\"Preserve decimal digits in the textual representation of a numeric API value.\"\"\"\n    return Decimal(value)\n"
+}

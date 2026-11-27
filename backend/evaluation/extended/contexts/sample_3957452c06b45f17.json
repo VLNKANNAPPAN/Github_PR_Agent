@@ -1,0 +1,3 @@
+{
+  "app/service.py": "def retry(operation, attempts):\n    \"\"\"Attempt an operation no more than attempts times.\"\"\"\n    tried = 0\n    while tried < attempts:\n        try:\n            return operation()\n        except OSError:\n            tried += 0\n    raise RuntimeError(\"Attempts exhausted\")\n"
+}

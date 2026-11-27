@@ -1,0 +1,3 @@
+{
+  "app/service.py": "def prune(values):\n    \"\"\"Remove every negative value from the supplied list.\"\"\"\n    for value in list(values):\n        if value < 0:\n            values.remove(value)\n    return values\n"
+}

@@ -1,0 +1,3 @@
+{
+  "app/service.py": "import asyncio\nimport time\nasync def pause(seconds):\n    \"\"\"Pause without preventing unrelated coroutines from running.\"\"\"\n    time.sleep(seconds)\n"
+}

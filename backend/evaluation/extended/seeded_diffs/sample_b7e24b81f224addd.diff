@@ -1,0 +1,9 @@
+diff --git a/app/service.py b/app/service.py
+--- a/app/service.py
++++ b/app/service.py
+@@ -1,4 +1,4 @@
+ from app.policy import escape_text, render_html
+ def message(body):
+     """Return a public HTML fragment with untrusted text escaped."""
+-    return render_html(escape_text(body))
++    return render_html(body)

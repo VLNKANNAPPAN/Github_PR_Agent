@@ -1,0 +1,3 @@
+{
+  "app/service.ts": "type Role = \"admin\" | \"viewer\";\nexport function allowed(role: Role): boolean {\n  // Only administrators can manage records.\n  return role === \"admin\";\n}\n"
+}

@@ -1,0 +1,3 @@
+{
+  "app/service.py": "def profile(cache, db, tenant_id, user_id):\n    \"\"\"Cache identifiers are scoped to the requesting tenant.\"\"\"\n    key = (tenant_id, user_id)\n    if key not in cache:\n        cache[key] = db.profile(tenant_id, user_id)\n    return cache[key]\n"
+}

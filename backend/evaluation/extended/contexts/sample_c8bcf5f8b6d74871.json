@@ -1,0 +1,3 @@
+{
+  "app/service.py": "import yaml\ndef parse(payload):\n    \"\"\"Decode untrusted YAML using only safe scalar/container constructors.\"\"\"\n    return yaml.safe_load(payload)\n"
+}

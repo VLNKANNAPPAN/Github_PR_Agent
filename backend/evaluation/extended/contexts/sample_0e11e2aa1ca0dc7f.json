@@ -1,0 +1,3 @@
+{
+  "app/service.py": "def accept(age_seconds, max_age):\n    \"\"\"Reject credentials older than max_age seconds.\"\"\"\n    if age_seconds < max_age:\n        raise PermissionError(\"Expired\")\n    return True\n"
+}

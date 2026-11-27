@@ -1,0 +1,3 @@
+{
+  "app/service.py": "import copy\ndef snapshot(config):\n    \"\"\"Return a snapshot isolated from later nested mutations.\"\"\"\n    return copy.copy(config)\n"
+}

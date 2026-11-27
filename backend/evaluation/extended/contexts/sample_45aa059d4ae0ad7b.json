@@ -1,0 +1,3 @@
+{
+  "app/service.ts": "export async function collect(jobs: Array<() => Promise<number>>): Promise<number[]> {\n  // Resolve every job into a numeric result.\n  return await Promise.all(jobs.map((job) => job()));\n}\n"
+}

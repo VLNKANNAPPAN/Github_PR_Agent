@@ -1,0 +1,11 @@
+diff --git a/app/service.py b/app/service.py
+--- a/app/service.py
++++ b/app/service.py
+@@ -1,6 +1,6 @@
+ def group(rows):
+     """Retain every row in its category."""
+     result = {}
+     for category, value in rows:
+-        result[category] = [value]
++        result.setdefault(category, []).append(value)
+     return result

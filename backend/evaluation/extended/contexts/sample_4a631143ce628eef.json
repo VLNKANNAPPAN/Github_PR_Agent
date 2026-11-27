@@ -1,0 +1,3 @@
+{
+  "app/service.py": "def extrema(values):\n    \"\"\"Return both extrema of any nonempty iterable, including generators.\"\"\"\n    rows = tuple(values)\n    return min(rows), max(rows)\n"
+}

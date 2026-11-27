@@ -186,3 +186,18 @@ review/evaluation warnings without upstream bodies or account identifiers. Compl
 head source can be supplied before inference, avoiding redundant retrieval turns. Incomplete
 or oversized context retains the retrieval path. If no AI evaluation cases complete, the
 dashboard displays N/A for model precision/recall/F1 while raw retained counts remain in reports.
+
+## Version 1.2 evaluation and provider routing
+
+The default CLI benchmark now uses 200 Extended cases with 100 regression/fix scenario pairs
+and grouped family splits. Ground truth witnesses and split metadata stay outside model inputs.
+The original three suites remain unchanged. CLI checkpoints bind results to code, dataset and
+configuration; all completed predictions, including errors, are reused on resume. Per-case
+timestamps prevent stale resumed results from qualifying as a fresh production report.
+
+Groq routes primary and backup credentials for the configured primary model, then the smaller
+fallback model. Only quota exhaustion permits failover. Each route has its own pacing/cooldown;
+the router serializes requests. Shared organization limits can still exhaust multiple keys.
+Per-review ContextVar traces record actual successful/failed model stages, tokens, cache counts
+and credential slots, never credential values. Migration 0004 persists traces. Reports separate
+actual model combinations and language/family/split metrics. See BENCHMARK_V2.md.

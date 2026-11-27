@@ -1,0 +1,19 @@
+{
+  "kind": "authored synthetic regression suite, not independent production data",
+  "scenarios": 100,
+  "cases": 200,
+  "positive_cases": 100,
+  "negative_cases": 100,
+  "languages": {
+    "javascript": 20,
+    "python": 160,
+    "typescript": 20
+  },
+  "families": 66,
+  "splits": {
+    "development": 118,
+    "validation": 28,
+    "holdout": 54
+  },
+  "split_policy": "Semantic families, including cross-language variants and bug/fix pairs, stay together."
+}

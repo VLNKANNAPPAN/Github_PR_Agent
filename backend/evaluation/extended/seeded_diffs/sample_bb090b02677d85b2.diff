@@ -1,0 +1,9 @@
+diff --git a/app/service.ts b/app/service.ts
+--- a/app/service.ts
++++ b/app/service.ts
+@@ -1,4 +1,4 @@
+ export async function load(url: string, signal: AbortSignal): Promise<Response> {
+   // The caller's abort signal must cancel the network request.
+-  return fetch(url);
++  return fetch(url, {signal});
+ }

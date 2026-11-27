@@ -1,0 +1,3 @@
+{
+  "app/service.py": "def parse(text):\n    \"\"\"Return zero for invalid integer text and propagate unrelated exceptions.\"\"\"\n    try:\n        return int(text)\n    except ValueError:\n        return 0\n"
+}

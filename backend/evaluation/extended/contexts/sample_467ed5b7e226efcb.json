@@ -1,0 +1,3 @@
+{
+  "app/service.py": "def ready(checks):\n    \"\"\"Proceed only when every mandatory check passed.\"\"\"\n    return all(checks)\n"
+}

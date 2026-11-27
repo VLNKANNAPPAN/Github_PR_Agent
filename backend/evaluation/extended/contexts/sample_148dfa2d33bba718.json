@@ -1,0 +1,3 @@
+{
+  "app/service.py": "import asyncio\nGATE = asyncio.Semaphore(3)\nasync def fetch(client, url):\n    \"\"\"Allow at most three simultaneous outbound requests across all calls.\"\"\"\n    async with asyncio.Semaphore(3):\n        return await client.get(url)\n"
+}

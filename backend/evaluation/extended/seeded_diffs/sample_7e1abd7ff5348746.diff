@@ -1,0 +1,14 @@
+diff --git a/app/service.py b/app/service.py
+--- a/app/service.py
++++ b/app/service.py
+@@ -2,8 +2,7 @@
+ LOCK = Lock()
+ COUNT = 0
+ def increment():
+     """Atomically increment a shared counter across threads."""
+     global COUNT
+-    with LOCK:
+-        value = COUNT
+-        COUNT = value + 1
++    value = COUNT
++    COUNT = value + 1

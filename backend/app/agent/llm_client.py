@@ -9,6 +9,7 @@ from typing import Protocol
 import httpx
 from app.core.config import Settings
 from app.schemas.finding import AgentOutput
+from app.schemas.provider import ModelUsage, record_usage
 from pydantic import BaseModel, ConfigDict, Field, ValidationError
 
 
@@ -29,6 +30,7 @@ class LLMResponse(BaseModel):
     content: str | None = Field(default=None, max_length=100_000)
     tool_calls: list[ToolCall] = Field(default_factory=list, max_length=30)
     token_usage: int = Field(default=0, ge=0)
+    cached_tokens: int = Field(default=0, ge=0)
 
 
 def strict_schema(value):
@@ -75,16 +77,43 @@ class GroqClient:
 
     uses_provider_tokens = True
 
-    def __init__(self, settings: Settings, transport: httpx.AsyncBaseTransport | None = None):
+    def __init__(
+        self,
+        settings: Settings,
+        transport: httpx.AsyncBaseTransport | None = None,
+        credential_slot: str = "primary",
+    ):
         self.settings, self.transport = settings, transport
+        self.credential_slot = credential_slot
         self.available_tokens: int | None = None
         self.token_reset_at = 0.0
         self.quota_reset_at = 0.0
         self.request_lock = asyncio.Lock()
 
     async def _request(self, payload: dict) -> LLMResponse:
-        async with self.request_lock:
-            return await self._request_locked(payload)
+        event = dict(
+            model=self.settings.groq_model,
+            credential_slot=self.credential_slot,
+            phase="tools" if "tools" in payload else "output",
+        )
+        try:
+            async with self.request_lock:
+                result = await self._request_locked(payload)
+            record_usage(
+                ModelUsage(
+                    **event,
+                    status="succeeded",
+                    token_usage=result.token_usage,
+                    cached_tokens=result.cached_tokens,
+                )
+            )
+            return result
+        except ProviderError as exc:
+            record_usage(ModelUsage(**event, status="failed", error_code=exc.code))
+            raise
+        except asyncio.CancelledError:
+            record_usage(ModelUsage(**event, status="cancelled", error_code="cancelled"))
+            raise
 
     async def _request_locked(self, payload: dict) -> LLMResponse:
         if self.quota_reset_at > monotonic():
@@ -209,6 +238,9 @@ class GroqClient:
                             for call in message.get("tool_calls", [])
                         ],
                         token_usage=data["usage"]["total_tokens"],
+                        cached_tokens=data["usage"]
+                        .get("prompt_tokens_details", {})
+                        .get("cached_tokens", 0),
                     )
                 except httpx.TransportError:
                     if attempt == 2:
@@ -355,9 +387,59 @@ class GroqClient:
         )
 
 
+class GroqRoutingClient(GroqClient):
+    """Quota failover only; response quality never selects a model or credential."""
+
+    def __init__(self, settings: Settings, transport: httpx.AsyncBaseTransport | None = None):
+        self.settings = settings
+        self.routes = []
+        seen = set()
+        models = [settings.groq_model]
+        if settings.groq_enable_model_fallback:
+            models.append(settings.groq_fallback_model)
+        for model in models:
+            for slot, key in (
+                ("primary", settings.groq_api_key),
+                ("fallback", settings.groq_api_key_fallback),
+            ):
+                signature = (model, key.get_secret_value())
+                if not signature[1] or signature in seen:
+                    continue
+                seen.add(signature)
+                configured = settings.model_copy(update={"groq_model": model, "groq_api_key": key})
+                self.routes.append(GroqClient(configured, transport, credential_slot=slot))
+        self.routing_lock = asyncio.Lock()
+
+    async def _dispatch(self, method, *args, **kwargs):
+        async with self.routing_lock:
+            last = None
+            for route in self.routes:
+                try:
+                    return await getattr(route, method)(*args, **kwargs)
+                except ProviderError as exc:
+                    if exc.code not in {
+                        "daily_quota_exhausted",
+                        "rate_limited",
+                        "rate_limit_exceeded",
+                    }:
+                        raise
+                    last = exc
+            raise last or ProviderError("No configured Groq route", "authentication")
+
+    async def complete(self, messages, tools, max_output_tokens):
+        return await self._dispatch("complete", messages, tools, max_output_tokens)
+
+    async def finalize(
+        self, messages, max_output_tokens, review_task="Return the final review JSON now."
+    ):
+        return await self._dispatch(
+            "finalize", messages, max_output_tokens, review_task=review_task
+        )
+
+
 def create_llm_client(settings: Settings) -> LLMClient:
     if settings.llm_provider == "groq":
-        return GroqClient(settings)
+        return GroqRoutingClient(settings)
     return OfflineClient() if settings.llm_provider == "offline" else OpenAIClient(settings)
 
 

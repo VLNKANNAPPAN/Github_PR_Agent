@@ -1,0 +1,3 @@
+{
+  "app/service.py": "import hashlib\ndef digest(password, salt):\n    \"\"\"Use a deliberately expensive password derivation function.\"\"\"\n    return hashlib.sha256(password.encode()).digest()\n"
+}

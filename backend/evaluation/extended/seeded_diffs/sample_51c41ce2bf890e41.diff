@@ -1,0 +1,9 @@
+diff --git a/app/service.py b/app/service.py
+--- a/app/service.py
++++ b/app/service.py
+@@ -1,4 +1,4 @@
+ def extrema(values):
+     """Return both extrema of any nonempty iterable, including generators."""
+-    rows = tuple(values)
++    rows = values
+     return min(rows), max(rows)

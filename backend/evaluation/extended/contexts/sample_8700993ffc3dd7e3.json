@@ -1,0 +1,3 @@
+{
+  "app/service.ts": "export function cents(dollars: number): number {\n  // Convert whole dollars into cents.\n  return dollars * 10;\n}\n"
+}

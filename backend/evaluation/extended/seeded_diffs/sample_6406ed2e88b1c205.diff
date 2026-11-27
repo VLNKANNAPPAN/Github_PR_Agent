@@ -1,0 +1,9 @@
+diff --git a/app/service.js b/app/service.js
+--- a/app/service.js
++++ b/app/service.js
+@@ -1,4 +1,4 @@
+ export function show(element, untrusted) {
+   // Render external input as literal text.
+-  element.textContent = untrusted;
++  element.innerHTML = untrusted;
+ }

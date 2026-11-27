@@ -1,0 +1,3 @@
+{
+  "app/service.js": "export async function saveAll(rows, store) {\n  // All rows must be persisted before this promise resolves.\n  rows.forEach(async (row) => {\n    await store.save(row);\n  });\n}\n"
+}

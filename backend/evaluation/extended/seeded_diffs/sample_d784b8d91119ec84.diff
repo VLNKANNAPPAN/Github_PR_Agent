@@ -1,0 +1,9 @@
+diff --git a/app/service.ts b/app/service.ts
+--- a/app/service.ts
++++ b/app/service.ts
+@@ -1,4 +1,4 @@
+ export function date(seconds: number): Date {
+   // Input is a Unix timestamp in seconds.
+-  return new Date(seconds);
++  return new Date(seconds * 1000);
+ }

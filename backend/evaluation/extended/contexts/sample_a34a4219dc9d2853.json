@@ -1,0 +1,3 @@
+{
+  "app/service.py": "def schedule(jobs):\n    \"\"\"Schedule highest numeric priority first.\"\"\"\n    return sorted(jobs, key=lambda job: job.priority, reverse=False)\n"
+}

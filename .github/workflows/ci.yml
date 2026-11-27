@@ -42,9 +42,10 @@ jobs:
       - name: Deterministic evaluation baseline
         working-directory: backend
         run: |
-          python -m evaluation.run_evaluation --provider offline --output evaluation-results/original.json
+          python -m evaluation.run_evaluation --provider offline --dataset evaluation --output evaluation-results/original.json
           python -m evaluation.run_evaluation --provider offline --dataset evaluation/challenge --output evaluation-results/challenge.json
           python -m evaluation.run_evaluation --provider offline --dataset evaluation/realistic --output evaluation-results/realistic.json
+          python -m evaluation.run_evaluation --provider offline --dataset evaluation/extended --output evaluation-results/extended.json
       - uses: actions/upload-artifact@v4
         with:
           name: offline-evaluation

@@ -1,0 +1,3 @@
+{
+  "app/service.py": "from pathlib import Path\ndef download(root, requested):\n    \"\"\"Only read files inside the configured download root.\"\"\"\n    base = Path(root).resolve()\n    target = (base / requested).resolve()\n    return target.read_bytes()\n"
+}

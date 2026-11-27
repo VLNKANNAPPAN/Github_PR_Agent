@@ -1,0 +1,9 @@
+diff --git a/app/service.js b/app/service.js
+--- a/app/service.js
++++ b/app/service.js
+@@ -1,4 +1,4 @@
+ export async function find(db, email) {
+   // An external email must be passed separately from SQL text.
+-  return db.query("SELECT * FROM users WHERE email=$1", [email]);
++  return db.query("SELECT * FROM users WHERE email='" + email + "'");
+ }

@@ -1,0 +1,4 @@
+{
+  "app/service.py": "from app.policy import escape_text, render_html\ndef message(body):\n    \"\"\"Return a public HTML fragment with untrusted text escaped.\"\"\"\n    return render_html(body)\n",
+  "app/policy.py": "from html import escape\n\ndef escape_text(text):\n    return escape(text)\n\ndef render_html(text):\n    return \"<p>\" + text + \"</p>\"\n"
+}

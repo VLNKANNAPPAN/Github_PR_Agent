@@ -1,0 +1,4 @@
+{
+  "app/service.py": "from app.policy import seconds\ndef ttl(milliseconds):\n    \"\"\"Convert milliseconds to the cache API's seconds.\"\"\"\n    return seconds(milliseconds) * 1000\n",
+  "app/policy.py": "def seconds(milliseconds):\n    return milliseconds / 1000\n"
+}

@@ -1,0 +1,9 @@
+diff --git a/app/service.js b/app/service.js
+--- a/app/service.js
++++ b/app/service.js
+@@ -1,4 +1,4 @@
+ export function doubled(values) {
+   // Return an array containing twice each numeric input.
+-  return values.map((value) => { value * 2; });
++  return values.map((value) => value * 2);
+ }

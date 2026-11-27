@@ -10,6 +10,7 @@ from app.agent.validators import parse_findings_independently, validate_findings
 from app.core.config import Settings
 from app.core.security import is_sensitive_path
 from app.schemas.finding import AgentOutput, Finding, FindingDraft
+from app.schemas.provider import MODEL_USAGE, ModelUsage
 from app.utils.redaction import Redactor
 from pydantic import ValidationError
 
@@ -35,6 +36,7 @@ class ReviewAgent:
         self.retained: list[FindingDraft] = []
         self.pending: list[FindingDraft] = []
         self.reviewed_batches = 0
+        self.model_usage: list[ModelUsage] = []
 
     async def run(
         self,
@@ -43,6 +45,13 @@ class ReviewAgent:
         redactor: Redactor,
         registry: ToolRegistry | None = None,
     ) -> AgentResult:
+        token = MODEL_USAGE.set(self.model_usage)
+        try:
+            return await self._run(files, metadata, redactor, registry)
+        finally:
+            MODEL_USAGE.reset(token)
+
+    async def _run(self, files, metadata, redactor, registry) -> AgentResult:
         registry = registry or ToolRegistry(files, self.settings, redactor)
         try:
             async with asyncio.timeout(self.settings.review_timeout_seconds):

@@ -1,0 +1,3 @@
+{
+  "app/service.py": "def erase(db, tenant_id, invoice_id):\n    \"\"\"A tenant may erase only its own invoices.\"\"\"\n    invoice = db.get_invoice(invoice_id)\n    db.delete(invoice)\n"
+}

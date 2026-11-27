@@ -1,0 +1,9 @@
+diff --git a/app/service.py b/app/service.py
+--- a/app/service.py
++++ b/app/service.py
+@@ -1,4 +1,4 @@
+ from app.policy import seconds
+ def ttl(milliseconds):
+     """Convert milliseconds to the cache API's seconds."""
+-    return seconds(milliseconds)
++    return seconds(milliseconds) * 1000

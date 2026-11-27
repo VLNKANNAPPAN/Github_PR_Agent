@@ -1,0 +1,3 @@
+{
+  "app/service.py": "def publish(enabled, admin, owner):\n    \"\"\"Publishing requires enabled and either administrator or owner status.\"\"\"\n    return enabled and (admin or owner)\n"
+}

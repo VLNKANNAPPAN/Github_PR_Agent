@@ -1,0 +1,3 @@
+{
+  "app/service.py": "class Session:\n    \"\"\"Each instance owns a separate mutable event list.\"\"\"\n    events = []\n    def __init__(self):\n        self.events = []\n    def add(self, event):\n        self.events.append(event)\n"
+}

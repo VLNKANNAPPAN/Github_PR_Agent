@@ -1,0 +1,3 @@
+{
+  "app/service.py": "OPENED = []\ndef load(path):\n    \"\"\"Read bytes and close the descriptor before returning.\"\"\"\n    stream = open(path, \"rb\")\n    try:\n        data = stream.read()\n        OPENED.append(stream)\n        return data\n    finally:\n        stream.close()\n"
+}

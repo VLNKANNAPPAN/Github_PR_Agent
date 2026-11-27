@@ -1,0 +1,3 @@
+{
+  "app/service.ts": "type Event = {kind: \"created\"; payload: string} | {kind: \"deleted\"; id: number};\nexport function label(event: Event): string {\n  // Created events have a payload; deleted events do not.\n  if (event.kind === \"deleted\") return event.payload.toUpperCase();\n  return \"\";\n}\n"
+}

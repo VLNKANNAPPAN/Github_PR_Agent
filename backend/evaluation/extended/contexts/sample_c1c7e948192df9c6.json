@@ -1,0 +1,3 @@
+{
+  "app/service.py": "import asyncio\nasync def collect(work):\n    \"\"\"Raise if any worker fails.\"\"\"\n    return await asyncio.gather(*work, return_exceptions=False)\n"
+}

@@ -1,0 +1,3 @@
+{
+  "app/service.py": "import re\ndef valid(text):\n    \"\"\"Accept only strings consisting entirely of lowercase letters.\"\"\"\n    return re.match(\"[a-z]+\", text) is not None\n"
+}

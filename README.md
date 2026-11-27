@@ -3,7 +3,7 @@
 An AI-powered pull request reviewer with a custom tool-calling agent, deterministic analyzers,
 validated findings, GitHub inline reviews, PostgreSQL persistence, and a React dashboard.
 
-**Version 1.1 adds Groq, semantic checks, contextual review, verification and a production quality gate.**
+**Version 1.2 adds credential/model fallback, per-review model provenance and a 200-case expanded benchmark.**
 Measured results and limits are recorded in [quality policy](docs/QUALITY.md) and [progress](docs/PROGRESS.md).
 
 ![PR Sentinel dashboard](docs/screenshots/dashboard.jpg)
@@ -26,7 +26,7 @@ publishing a review. Repository content is treated as untrusted data throughout.
   to the summary. Publication failures preserve analysis results.
 - **Dashboard:** live counts, severity/category/activity charts, filtered/paginated history,
   finding details, diff submission, evaluation summaries, loading/empty/error states.
-- **Evaluation:** 95 frozen authored cases across three suites, strict one-to-one matching,
+- **Evaluation:** 295 frozen authored cases across four suites, strict one-to-one matching,
   precision/recall/F1, safe-case errors and separate severity diagnostics. Production startup
   requires a fresh passing live regression report; synthetic scores are not real-world accuracy.
 
@@ -193,7 +193,9 @@ GROQ_MODEL=openai/gpt-oss-120b
 
 `LLM_PROVIDER=openai` remains supported with `OPENAI_API_KEY` and `OPENAI_MODEL`.
 `OPENAI_BASE_URL` supports compatible providers in local backend configuration. Select a model
-with native function calls and strict structured output. Provider retries, iterations, calls,
+with native function calls and strict structured output. Optional `GROQ_API_KEY_FALLBACK`
+and `GROQ_FALLBACK_MODEL=openai/gpt-oss-20b` enable quota-only fallback; quotas may be shared
+within an organization. Actual model provenance is persisted, without credentials. Provider retries, iterations, calls,
 context, request sizes, timeouts and cumulative token budgets are bounded. Offline scans always
 report zero provider tokens and explicitly identify their limited deterministic scope.
 
@@ -306,15 +308,20 @@ and F1 **82.8%** (12 TP, 3 FP, 2 FN). See [live report](docs/evaluation/groq-v1.
 [historical baseline](docs/evaluation/offline-baseline.md). Live Groq and broader paired-suite
 reports are preserved under `docs/evaluation/`; all cases, including failures, count.
 
+The default benchmark now contains 200 paired diffs across 66 bug families in Python, JavaScript
+and TypeScript. Read [expanded evaluation and fallback](docs/BENCHMARK_V2.md) for frozen splits,
+provenance and resumability. The original 15-case model scores remain historical smoke results.
+
 The Challenge suite exercises rule variants. The Realistic suite adds existing-file and
 cross-file regressions with 20 safe controls. Neither is independently adjudicated production
 data. Read [quality policy and production gate](docs/QUALITY.md) before interpreting scores.
 **Broader live validation is blocked by the configured Groq account’s 200,000-token daily quota:**
 0/40 AI cases completed. Retained static findings in that report are not an AI accuracy estimate.
 The [production release gate](docs/evaluation/release-gate.json) correctly fails and has not been
-relaxed. Increase provider capacity and rerun before enabling production.
+relaxed. That historical 40-case result remains preserved. Version 1.2 supports the authorized fallback key
+and smaller model; the new run is recorded separately before any production claim.
 
-Use `--dataset evaluation/realistic` to run the deployment regression suite. Do not modify
+Use `--dataset evaluation/extended` (the CLI default) for the current 200-case deployment regression suite. Do not modify
 labels or select cases to improve reported metrics.
 
 ## Tests and CI

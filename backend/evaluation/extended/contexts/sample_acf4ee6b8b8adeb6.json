@@ -1,0 +1,4 @@
+{
+  "app/service.py": "from app.policy import lookup\ndef find(rows, identifier):\n    \"\"\"Return None when the identifier is missing.\"\"\"\n    try:\n        return lookup(rows, identifier)\n    except LookupError:\n        return None\n",
+  "app/policy.py": "def lookup(rows, identifier):\n    if identifier not in rows:\n        raise LookupError(identifier)\n    return rows[identifier]\n"
+}

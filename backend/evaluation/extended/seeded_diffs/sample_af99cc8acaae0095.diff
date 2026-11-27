@@ -1,0 +1,8 @@
+diff --git a/app/service.py b/app/service.py
+--- a/app/service.py
++++ b/app/service.py
+@@ -1,3 +1,3 @@
+ def schedule(jobs):
+     """Schedule highest numeric priority first."""
+-    return sorted(jobs, key=lambda job: job.priority, reverse=False)
++    return sorted(jobs, key=lambda job: job.priority, reverse=True)

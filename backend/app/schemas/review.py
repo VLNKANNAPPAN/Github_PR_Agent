@@ -4,6 +4,7 @@ from uuid import UUID
 
 from app.core.security import validate_file_path
 from app.schemas.finding import Finding, Severity
+from app.schemas.provider import ModelUsage
 from pydantic import BaseModel, ConfigDict, Field, computed_field, field_validator
 
 
@@ -54,6 +55,7 @@ class Review(BaseModel):
     summary: str
     findings: list[Finding]
     warnings: list[str]
+    model_usage: list[ModelUsage] = Field(default_factory=list)
     execution_time_ms: int
     token_usage: int
     created_at: datetime

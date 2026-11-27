@@ -1,0 +1,10 @@
+diff --git a/app/service.ts b/app/service.ts
+--- a/app/service.ts
++++ b/app/service.ts
+@@ -1,5 +1,5 @@
+ export async function body(response: Response): Promise<string> {
+   // Reject on an unsuccessful response.
+-  if (!response.ok) return new Error("Request failed");
++  if (!response.ok) throw new Error("Request failed");
+   return response.text();
+ }

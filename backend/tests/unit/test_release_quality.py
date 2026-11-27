@@ -4,6 +4,7 @@ import pytest
 from app.core.quality import release_errors
 from app.schemas.evaluation import CaseResult, EvaluationReport, EvaluationSummary
 from app.schemas.finding import Finding
+from app.schemas.provider import ModelUsage
 from app.services.evaluation_service import (
     DATASET_ROOT,
     configuration_fingerprint,
@@ -16,7 +17,7 @@ from app.services.evaluation_service import (
 def perfect_report(settings):
     # Fabricated predictions test gate integrity only; never a measured evaluation artifact.
     settings.llm_provider = "groq"
-    cases, digest = load_dataset(DATASET_ROOT / "realistic")
+    cases, digest = load_dataset(DATASET_ROOT / "extended")
     results = []
     for case in cases:
         findings = [
@@ -44,13 +45,17 @@ def perfect_report(settings):
                 execution_time_ms=0,
                 token_usage=0,
                 warnings=[],
+                evaluated_at=datetime.now(UTC),
+                model_usage=[
+                    ModelUsage(model=settings.groq_model, phase="output", status="succeeded")
+                ],
             )
         )
     return EvaluationReport(
         summary=EvaluationSummary(
-            **metrics(20, 0, 0).model_dump(),
-            total_cases=40,
-            completed_cases=40,
+            **metrics(sum(len(case.expected) for case in cases), 0, 0).model_dump(),
+            total_cases=len(cases),
+            completed_cases=len(cases),
             failed_cases=0,
             provider="groq",
             model=settings.provider_model,
@@ -59,10 +64,11 @@ def perfect_report(settings):
             line_tolerance=2,
             severity_performance={},
             harmless_change_false_positives=0,
-            negative_cases=20,
+            negative_cases=sum(not case.expected for case in cases),
             negative_cases_with_findings=0,
             pipeline_sha256=pipeline_fingerprint(),
             configuration_sha256=configuration_fingerprint(settings),
+            models_used=[settings.groq_model],
         ),
         cases=results,
     )
@@ -71,7 +77,7 @@ def perfect_report(settings):
 def test_gate_recomputes_metrics_and_accepts_consistent_report(settings):
     report = perfect_report(settings)
     assert release_errors(report, settings) == []
-    report.cases[0].findings = []
+    next(case for case in report.cases if case.expected).findings = []
     assert any("recomputed" in error for error in release_errors(report, settings))
 
 

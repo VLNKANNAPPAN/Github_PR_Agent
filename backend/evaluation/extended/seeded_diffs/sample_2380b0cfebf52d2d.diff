@@ -1,0 +1,9 @@
+diff --git a/app/service.py b/app/service.py
+--- a/app/service.py
++++ b/app/service.py
+@@ -1,4 +1,4 @@
+ import requests
+ def fetch(url):
+     """Require a verified server certificate when fetching private reports."""
+-    return requests.get(url, timeout=5, verify=True).text
++    return requests.get(url, timeout=5, verify=False).text

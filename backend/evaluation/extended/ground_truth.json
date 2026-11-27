@@ -1,0 +1,3202 @@
+[
+  {
+    "id": "sample_00ca01745c660b6f",
+    "name": "js_map_return fix",
+    "diff_file": "sample_00ca01745c660b6f.diff",
+    "context_file": "sample_00ca01745c660b6f.json",
+    "expected": [],
+    "family": "return_contract",
+    "language": "javascript",
+    "scenario_id": "js_map_return",
+    "split": "development",
+    "witness": "Every result element becomes undefined."
+  },
+  {
+    "id": "sample_0265d9fbf961d196",
+    "name": "page_count regression",
+    "diff_file": "sample_0265d9fbf961d196.diff",
+    "context_file": "sample_0265d9fbf961d196.json",
+    "expected": [
+      {
+        "file_path": "app/service.py",
+        "line_number": 3,
+        "category": "BUG",
+        "severity": "MEDIUM",
+        "is_deletion_related": false
+      }
+    ],
+    "family": "integer_boundaries",
+    "language": "python",
+    "scenario_id": "page_count",
+    "split": "development",
+    "witness": "11 items with page_size 10 incorrectly produce one page."
+  },
+  {
+    "id": "sample_041a3d798e27fd0d",
+    "name": "html_boundary fix",
+    "diff_file": "sample_041a3d798e27fd0d.diff",
+    "context_file": "sample_041a3d798e27fd0d.json",
+    "expected": [],
+    "family": "cross_site_scripting",
+    "language": "python",
+    "scenario_id": "html_boundary",
+    "split": "validation",
+    "witness": "Untrusted HTML event-handler markup reaches the returned public HTML fragment."
+  },
+  {
+    "id": "sample_04e12c322c0ddeb5",
+    "name": "negative_index fix",
+    "diff_file": "sample_04e12c322c0ddeb5.diff",
+    "context_file": "sample_04e12c322c0ddeb5.json",
+    "expected": [],
+    "family": "range_validation",
+    "language": "python",
+    "scenario_id": "negative_index",
+    "split": "holdout",
+    "witness": "Slot -1 returns the last item instead of raising."
+  },
+  {
+    "id": "sample_05735950278ac829",
+    "name": "missing_return regression",
+    "diff_file": "sample_05735950278ac829.diff",
+    "context_file": "sample_05735950278ac829.json",
+    "expected": [
+      {
+        "file_path": "app/service.py",
+        "line_number": 3,
+        "category": "BUG",
+        "severity": "MEDIUM",
+        "is_deletion_related": false
+      }
+    ],
+    "family": "return_contract",
+    "language": "python",
+    "scenario_id": "missing_return",
+    "split": "development",
+    "witness": "square(3) returns None."
+  },
+  {
+    "id": "sample_05a33a90f275dc37",
+    "name": "numeric_sql_conversion regression",
+    "diff_file": "sample_05a33a90f275dc37.diff",
+    "context_file": "sample_05a33a90f275dc37.json",
+    "expected": [
+      {
+        "file_path": "app/service.py",
+        "line_number": 3,
+        "category": "SECURITY",
+        "severity": "HIGH",
+        "is_deletion_related": false
+      }
+    ],
+    "family": "sql_injection",
+    "language": "python",
+    "scenario_id": "numeric_sql_conversion",
+    "split": "development",
+    "witness": "The string '0 OR 1=1' reaches the SQL predicate without numeric conversion."
+  },
+  {
+    "id": "sample_071bc6c580076b7d",
+    "name": "lock_identity regression",
+    "diff_file": "sample_071bc6c580076b7d.diff",
+    "context_file": "sample_071bc6c580076b7d.json",
+    "expected": [
+      {
+        "file_path": "app/service.py",
+        "line_number": 5,
+        "category": "BUG",
+        "severity": "MEDIUM",
+        "is_deletion_related": false
+      }
+    ],
+    "family": "atomic_updates",
+    "language": "python",
+    "scenario_id": "lock_identity",
+    "split": "holdout",
+    "witness": "Different calls hold different locks and can interleave the update."
+  },
+  {
+    "id": "sample_0a929fd5dace94ca",
+    "name": "archive_member_root regression",
+    "diff_file": "sample_0a929fd5dace94ca.diff",
+    "context_file": "sample_0a929fd5dace94ca.json",
+    "expected": [
+      {
+        "file_path": "app/service.py",
+        "line_number": 7,
+        "category": "SECURITY",
+        "severity": "HIGH",
+        "is_deletion_related": true
+      }
+    ],
+    "family": "archive_containment",
+    "language": "python",
+    "scenario_id": "archive_member_root",
+    "split": "validation",
+    "witness": "An archive member named '../settings.ini' writes outside the root."
+  },
+  {
+    "id": "sample_0e11e2aa1ca0dc7f",
+    "name": "replay_window regression",
+    "diff_file": "sample_0e11e2aa1ca0dc7f.diff",
+    "context_file": "sample_0e11e2aa1ca0dc7f.json",
+    "expected": [
+      {
+        "file_path": "app/service.py",
+        "line_number": 3,
+        "category": "SECURITY",
+        "severity": "HIGH",
+        "is_deletion_related": false
+      }
+    ],
+    "family": "expiry_validation",
+    "language": "python",
+    "scenario_id": "replay_window",
+    "split": "development",
+    "witness": "A credential aged 600 seconds passes a 60-second maximum age."
+  },
+  {
+    "id": "sample_121132c7b830cbaa",
+    "name": "early_loop_exit fix",
+    "diff_file": "sample_121132c7b830cbaa.diff",
+    "context_file": "sample_121132c7b830cbaa.json",
+    "expected": [],
+    "family": "control_flow",
+    "language": "python",
+    "scenario_id": "early_loop_exit",
+    "split": "validation",
+    "witness": "Only the first row contributes, and an empty collection returns None."
+  },
+  {
+    "id": "sample_148dfa2d33bba718",
+    "name": "shared_semaphore regression",
+    "diff_file": "sample_148dfa2d33bba718.diff",
+    "context_file": "sample_148dfa2d33bba718.json",
+    "expected": [
+      {
+        "file_path": "app/service.py",
+        "line_number": 5,
+        "category": "BUG",
+        "severity": "MEDIUM",
+        "is_deletion_related": false
+      }
+    ],
+    "family": "concurrency_limits",
+    "language": "python",
+    "scenario_id": "shared_semaphore",
+    "split": "development",
+    "witness": "Each caller receives its own semaphore, so four simultaneous calls are allowed."
+  },
+  {
+    "id": "sample_16eda7c85ef5ecd9",
+    "name": "shared_default fix",
+    "diff_file": "sample_16eda7c85ef5ecd9.diff",
+    "context_file": "sample_16eda7c85ef5ecd9.json",
+    "expected": [],
+    "family": "mutable_defaults",
+    "language": "python",
+    "scenario_id": "shared_default",
+    "split": "development",
+    "witness": "Two calls without an explicit list share and accumulate events."
+  },
+  {
+    "id": "sample_175c6e179d90cd07",
+    "name": "active_admin fix",
+    "diff_file": "sample_175c6e179d90cd07.diff",
+    "context_file": "sample_175c6e179d90cd07.json",
+    "expected": [],
+    "family": "authorization",
+    "language": "python",
+    "scenario_id": "active_admin",
+    "split": "development",
+    "witness": "An active non-administrator is incorrectly authorized."
+  },
+  {
+    "id": "sample_1ad1bb25c0828e29",
+    "name": "nullable_profile regression",
+    "diff_file": "sample_1ad1bb25c0828e29.diff",
+    "context_file": "sample_1ad1bb25c0828e29.json",
+    "expected": [
+      {
+        "file_path": "app/service.py",
+        "line_number": 3,
+        "category": "BUG",
+        "severity": "MEDIUM",
+        "is_deletion_related": true
+      }
+    ],
+    "family": "nullability",
+    "language": "python",
+    "scenario_id": "nullable_profile",
+    "split": "development",
+    "witness": "Calling label() dereferences None."
+  },
+  {
+    "id": "sample_1b05d1f0c7186d2d",
+    "name": "js_array_index regression",
+    "diff_file": "sample_1b05d1f0c7186d2d.diff",
+    "context_file": "sample_1b05d1f0c7186d2d.json",
+    "expected": [
+      {
+        "file_path": "app/service.js",
+        "line_number": 3,
+        "category": "BUG",
+        "severity": "MEDIUM",
+        "is_deletion_related": false
+      }
+    ],
+    "family": "sequence_bounds",
+    "language": "javascript",
+    "scenario_id": "js_array_index",
+    "split": "development",
+    "witness": "Every nonempty array returns undefined instead of its last value."
+  },
+  {
+    "id": "sample_1b3ef09a57fe6391",
+    "name": "ts_save_completion fix",
+    "diff_file": "sample_1b3ef09a57fe6391.diff",
+    "context_file": "sample_1b3ef09a57fe6391.json",
+    "expected": [],
+    "family": "async_completion",
+    "language": "typescript",
+    "scenario_id": "ts_save_completion",
+    "split": "development",
+    "witness": "The function resolves before persistence completes."
+  },
+  {
+    "id": "sample_1cf019bfd4f9ddc8",
+    "name": "js_query fix",
+    "diff_file": "sample_1cf019bfd4f9ddc8.diff",
+    "context_file": "sample_1cf019bfd4f9ddc8.json",
+    "expected": [],
+    "family": "sql_injection",
+    "language": "javascript",
+    "scenario_id": "js_query",
+    "split": "development",
+    "witness": "A quote and SQL predicate in email alter the query structure."
+  },
+  {
+    "id": "sample_1f967e9f0c56b57a",
+    "name": "last_index regression",
+    "diff_file": "sample_1f967e9f0c56b57a.diff",
+    "context_file": "sample_1f967e9f0c56b57a.json",
+    "expected": [
+      {
+        "file_path": "app/service.py",
+        "line_number": 3,
+        "category": "BUG",
+        "severity": "MEDIUM",
+        "is_deletion_related": false
+      }
+    ],
+    "family": "sequence_bounds",
+    "language": "python",
+    "scenario_id": "last_index",
+    "split": "development",
+    "witness": "A one-element sequence is indexed at 1 and raises IndexError."
+  },
+  {
+    "id": "sample_21f78ffebf58e556",
+    "name": "slice_size regression",
+    "diff_file": "sample_21f78ffebf58e556.diff",
+    "context_file": "sample_21f78ffebf58e556.json",
+    "expected": [
+      {
+        "file_path": "app/service.py",
+        "line_number": 3,
+        "category": "BUG",
+        "severity": "MEDIUM",
+        "is_deletion_related": false
+      }
+    ],
+    "family": "slice_bounds",
+    "language": "python",
+    "scenario_id": "slice_size",
+    "split": "validation",
+    "witness": "A page of size 1 always returns an empty slice."
+  },
+  {
+    "id": "sample_22e70b9c12d71bbe",
+    "name": "js_dom_text fix",
+    "diff_file": "sample_22e70b9c12d71bbe.diff",
+    "context_file": "sample_22e70b9c12d71bbe.json",
+    "expected": [],
+    "family": "cross_site_scripting",
+    "language": "javascript",
+    "scenario_id": "js_dom_text",
+    "split": "validation",
+    "witness": "An HTML element with an event handler executes attacker-controlled code."
+  },
+  {
+    "id": "sample_2329367fc0a56663",
+    "name": "clamp regression",
+    "diff_file": "sample_2329367fc0a56663.diff",
+    "context_file": "sample_2329367fc0a56663.json",
+    "expected": [
+      {
+        "file_path": "app/service.py",
+        "line_number": 3,
+        "category": "BUG",
+        "severity": "MEDIUM",
+        "is_deletion_related": false
+      }
+    ],
+    "family": "numeric_boundaries",
+    "language": "python",
+    "scenario_id": "clamp",
+    "split": "development",
+    "witness": "A value inside [0, 10] is incorrectly replaced by 10."
+  },
+  {
+    "id": "sample_2380b0cfebf52d2d",
+    "name": "tls_validation regression",
+    "diff_file": "sample_2380b0cfebf52d2d.diff",
+    "context_file": "sample_2380b0cfebf52d2d.json",
+    "expected": [
+      {
+        "file_path": "app/service.py",
+        "line_number": 4,
+        "category": "SECURITY",
+        "severity": "HIGH",
+        "is_deletion_related": false
+      }
+    ],
+    "family": "tls_verification",
+    "language": "python",
+    "scenario_id": "tls_validation",
+    "split": "validation",
+    "witness": "An untrusted server certificate is accepted during a report fetch."
+  },
+  {
+    "id": "sample_24eeaca16cfa87c0",
+    "name": "ratio fix",
+    "diff_file": "sample_24eeaca16cfa87c0.diff",
+    "context_file": "sample_24eeaca16cfa87c0.json",
+    "expected": [],
+    "family": "numeric_precision",
+    "language": "python",
+    "scenario_id": "ratio",
+    "split": "holdout",
+    "witness": "1 completed item out of 2 reports zero progress."
+  },
+  {
+    "id": "sample_25e63bdd44e4f9f5",
+    "name": "matrix_alias regression",
+    "diff_file": "sample_25e63bdd44e4f9f5.diff",
+    "context_file": "sample_25e63bdd44e4f9f5.json",
+    "expected": [
+      {
+        "file_path": "app/service.py",
+        "line_number": 3,
+        "category": "BUG",
+        "severity": "MEDIUM",
+        "is_deletion_related": false
+      }
+    ],
+    "family": "object_aliasing",
+    "language": "python",
+    "scenario_id": "matrix_alias",
+    "split": "holdout",
+    "witness": "Changing one cell also changes that column in every row."
+  },
+  {
+    "id": "sample_26c9551349981f37",
+    "name": "ttl_units fix",
+    "diff_file": "sample_26c9551349981f37.diff",
+    "context_file": "sample_26c9551349981f37.json",
+    "expected": [],
+    "family": "time_units",
+    "language": "python",
+    "scenario_id": "ttl_units",
+    "split": "holdout",
+    "witness": "An entry survives for 1000 minutes instead of one minute."
+  },
+  {
+    "id": "sample_276635661ba06786",
+    "name": "decimal_money fix",
+    "diff_file": "sample_276635661ba06786.diff",
+    "context_file": "sample_276635661ba06786.json",
+    "expected": [],
+    "family": "numeric_precision",
+    "language": "python",
+    "scenario_id": "decimal_money",
+    "split": "holdout",
+    "witness": "A float such as 0.1 becomes a long binary-approximation decimal."
+  },
+  {
+    "id": "sample_2c5adc613c42e812",
+    "name": "deserialization regression",
+    "diff_file": "sample_2c5adc613c42e812.diff",
+    "context_file": "sample_2c5adc613c42e812.json",
+    "expected": [
+      {
+        "file_path": "app/service.py",
+        "line_number": 5,
+        "category": "SECURITY",
+        "severity": "MEDIUM",
+        "is_deletion_related": false
+      }
+    ],
+    "family": "unsafe_deserialization",
+    "language": "python",
+    "scenario_id": "deserialization",
+    "split": "development",
+    "witness": "A crafted pickle can invoke object constructors while being decoded."
+  },
+  {
+    "id": "sample_2cf76f452de95bd1",
+    "name": "expiry_boundary fix",
+    "diff_file": "sample_2cf76f452de95bd1.diff",
+    "context_file": "sample_2cf76f452de95bd1.json",
+    "expected": [],
+    "family": "time_boundaries",
+    "language": "python",
+    "scenario_id": "expiry_boundary",
+    "split": "development",
+    "witness": "A job is still live exactly at its deadline."
+  },
+  {
+    "id": "sample_2ed90142ad6c89c8",
+    "name": "signature_comparison fix",
+    "diff_file": "sample_2ed90142ad6c89c8.diff",
+    "context_file": "sample_2ed90142ad6c89c8.json",
+    "expected": [],
+    "family": "constant_time_comparison",
+    "language": "python",
+    "scenario_id": "signature_comparison",
+    "split": "development",
+    "witness": "Ordinary string comparison can expose a matching prefix through timing."
+  },
+  {
+    "id": "sample_30e5387b8def9653",
+    "name": "retry_progress fix",
+    "diff_file": "sample_30e5387b8def9653.diff",
+    "context_file": "sample_30e5387b8def9653.json",
+    "expected": [],
+    "family": "retry_termination",
+    "language": "python",
+    "scenario_id": "retry_progress",
+    "split": "development",
+    "witness": "An operation that always raises OSError is retried forever."
+  },
+  {
+    "id": "sample_325b2c4912a3faef",
+    "name": "remove_during_iteration regression",
+    "diff_file": "sample_325b2c4912a3faef.diff",
+    "context_file": "sample_325b2c4912a3faef.json",
+    "expected": [
+      {
+        "file_path": "app/service.py",
+        "line_number": 3,
+        "category": "BUG",
+        "severity": "MEDIUM",
+        "is_deletion_related": false
+      }
+    ],
+    "family": "iteration_mutation",
+    "language": "python",
+    "scenario_id": "remove_during_iteration",
+    "split": "holdout",
+    "witness": "Adjacent negatives such as [-1, -2] leave one negative behind."
+  },
+  {
+    "id": "sample_3330e88435fe8d17",
+    "name": "exception_order regression",
+    "diff_file": "sample_3330e88435fe8d17.diff",
+    "context_file": "sample_3330e88435fe8d17.json",
+    "expected": [
+      {
+        "file_path": "app/service.py",
+        "line_number": 5,
+        "category": "BUG",
+        "severity": "MEDIUM",
+        "is_deletion_related": false
+      }
+    ],
+    "family": "exception_contract",
+    "language": "python",
+    "scenario_id": "exception_order",
+    "split": "development",
+    "witness": "Invalid text raises ValueError instead of returning zero."
+  },
+  {
+    "id": "sample_35798c212c6683a1",
+    "name": "negative_index regression",
+    "diff_file": "sample_35798c212c6683a1.diff",
+    "context_file": "sample_35798c212c6683a1.json",
+    "expected": [
+      {
+        "file_path": "app/service.py",
+        "line_number": 3,
+        "category": "BUG",
+        "severity": "MEDIUM",
+        "is_deletion_related": false
+      }
+    ],
+    "family": "range_validation",
+    "language": "python",
+    "scenario_id": "negative_index",
+    "split": "holdout",
+    "witness": "Slot -1 returns the last item instead of raising."
+  },
+  {
+    "id": "sample_35cef8f8958fef1d",
+    "name": "ts_discriminator fix",
+    "diff_file": "sample_35cef8f8958fef1d.diff",
+    "context_file": "sample_35cef8f8958fef1d.json",
+    "expected": [],
+    "family": "type_narrowing",
+    "language": "typescript",
+    "scenario_id": "ts_discriminator",
+    "split": "holdout",
+    "witness": "A deleted event has no payload and the branch attempts to dereference it."
+  },
+  {
+    "id": "sample_378557f716054eed",
+    "name": "instance_list fix",
+    "diff_file": "sample_378557f716054eed.diff",
+    "context_file": "sample_378557f716054eed.json",
+    "expected": [],
+    "family": "object_aliasing",
+    "language": "python",
+    "scenario_id": "instance_list",
+    "split": "holdout",
+    "witness": "Two sessions append to the shared class-level list."
+  },
+  {
+    "id": "sample_38c6656a6dddba68",
+    "name": "reset_owner fix",
+    "diff_file": "sample_38c6656a6dddba68.diff",
+    "context_file": "sample_38c6656a6dddba68.json",
+    "expected": [],
+    "family": "identity_binding",
+    "language": "python",
+    "scenario_id": "reset_owner",
+    "split": "holdout",
+    "witness": "A valid token for account A can reset account B."
+  },
+  {
+    "id": "sample_392ab660d2a689b6",
+    "name": "dedup_identity regression",
+    "diff_file": "sample_392ab660d2a689b6.diff",
+    "context_file": "sample_392ab660d2a689b6.json",
+    "expected": [
+      {
+        "file_path": "app/service.py",
+        "line_number": 5,
+        "category": "BUG",
+        "severity": "MEDIUM",
+        "is_deletion_related": false
+      }
+    ],
+    "family": "identity_selection",
+    "language": "python",
+    "scenario_id": "dedup_identity",
+    "split": "validation",
+    "witness": "Two distinct accounts with the same display name collapse into one."
+  },
+  {
+    "id": "sample_3957452c06b45f17",
+    "name": "retry_progress regression",
+    "diff_file": "sample_3957452c06b45f17.diff",
+    "context_file": "sample_3957452c06b45f17.json",
+    "expected": [
+      {
+        "file_path": "app/service.py",
+        "line_number": 8,
+        "category": "BUG",
+        "severity": "MEDIUM",
+        "is_deletion_related": false
+      }
+    ],
+    "family": "retry_termination",
+    "language": "python",
+    "scenario_id": "retry_progress",
+    "split": "development",
+    "witness": "An operation that always raises OSError is retried forever."
+  },
+  {
+    "id": "sample_3a6a611c303c69be",
+    "name": "yaml_loader regression",
+    "diff_file": "sample_3a6a611c303c69be.diff",
+    "context_file": "sample_3a6a611c303c69be.json",
+    "expected": [
+      {
+        "file_path": "app/service.py",
+        "line_number": 4,
+        "category": "SECURITY",
+        "severity": "MEDIUM",
+        "is_deletion_related": false
+      }
+    ],
+    "family": "unsafe_deserialization",
+    "language": "python",
+    "scenario_id": "yaml_loader",
+    "split": "development",
+    "witness": "A YAML Python object tag can invoke an unsafe constructor."
+  },
+  {
+    "id": "sample_3c8f78b5b0e39b1b",
+    "name": "ts_discriminator regression",
+    "diff_file": "sample_3c8f78b5b0e39b1b.diff",
+    "context_file": "sample_3c8f78b5b0e39b1b.json",
+    "expected": [
+      {
+        "file_path": "app/service.ts",
+        "line_number": 4,
+        "category": "BUG",
+        "severity": "MEDIUM",
+        "is_deletion_related": false
+      }
+    ],
+    "family": "type_narrowing",
+    "language": "typescript",
+    "scenario_id": "ts_discriminator",
+    "split": "holdout",
+    "witness": "A deleted event has no payload and the branch attempts to dereference it."
+  },
+  {
+    "id": "sample_3f0ec6068f5dcb33",
+    "name": "js_zero_option regression",
+    "diff_file": "sample_3f0ec6068f5dcb33.diff",
+    "context_file": "sample_3f0ec6068f5dcb33.json",
+    "expected": [
+      {
+        "file_path": "app/service.js",
+        "line_number": 3,
+        "category": "BUG",
+        "severity": "MEDIUM",
+        "is_deletion_related": false
+      }
+    ],
+    "family": "falsy_values",
+    "language": "javascript",
+    "scenario_id": "js_zero_option",
+    "split": "validation",
+    "witness": "A timeout of zero is silently replaced by five seconds."
+  },
+  {
+    "id": "sample_4292467329a2b9fe",
+    "name": "ts_reverse_copy fix",
+    "diff_file": "sample_4292467329a2b9fe.diff",
+    "context_file": "sample_4292467329a2b9fe.json",
+    "expected": [],
+    "family": "iteration_mutation",
+    "language": "typescript",
+    "scenario_id": "ts_reverse_copy",
+    "split": "holdout",
+    "witness": "The caller's original array is reversed in place."
+  },
+  {
+    "id": "sample_436c972fee9d2e07",
+    "name": "query_input regression",
+    "diff_file": "sample_436c972fee9d2e07.diff",
+    "context_file": "sample_436c972fee9d2e07.json",
+    "expected": [
+      {
+        "file_path": "app/service.py",
+        "line_number": 3,
+        "category": "SECURITY",
+        "severity": "HIGH",
+        "is_deletion_related": false
+      }
+    ],
+    "family": "sql_injection",
+    "language": "python",
+    "scenario_id": "query_input",
+    "split": "development",
+    "witness": "An email containing a quote and SQL condition changes the query predicate."
+  },
+  {
+    "id": "sample_4571f2fbe823a97a",
+    "name": "ts_role_gate regression",
+    "diff_file": "sample_4571f2fbe823a97a.diff",
+    "context_file": "sample_4571f2fbe823a97a.json",
+    "expected": [
+      {
+        "file_path": "app/service.ts",
+        "line_number": 4,
+        "category": "SECURITY",
+        "severity": "HIGH",
+        "is_deletion_related": false
+      }
+    ],
+    "family": "authorization",
+    "language": "typescript",
+    "scenario_id": "ts_role_gate",
+    "split": "development",
+    "witness": "Viewers are granted administrator permissions."
+  },
+  {
+    "id": "sample_45aa059d4ae0ad7b",
+    "name": "ts_batch_results fix",
+    "diff_file": "sample_45aa059d4ae0ad7b.diff",
+    "context_file": "sample_45aa059d4ae0ad7b.json",
+    "expected": [],
+    "family": "async_completion",
+    "language": "typescript",
+    "scenario_id": "ts_batch_results",
+    "split": "development",
+    "witness": "The function returns an array of promises, not numeric results."
+  },
+  {
+    "id": "sample_467ed5b7e226efcb",
+    "name": "all_requirements fix",
+    "diff_file": "sample_467ed5b7e226efcb.diff",
+    "context_file": "sample_467ed5b7e226efcb.json",
+    "expected": [],
+    "family": "boolean_logic",
+    "language": "python",
+    "scenario_id": "all_requirements",
+    "split": "development",
+    "witness": "One passing check masks another failing check."
+  },
+  {
+    "id": "sample_46a2b8d8b362c1e7",
+    "name": "round_half_up fix",
+    "diff_file": "sample_46a2b8d8b362c1e7.diff",
+    "context_file": "sample_46a2b8d8b362c1e7.json",
+    "expected": [],
+    "family": "rounding_contract",
+    "language": "python",
+    "scenario_id": "round_half_up",
+    "split": "development",
+    "witness": "The decimal value '2.5' incorrectly rounds to 2."
+  },
+  {
+    "id": "sample_487e3efae11ef132",
+    "name": "aware_clock regression",
+    "diff_file": "sample_487e3efae11ef132.diff",
+    "context_file": "sample_487e3efae11ef132.json",
+    "expected": [
+      {
+        "file_path": "app/service.py",
+        "line_number": 4,
+        "category": "BUG",
+        "severity": "MEDIUM",
+        "is_deletion_related": false
+      }
+    ],
+    "family": "timezone_handling",
+    "language": "python",
+    "scenario_id": "aware_clock",
+    "split": "development",
+    "witness": "Comparing the naive current time to an aware deadline raises TypeError."
+  },
+  {
+    "id": "sample_48ceaeeceeeb869f",
+    "name": "role_policy regression",
+    "diff_file": "sample_48ceaeeceeeb869f.diff",
+    "context_file": "sample_48ceaeeceeeb869f.json",
+    "expected": [
+      {
+        "file_path": "app/service.py",
+        "line_number": 3,
+        "category": "SECURITY",
+        "severity": "HIGH",
+        "is_deletion_related": false
+      }
+    ],
+    "family": "authorization",
+    "language": "python",
+    "scenario_id": "role_policy",
+    "split": "development",
+    "witness": "A viewer is allowed to execute an account-management operation."
+  },
+  {
+    "id": "sample_4a0ecd1da170bfda",
+    "name": "password_storage regression",
+    "diff_file": "sample_4a0ecd1da170bfda.diff",
+    "context_file": "sample_4a0ecd1da170bfda.json",
+    "expected": [
+      {
+        "file_path": "app/service.py",
+        "line_number": 4,
+        "category": "SECURITY",
+        "severity": "HIGH",
+        "is_deletion_related": false
+      }
+    ],
+    "family": "password_storage",
+    "language": "python",
+    "scenario_id": "password_storage",
+    "split": "holdout",
+    "witness": "A database read exposes the submitted plaintext password."
+  },
+  {
+    "id": "sample_4a631143ce628eef",
+    "name": "iterator_materialization fix",
+    "diff_file": "sample_4a631143ce628eef.diff",
+    "context_file": "sample_4a631143ce628eef.json",
+    "expected": [],
+    "family": "iterator_exhaustion",
+    "language": "python",
+    "scenario_id": "iterator_materialization",
+    "split": "development",
+    "witness": "min consumes a generator before max tries to read it."
+  },
+  {
+    "id": "sample_4b167278ddf9d2ae",
+    "name": "reset_owner regression",
+    "diff_file": "sample_4b167278ddf9d2ae.diff",
+    "context_file": "sample_4b167278ddf9d2ae.json",
+    "expected": [
+      {
+        "file_path": "app/service.py",
+        "line_number": 3,
+        "category": "SECURITY",
+        "severity": "HIGH",
+        "is_deletion_related": true
+      }
+    ],
+    "family": "identity_binding",
+    "language": "python",
+    "scenario_id": "reset_owner",
+    "split": "holdout",
+    "witness": "A valid token for account A can reset account B."
+  },
+  {
+    "id": "sample_4f4f06e2775bda46",
+    "name": "queue_bound regression",
+    "diff_file": "sample_4f4f06e2775bda46.diff",
+    "context_file": "sample_4f4f06e2775bda46.json",
+    "expected": [
+      {
+        "file_path": "app/service.py",
+        "line_number": 4,
+        "category": "PERFORMANCE",
+        "severity": "MEDIUM",
+        "is_deletion_related": false
+      }
+    ],
+    "family": "memory_bounds",
+    "language": "python",
+    "scenario_id": "queue_bound",
+    "split": "validation",
+    "witness": "An arbitrarily slow consumer permits unbounded queued work."
+  },
+  {
+    "id": "sample_4f8b163b6394ddd3",
+    "name": "tenant_cache_key regression",
+    "diff_file": "sample_4f8b163b6394ddd3.diff",
+    "context_file": "sample_4f8b163b6394ddd3.json",
+    "expected": [
+      {
+        "file_path": "app/service.py",
+        "line_number": 3,
+        "category": "SECURITY",
+        "severity": "HIGH",
+        "is_deletion_related": false
+      }
+    ],
+    "family": "tenant_isolation",
+    "language": "python",
+    "scenario_id": "tenant_cache_key",
+    "split": "holdout",
+    "witness": "Tenants with the same user identifier receive each other's cached profile."
+  },
+  {
+    "id": "sample_5063be6ec1c5c6bd",
+    "name": "half_open_limit fix",
+    "diff_file": "sample_5063be6ec1c5c6bd.diff",
+    "context_file": "sample_5063be6ec1c5c6bd.json",
+    "expected": [],
+    "family": "range_validation",
+    "language": "python",
+    "scenario_id": "half_open_limit",
+    "split": "holdout",
+    "witness": "slot equal to length is incorrectly accepted."
+  },
+  {
+    "id": "sample_5089709ef414990e",
+    "name": "active_admin regression",
+    "diff_file": "sample_5089709ef414990e.diff",
+    "context_file": "sample_5089709ef414990e.json",
+    "expected": [
+      {
+        "file_path": "app/service.py",
+        "line_number": 3,
+        "category": "SECURITY",
+        "severity": "HIGH",
+        "is_deletion_related": false
+      }
+    ],
+    "family": "authorization",
+    "language": "python",
+    "scenario_id": "active_admin",
+    "split": "development",
+    "witness": "An active non-administrator is incorrectly authorized."
+  },
+  {
+    "id": "sample_51c41ce2bf890e41",
+    "name": "iterator_materialization regression",
+    "diff_file": "sample_51c41ce2bf890e41.diff",
+    "context_file": "sample_51c41ce2bf890e41.json",
+    "expected": [
+      {
+        "file_path": "app/service.py",
+        "line_number": 3,
+        "category": "BUG",
+        "severity": "MEDIUM",
+        "is_deletion_related": false
+      }
+    ],
+    "family": "iterator_exhaustion",
+    "language": "python",
+    "scenario_id": "iterator_materialization",
+    "split": "development",
+    "witness": "min consumes a generator before max tries to read it."
+  },
+  {
+    "id": "sample_53727a869511b736",
+    "name": "request_timeout regression",
+    "diff_file": "sample_53727a869511b736.diff",
+    "context_file": "sample_53727a869511b736.json",
+    "expected": [
+      {
+        "file_path": "app/service.py",
+        "line_number": 4,
+        "category": "BUG",
+        "severity": "MEDIUM",
+        "is_deletion_related": false
+      }
+    ],
+    "family": "timeout_contract",
+    "language": "python",
+    "scenario_id": "request_timeout",
+    "split": "holdout",
+    "witness": "A request that never completes is no longer bounded by the two-second budget."
+  },
+  {
+    "id": "sample_543c292b520c8a42",
+    "name": "js_numeric_sort fix",
+    "diff_file": "sample_543c292b520c8a42.diff",
+    "context_file": "sample_543c292b520c8a42.json",
+    "expected": [],
+    "family": "sorting_contract",
+    "language": "javascript",
+    "scenario_id": "js_numeric_sort",
+    "split": "validation",
+    "witness": "The values [2, 10] sort lexicographically as [10, 2]."
+  },
+  {
+    "id": "sample_559e5cab2e95929d",
+    "name": "js_async_iteration regression",
+    "diff_file": "sample_559e5cab2e95929d.diff",
+    "context_file": "sample_559e5cab2e95929d.json",
+    "expected": [
+      {
+        "file_path": "app/service.js",
+        "line_number": 3,
+        "category": "BUG",
+        "severity": "MEDIUM",
+        "is_deletion_related": false
+      }
+    ],
+    "family": "async_completion",
+    "language": "javascript",
+    "scenario_id": "js_async_iteration",
+    "split": "development",
+    "witness": "forEach does not await async callbacks, so the outer function resolves early."
+  },
+  {
+    "id": "sample_55ad3bfaf9a16b94",
+    "name": "retry_reset fix",
+    "diff_file": "sample_55ad3bfaf9a16b94.diff",
+    "context_file": "sample_55ad3bfaf9a16b94.json",
+    "expected": [],
+    "family": "retry_termination",
+    "language": "python",
+    "scenario_id": "retry_reset",
+    "split": "development",
+    "witness": "Every failing loop iteration restores the full retry budget."
+  },
+  {
+    "id": "sample_56a3870291fdb1da",
+    "name": "retained_handle fix",
+    "diff_file": "sample_56a3870291fdb1da.diff",
+    "context_file": "sample_56a3870291fdb1da.json",
+    "expected": [],
+    "family": "resource_lifetime",
+    "language": "python",
+    "scenario_id": "retained_handle",
+    "split": "development",
+    "witness": "Repeated calls retain open descriptors in the global list."
+  },
+  {
+    "id": "sample_57c4ffb210753d36",
+    "name": "minimum_choice fix",
+    "diff_file": "sample_57c4ffb210753d36.diff",
+    "context_file": "sample_57c4ffb210753d36.json",
+    "expected": [],
+    "family": "selection_contract",
+    "language": "python",
+    "scenario_id": "minimum_choice",
+    "split": "development",
+    "witness": "Prices 3 and 9 incorrectly select 9."
+  },
+  {
+    "id": "sample_5918935a69d586ce",
+    "name": "helper_units regression",
+    "diff_file": "sample_5918935a69d586ce.diff",
+    "context_file": "sample_5918935a69d586ce.json",
+    "expected": [
+      {
+        "file_path": "app/service.py",
+        "line_number": 4,
+        "category": "BUG",
+        "severity": "MEDIUM",
+        "is_deletion_related": false
+      }
+    ],
+    "family": "time_units",
+    "language": "python",
+    "scenario_id": "helper_units",
+    "split": "holdout",
+    "witness": "A 1000ms input becomes 1000 seconds instead of one."
+  },
+  {
+    "id": "sample_591ab32fb120a029",
+    "name": "full_identifier regression",
+    "diff_file": "sample_591ab32fb120a029.diff",
+    "context_file": "sample_591ab32fb120a029.json",
+    "expected": [
+      {
+        "file_path": "app/service.py",
+        "line_number": 4,
+        "category": "BUG",
+        "severity": "MEDIUM",
+        "is_deletion_related": false
+      }
+    ],
+    "family": "input_validation",
+    "language": "python",
+    "scenario_id": "full_identifier",
+    "split": "holdout",
+    "witness": "An input such as 'alice<script>' is incorrectly accepted."
+  },
+  {
+    "id": "sample_599f8e023a155923",
+    "name": "expiry_boundary regression",
+    "diff_file": "sample_599f8e023a155923.diff",
+    "context_file": "sample_599f8e023a155923.json",
+    "expected": [
+      {
+        "file_path": "app/service.py",
+        "line_number": 3,
+        "category": "BUG",
+        "severity": "MEDIUM",
+        "is_deletion_related": false
+      }
+    ],
+    "family": "time_boundaries",
+    "language": "python",
+    "scenario_id": "expiry_boundary",
+    "split": "development",
+    "witness": "A job is still live exactly at its deadline."
+  },
+  {
+    "id": "sample_59abcb4ab1c3fc35",
+    "name": "retry_reset regression",
+    "diff_file": "sample_59abcb4ab1c3fc35.diff",
+    "context_file": "sample_59abcb4ab1c3fc35.json",
+    "expected": [
+      {
+        "file_path": "app/service.py",
+        "line_number": 5,
+        "category": "BUG",
+        "severity": "MEDIUM",
+        "is_deletion_related": false
+      }
+    ],
+    "family": "retry_termination",
+    "language": "python",
+    "scenario_id": "retry_reset",
+    "split": "development",
+    "witness": "Every failing loop iteration restores the full retry budget."
+  },
+  {
+    "id": "sample_5b2ccb7b61f97641",
+    "name": "helper_coroutine fix",
+    "diff_file": "sample_5b2ccb7b61f97641.diff",
+    "context_file": "sample_5b2ccb7b61f97641.json",
+    "expected": [],
+    "family": "async_completion",
+    "language": "python",
+    "scenario_id": "helper_coroutine",
+    "split": "development",
+    "witness": "The caller receives a coroutine object instead of the fetched value."
+  },
+  {
+    "id": "sample_5b8f2a8163755ad9",
+    "name": "nested_copy regression",
+    "diff_file": "sample_5b8f2a8163755ad9.diff",
+    "context_file": "sample_5b8f2a8163755ad9.json",
+    "expected": [
+      {
+        "file_path": "app/service.py",
+        "line_number": 4,
+        "category": "BUG",
+        "severity": "MEDIUM",
+        "is_deletion_related": false
+      }
+    ],
+    "family": "copy_isolation",
+    "language": "python",
+    "scenario_id": "nested_copy",
+    "split": "holdout",
+    "witness": "Appending to an original nested list changes the snapshot."
+  },
+  {
+    "id": "sample_5de40cb0170221fb",
+    "name": "queue_bound fix",
+    "diff_file": "sample_5de40cb0170221fb.diff",
+    "context_file": "sample_5de40cb0170221fb.json",
+    "expected": [],
+    "family": "memory_bounds",
+    "language": "python",
+    "scenario_id": "queue_bound",
+    "split": "validation",
+    "witness": "An arbitrarily slow consumer permits unbounded queued work."
+  },
+  {
+    "id": "sample_5e3354e7ace20392",
+    "name": "instance_list regression",
+    "diff_file": "sample_5e3354e7ace20392.diff",
+    "context_file": "sample_5e3354e7ace20392.json",
+    "expected": [
+      {
+        "file_path": "app/service.py",
+        "line_number": 5,
+        "category": "BUG",
+        "severity": "MEDIUM",
+        "is_deletion_related": false
+      }
+    ],
+    "family": "object_aliasing",
+    "language": "python",
+    "scenario_id": "instance_list",
+    "split": "holdout",
+    "witness": "Two sessions append to the shared class-level list."
+  },
+  {
+    "id": "sample_5e9e118f1d10e327",
+    "name": "minimum_choice regression",
+    "diff_file": "sample_5e9e118f1d10e327.diff",
+    "context_file": "sample_5e9e118f1d10e327.json",
+    "expected": [
+      {
+        "file_path": "app/service.py",
+        "line_number": 3,
+        "category": "BUG",
+        "severity": "MEDIUM",
+        "is_deletion_related": false
+      }
+    ],
+    "family": "selection_contract",
+    "language": "python",
+    "scenario_id": "minimum_choice",
+    "split": "development",
+    "witness": "Prices 3 and 9 incorrectly select 9."
+  },
+  {
+    "id": "sample_603d58359ed1b17e",
+    "name": "numeric_sql_conversion fix",
+    "diff_file": "sample_603d58359ed1b17e.diff",
+    "context_file": "sample_603d58359ed1b17e.json",
+    "expected": [],
+    "family": "sql_injection",
+    "language": "python",
+    "scenario_id": "numeric_sql_conversion",
+    "split": "development",
+    "witness": "The string '0 OR 1=1' reaches the SQL predicate without numeric conversion."
+  },
+  {
+    "id": "sample_629f0cafba4fa2dd",
+    "name": "nullable_profile fix",
+    "diff_file": "sample_629f0cafba4fa2dd.diff",
+    "context_file": "sample_629f0cafba4fa2dd.json",
+    "expected": [],
+    "family": "nullability",
+    "language": "python",
+    "scenario_id": "nullable_profile",
+    "split": "development",
+    "witness": "Calling label() dereferences None."
+  },
+  {
+    "id": "sample_6406ed2e88b1c205",
+    "name": "js_dom_text regression",
+    "diff_file": "sample_6406ed2e88b1c205.diff",
+    "context_file": "sample_6406ed2e88b1c205.json",
+    "expected": [
+      {
+        "file_path": "app/service.js",
+        "line_number": 3,
+        "category": "SECURITY",
+        "severity": "HIGH",
+        "is_deletion_related": false
+      }
+    ],
+    "family": "cross_site_scripting",
+    "language": "javascript",
+    "scenario_id": "js_dom_text",
+    "split": "validation",
+    "witness": "An HTML element with an event handler executes attacker-controlled code."
+  },
+  {
+    "id": "sample_65fbaa040b0543e0",
+    "name": "aware_clock fix",
+    "diff_file": "sample_65fbaa040b0543e0.diff",
+    "context_file": "sample_65fbaa040b0543e0.json",
+    "expected": [],
+    "family": "timezone_handling",
+    "language": "python",
+    "scenario_id": "aware_clock",
+    "split": "development",
+    "witness": "Comparing the naive current time to an aware deadline raises TypeError."
+  },
+  {
+    "id": "sample_6639c258f16a43c6",
+    "name": "ts_epoch_units regression",
+    "diff_file": "sample_6639c258f16a43c6.diff",
+    "context_file": "sample_6639c258f16a43c6.json",
+    "expected": [
+      {
+        "file_path": "app/service.ts",
+        "line_number": 3,
+        "category": "BUG",
+        "severity": "MEDIUM",
+        "is_deletion_related": false
+      }
+    ],
+    "family": "time_units",
+    "language": "typescript",
+    "scenario_id": "ts_epoch_units",
+    "split": "holdout",
+    "witness": "A current Unix timestamp becomes a date near the start of 1970."
+  },
+  {
+    "id": "sample_67a8fe61b46b08a2",
+    "name": "jwt_verification regression",
+    "diff_file": "sample_67a8fe61b46b08a2.diff",
+    "context_file": "sample_67a8fe61b46b08a2.json",
+    "expected": [
+      {
+        "file_path": "app/service.py",
+        "line_number": 4,
+        "category": "SECURITY",
+        "severity": "HIGH",
+        "is_deletion_related": false
+      }
+    ],
+    "family": "signature_verification",
+    "language": "python",
+    "scenario_id": "jwt_verification",
+    "split": "development",
+    "witness": "A token with an invalid signature is decoded without verification."
+  },
+  {
+    "id": "sample_6c0d1000b404a6c0",
+    "name": "iterator_reuse fix",
+    "diff_file": "sample_6c0d1000b404a6c0.diff",
+    "context_file": "sample_6c0d1000b404a6c0.json",
+    "expected": [],
+    "family": "iterator_exhaustion",
+    "language": "python",
+    "scenario_id": "iterator_reuse",
+    "split": "development",
+    "witness": "Counting consumes the iterator, so a nonempty input has a zero sum."
+  },
+  {
+    "id": "sample_6d8336e8a0e86952",
+    "name": "event_loop_block fix",
+    "diff_file": "sample_6d8336e8a0e86952.diff",
+    "context_file": "sample_6d8336e8a0e86952.json",
+    "expected": [],
+    "family": "event_loop_blocking",
+    "language": "python",
+    "scenario_id": "event_loop_block",
+    "split": "development",
+    "witness": "A long sleep blocks every other task on the event-loop thread."
+  },
+  {
+    "id": "sample_6e234ba532e979d2",
+    "name": "await_persistence fix",
+    "diff_file": "sample_6e234ba532e979d2.diff",
+    "context_file": "sample_6e234ba532e979d2.json",
+    "expected": [],
+    "family": "async_completion",
+    "language": "python",
+    "scenario_id": "await_persistence",
+    "split": "development",
+    "witness": "The coroutine is discarded and persistence never runs."
+  },
+  {
+    "id": "sample_6ffb9f5b6e28664d",
+    "name": "ts_throw_error fix",
+    "diff_file": "sample_6ffb9f5b6e28664d.diff",
+    "context_file": "sample_6ffb9f5b6e28664d.json",
+    "expected": [],
+    "family": "exception_contract",
+    "language": "typescript",
+    "scenario_id": "ts_throw_error",
+    "split": "development",
+    "witness": "An HTTP failure resolves with an Error object instead of rejecting."
+  },
+  {
+    "id": "sample_702655be293d1151",
+    "name": "inclusive_loop regression",
+    "diff_file": "sample_702655be293d1151.diff",
+    "context_file": "sample_702655be293d1151.json",
+    "expected": [
+      {
+        "file_path": "app/service.py",
+        "line_number": 4,
+        "category": "BUG",
+        "severity": "MEDIUM",
+        "is_deletion_related": false
+      }
+    ],
+    "family": "loop_bounds",
+    "language": "python",
+    "scenario_id": "inclusive_loop",
+    "split": "holdout",
+    "witness": "The final iteration indexes rows[len(rows)]."
+  },
+  {
+    "id": "sample_721926ed055c6cd9",
+    "name": "js_fetch_await fix",
+    "diff_file": "sample_721926ed055c6cd9.diff",
+    "context_file": "sample_721926ed055c6cd9.json",
+    "expected": [],
+    "family": "async_completion",
+    "language": "javascript",
+    "scenario_id": "js_fetch_await",
+    "split": "development",
+    "witness": "The Promise has no json method and the function throws."
+  },
+  {
+    "id": "sample_72728855a4c64fe4",
+    "name": "nested_copy fix",
+    "diff_file": "sample_72728855a4c64fe4.diff",
+    "context_file": "sample_72728855a4c64fe4.json",
+    "expected": [],
+    "family": "copy_isolation",
+    "language": "python",
+    "scenario_id": "nested_copy",
+    "split": "holdout",
+    "witness": "Appending to an original nested list changes the snapshot."
+  },
+  {
+    "id": "sample_72b96988636eb569",
+    "name": "batch_queries fix",
+    "diff_file": "sample_72b96988636eb569.diff",
+    "context_file": "sample_72b96988636eb569.json",
+    "expected": [],
+    "family": "database_roundtrips",
+    "language": "python",
+    "scenario_id": "batch_queries",
+    "split": "development",
+    "witness": "A thousand identifiers cause a thousand database roundtrips."
+  },
+  {
+    "id": "sample_73570cc5c9e414e7",
+    "name": "jwt_verification fix",
+    "diff_file": "sample_73570cc5c9e414e7.diff",
+    "context_file": "sample_73570cc5c9e414e7.json",
+    "expected": [],
+    "family": "signature_verification",
+    "language": "python",
+    "scenario_id": "jwt_verification",
+    "split": "development",
+    "witness": "A token with an invalid signature is decoded without verification."
+  },
+  {
+    "id": "sample_75c19492ac1a73ce",
+    "name": "finally_override fix",
+    "diff_file": "sample_75c19492ac1a73ce.diff",
+    "context_file": "sample_75c19492ac1a73ce.json",
+    "expected": [],
+    "family": "exception_contract",
+    "language": "python",
+    "scenario_id": "finally_override",
+    "split": "development",
+    "witness": "The finally return suppresses an operation exception."
+  },
+  {
+    "id": "sample_775d920c30ce4f33",
+    "name": "deserialization fix",
+    "diff_file": "sample_775d920c30ce4f33.diff",
+    "context_file": "sample_775d920c30ce4f33.json",
+    "expected": [],
+    "family": "unsafe_deserialization",
+    "language": "python",
+    "scenario_id": "deserialization",
+    "split": "development",
+    "witness": "A crafted pickle can invoke object constructors while being decoded."
+  },
+  {
+    "id": "sample_7849e21e959a3336",
+    "name": "invoice_tenant regression",
+    "diff_file": "sample_7849e21e959a3336.diff",
+    "context_file": "sample_7849e21e959a3336.json",
+    "expected": [
+      {
+        "file_path": "app/service.py",
+        "line_number": 4,
+        "category": "SECURITY",
+        "severity": "HIGH",
+        "is_deletion_related": true
+      }
+    ],
+    "family": "tenant_isolation",
+    "language": "python",
+    "scenario_id": "invoice_tenant",
+    "split": "holdout",
+    "witness": "Supplying another tenant's invoice identifier deletes that invoice."
+  },
+  {
+    "id": "sample_78977fc7481b9001",
+    "name": "atomic_transfer regression",
+    "diff_file": "sample_78977fc7481b9001.diff",
+    "context_file": "sample_78977fc7481b9001.json",
+    "expected": [
+      {
+        "file_path": "app/service.py",
+        "line_number": 8,
+        "category": "BUG",
+        "severity": "MEDIUM",
+        "is_deletion_related": true
+      }
+    ],
+    "family": "transaction_atomicity",
+    "language": "python",
+    "scenario_id": "atomic_transfer",
+    "split": "validation",
+    "witness": "A missing target raises after debiting the source, leaving partial state."
+  },
+  {
+    "id": "sample_7a64faf876f144ed",
+    "name": "ratio regression",
+    "diff_file": "sample_7a64faf876f144ed.diff",
+    "context_file": "sample_7a64faf876f144ed.json",
+    "expected": [
+      {
+        "file_path": "app/service.py",
+        "line_number": 3,
+        "category": "BUG",
+        "severity": "MEDIUM",
+        "is_deletion_related": false
+      }
+    ],
+    "family": "numeric_precision",
+    "language": "python",
+    "scenario_id": "ratio",
+    "split": "holdout",
+    "witness": "1 completed item out of 2 reports zero progress."
+  },
+  {
+    "id": "sample_7a8e3c27de83cf26",
+    "name": "public_signing_key fix",
+    "diff_file": "sample_7a8e3c27de83cf26.diff",
+    "context_file": "sample_7a8e3c27de83cf26.json",
+    "expected": [],
+    "family": "credential_handling",
+    "language": "python",
+    "scenario_id": "public_signing_key",
+    "split": "holdout",
+    "witness": "A reader of the public literal can forge the same signatures."
+  },
+  {
+    "id": "sample_7bcd131471a28294",
+    "name": "ts_throw_error regression",
+    "diff_file": "sample_7bcd131471a28294.diff",
+    "context_file": "sample_7bcd131471a28294.json",
+    "expected": [
+      {
+        "file_path": "app/service.ts",
+        "line_number": 3,
+        "category": "BUG",
+        "severity": "MEDIUM",
+        "is_deletion_related": false
+      }
+    ],
+    "family": "exception_contract",
+    "language": "typescript",
+    "scenario_id": "ts_throw_error",
+    "split": "development",
+    "witness": "An HTTP failure resolves with an Error object instead of rejecting."
+  },
+  {
+    "id": "sample_7c2cffae5314505d",
+    "name": "shared_default regression",
+    "diff_file": "sample_7c2cffae5314505d.diff",
+    "context_file": "sample_7c2cffae5314505d.json",
+    "expected": [
+      {
+        "file_path": "app/service.py",
+        "line_number": 1,
+        "category": "BUG",
+        "severity": "MEDIUM",
+        "is_deletion_related": false
+      }
+    ],
+    "family": "mutable_defaults",
+    "language": "python",
+    "scenario_id": "shared_default",
+    "split": "development",
+    "witness": "Two calls without an explicit list share and accumulate events."
+  },
+  {
+    "id": "sample_7cf7582ee7b461d9",
+    "name": "ts_array_guard regression",
+    "diff_file": "sample_7cf7582ee7b461d9.diff",
+    "context_file": "sample_7cf7582ee7b461d9.json",
+    "expected": [
+      {
+        "file_path": "app/service.ts",
+        "line_number": 3,
+        "category": "BUG",
+        "severity": "MEDIUM",
+        "is_deletion_related": false
+      }
+    ],
+    "family": "type_narrowing",
+    "language": "typescript",
+    "scenario_id": "ts_array_guard",
+    "split": "holdout",
+    "witness": "null passes the object check and then causes a method call on null."
+  },
+  {
+    "id": "sample_7e1abd7ff5348746",
+    "name": "counter_lock regression",
+    "diff_file": "sample_7e1abd7ff5348746.diff",
+    "context_file": "sample_7e1abd7ff5348746.json",
+    "expected": [
+      {
+        "file_path": "app/service.py",
+        "line_number": 8,
+        "category": "BUG",
+        "severity": "MEDIUM",
+        "is_deletion_related": false
+      }
+    ],
+    "family": "atomic_updates",
+    "language": "python",
+    "scenario_id": "counter_lock",
+    "split": "holdout",
+    "witness": "Two threads can read the same old value and lose an increment."
+  },
+  {
+    "id": "sample_7fdf56d2a779d9c4",
+    "name": "role_policy fix",
+    "diff_file": "sample_7fdf56d2a779d9c4.diff",
+    "context_file": "sample_7fdf56d2a779d9c4.json",
+    "expected": [],
+    "family": "authorization",
+    "language": "python",
+    "scenario_id": "role_policy",
+    "split": "development",
+    "witness": "A viewer is allowed to execute an account-management operation."
+  },
+  {
+    "id": "sample_8224202115090380",
+    "name": "public_signing_key regression",
+    "diff_file": "sample_8224202115090380.diff",
+    "context_file": "sample_8224202115090380.json",
+    "expected": [
+      {
+        "file_path": "app/service.py",
+        "line_number": 4,
+        "category": "SECURITY",
+        "severity": "HIGH",
+        "is_deletion_related": false
+      }
+    ],
+    "family": "credential_handling",
+    "language": "python",
+    "scenario_id": "public_signing_key",
+    "split": "holdout",
+    "witness": "A reader of the public literal can forge the same signatures."
+  },
+  {
+    "id": "sample_8267ea80348aee76",
+    "name": "helper_units fix",
+    "diff_file": "sample_8267ea80348aee76.diff",
+    "context_file": "sample_8267ea80348aee76.json",
+    "expected": [],
+    "family": "time_units",
+    "language": "python",
+    "scenario_id": "helper_units",
+    "split": "holdout",
+    "witness": "A 1000ms input becomes 1000 seconds instead of one."
+  },
+  {
+    "id": "sample_82bf2f6ac629028f",
+    "name": "js_prototype_boundary fix",
+    "diff_file": "sample_82bf2f6ac629028f.diff",
+    "context_file": "sample_82bf2f6ac629028f.json",
+    "expected": [],
+    "family": "prototype_pollution",
+    "language": "javascript",
+    "scenario_id": "js_prototype_boundary",
+    "split": "development",
+    "witness": "An own JSON __proto__ property changes the target prototype."
+  },
+  {
+    "id": "sample_836ecda77b7423d3",
+    "name": "lock_identity fix",
+    "diff_file": "sample_836ecda77b7423d3.diff",
+    "context_file": "sample_836ecda77b7423d3.json",
+    "expected": [],
+    "family": "atomic_updates",
+    "language": "python",
+    "scenario_id": "lock_identity",
+    "split": "holdout",
+    "witness": "Different calls hold different locks and can interleave the update."
+  },
+  {
+    "id": "sample_8579edd56292d964",
+    "name": "js_map_return regression",
+    "diff_file": "sample_8579edd56292d964.diff",
+    "context_file": "sample_8579edd56292d964.json",
+    "expected": [
+      {
+        "file_path": "app/service.js",
+        "line_number": 3,
+        "category": "BUG",
+        "severity": "MEDIUM",
+        "is_deletion_related": false
+      }
+    ],
+    "family": "return_contract",
+    "language": "javascript",
+    "scenario_id": "js_map_return",
+    "split": "development",
+    "witness": "Every result element becomes undefined."
+  },
+  {
+    "id": "sample_8700993ffc3dd7e3",
+    "name": "ts_money_units regression",
+    "diff_file": "sample_8700993ffc3dd7e3.diff",
+    "context_file": "sample_8700993ffc3dd7e3.json",
+    "expected": [
+      {
+        "file_path": "app/service.ts",
+        "line_number": 3,
+        "category": "BUG",
+        "severity": "MEDIUM",
+        "is_deletion_related": false
+      }
+    ],
+    "family": "numeric_units",
+    "language": "typescript",
+    "scenario_id": "ts_money_units",
+    "split": "development",
+    "witness": "Two dollars become 20 cents instead of 200."
+  },
+  {
+    "id": "sample_885ff4a5b71b32e8",
+    "name": "js_nullable regression",
+    "diff_file": "sample_885ff4a5b71b32e8.diff",
+    "context_file": "sample_885ff4a5b71b32e8.json",
+    "expected": [
+      {
+        "file_path": "app/service.js",
+        "line_number": 3,
+        "category": "BUG",
+        "severity": "MEDIUM",
+        "is_deletion_related": false
+      }
+    ],
+    "family": "nullability",
+    "language": "javascript",
+    "scenario_id": "js_nullable",
+    "split": "development",
+    "witness": "Passing null throws instead of returning an empty label."
+  },
+  {
+    "id": "sample_88b3f83840cbaa74",
+    "name": "decimal_money regression",
+    "diff_file": "sample_88b3f83840cbaa74.diff",
+    "context_file": "sample_88b3f83840cbaa74.json",
+    "expected": [
+      {
+        "file_path": "app/service.py",
+        "line_number": 4,
+        "category": "BUG",
+        "severity": "MEDIUM",
+        "is_deletion_related": false
+      }
+    ],
+    "family": "numeric_precision",
+    "language": "python",
+    "scenario_id": "decimal_money",
+    "split": "holdout",
+    "witness": "A float such as 0.1 becomes a long binary-approximation decimal."
+  },
+  {
+    "id": "sample_8a3243a3f71ec5d6",
+    "name": "js_fetch_await regression",
+    "diff_file": "sample_8a3243a3f71ec5d6.diff",
+    "context_file": "sample_8a3243a3f71ec5d6.json",
+    "expected": [
+      {
+        "file_path": "app/service.js",
+        "line_number": 3,
+        "category": "BUG",
+        "severity": "MEDIUM",
+        "is_deletion_related": false
+      }
+    ],
+    "family": "async_completion",
+    "language": "javascript",
+    "scenario_id": "js_fetch_await",
+    "split": "development",
+    "witness": "The Promise has no json method and the function throws."
+  },
+  {
+    "id": "sample_8a3bc9ada1227661",
+    "name": "argument_order regression",
+    "diff_file": "sample_8a3bc9ada1227661.diff",
+    "context_file": "sample_8a3bc9ada1227661.json",
+    "expected": [
+      {
+        "file_path": "app/service.py",
+        "line_number": 4,
+        "category": "BUG",
+        "severity": "MEDIUM",
+        "is_deletion_related": false
+      }
+    ],
+    "family": "cross_file_contract",
+    "language": "python",
+    "scenario_id": "argument_order",
+    "split": "validation",
+    "witness": "subtotal 100, discount 20 and fee 5 produce 115 instead of 85."
+  },
+  {
+    "id": "sample_8c52a3125abc31ac",
+    "name": "download_root regression",
+    "diff_file": "sample_8c52a3125abc31ac.diff",
+    "context_file": "sample_8c52a3125abc31ac.json",
+    "expected": [
+      {
+        "file_path": "app/service.py",
+        "line_number": 6,
+        "category": "SECURITY",
+        "severity": "HIGH",
+        "is_deletion_related": true
+      }
+    ],
+    "family": "path_containment",
+    "language": "python",
+    "scenario_id": "download_root",
+    "split": "development",
+    "witness": "A '../private.txt' request escapes the root."
+  },
+  {
+    "id": "sample_8d2981debe4d037b",
+    "name": "counter_lock fix",
+    "diff_file": "sample_8d2981debe4d037b.diff",
+    "context_file": "sample_8d2981debe4d037b.json",
+    "expected": [],
+    "family": "atomic_updates",
+    "language": "python",
+    "scenario_id": "counter_lock",
+    "split": "holdout",
+    "witness": "Two threads can read the same old value and lose an increment."
+  },
+  {
+    "id": "sample_8f7a9389fc7d68c8",
+    "name": "replay_window fix",
+    "diff_file": "sample_8f7a9389fc7d68c8.diff",
+    "context_file": "sample_8f7a9389fc7d68c8.json",
+    "expected": [],
+    "family": "expiry_validation",
+    "language": "python",
+    "scenario_id": "replay_window",
+    "split": "development",
+    "witness": "A credential aged 600 seconds passes a 60-second maximum age."
+  },
+  {
+    "id": "sample_8f9abcf73c35ff52",
+    "name": "js_query regression",
+    "diff_file": "sample_8f9abcf73c35ff52.diff",
+    "context_file": "sample_8f9abcf73c35ff52.json",
+    "expected": [
+      {
+        "file_path": "app/service.js",
+        "line_number": 3,
+        "category": "SECURITY",
+        "severity": "HIGH",
+        "is_deletion_related": false
+      }
+    ],
+    "family": "sql_injection",
+    "language": "javascript",
+    "scenario_id": "js_query",
+    "split": "development",
+    "witness": "A quote and SQL predicate in email alter the query structure."
+  },
+  {
+    "id": "sample_93b505ad679b16ae",
+    "name": "tls_validation fix",
+    "diff_file": "sample_93b505ad679b16ae.diff",
+    "context_file": "sample_93b505ad679b16ae.json",
+    "expected": [],
+    "family": "tls_verification",
+    "language": "python",
+    "scenario_id": "tls_validation",
+    "split": "validation",
+    "witness": "An untrusted server certificate is accepted during a report fetch."
+  },
+  {
+    "id": "sample_9426f669717ad204",
+    "name": "numeric_maximum fix",
+    "diff_file": "sample_9426f669717ad204.diff",
+    "context_file": "sample_9426f669717ad204.json",
+    "expected": [],
+    "family": "numeric_coercion",
+    "language": "python",
+    "scenario_id": "numeric_maximum",
+    "split": "holdout",
+    "witness": "Inputs '2' and '10' select '2' lexicographically."
+  },
+  {
+    "id": "sample_9437ca4e40b0a479",
+    "name": "finally_override regression",
+    "diff_file": "sample_9437ca4e40b0a479.diff",
+    "context_file": "sample_9437ca4e40b0a479.json",
+    "expected": [
+      {
+        "file_path": "app/service.py",
+        "line_number": 6,
+        "category": "BUG",
+        "severity": "MEDIUM",
+        "is_deletion_related": true
+      }
+    ],
+    "family": "exception_contract",
+    "language": "python",
+    "scenario_id": "finally_override",
+    "split": "development",
+    "witness": "The finally return suppresses an operation exception."
+  },
+  {
+    "id": "sample_95c4b243447d7e8b",
+    "name": "js_array_index fix",
+    "diff_file": "sample_95c4b243447d7e8b.diff",
+    "context_file": "sample_95c4b243447d7e8b.json",
+    "expected": [],
+    "family": "sequence_bounds",
+    "language": "javascript",
+    "scenario_id": "js_array_index",
+    "split": "development",
+    "witness": "Every nonempty array returns undefined instead of its last value."
+  },
+  {
+    "id": "sample_9737cf0fe7eee0f8",
+    "name": "download_root fix",
+    "diff_file": "sample_9737cf0fe7eee0f8.diff",
+    "context_file": "sample_9737cf0fe7eee0f8.json",
+    "expected": [],
+    "family": "path_containment",
+    "language": "python",
+    "scenario_id": "download_root",
+    "split": "development",
+    "witness": "A '../private.txt' request escapes the root."
+  },
+  {
+    "id": "sample_980b2e0cfbfeef47",
+    "name": "ts_role_gate fix",
+    "diff_file": "sample_980b2e0cfbfeef47.diff",
+    "context_file": "sample_980b2e0cfbfeef47.json",
+    "expected": [],
+    "family": "authorization",
+    "language": "typescript",
+    "scenario_id": "ts_role_gate",
+    "split": "development",
+    "witness": "Viewers are granted administrator permissions."
+  },
+  {
+    "id": "sample_99d089d8d6dd72e8",
+    "name": "shell_boundary fix",
+    "diff_file": "sample_99d089d8d6dd72e8.diff",
+    "context_file": "sample_99d089d8d6dd72e8.json",
+    "expected": [],
+    "family": "command_injection",
+    "language": "python",
+    "scenario_id": "shell_boundary",
+    "split": "development",
+    "witness": "A search string containing a shell separator can execute a second command."
+  },
+  {
+    "id": "sample_9ba5c64171fb61aa",
+    "name": "optional_dependency fix",
+    "diff_file": "sample_9ba5c64171fb61aa.diff",
+    "context_file": "sample_9ba5c64171fb61aa.json",
+    "expected": [],
+    "family": "nullability",
+    "language": "python",
+    "scenario_id": "optional_dependency",
+    "split": "development",
+    "witness": "A missing database row causes a None dereference."
+  },
+  {
+    "id": "sample_9e3cf86ae466df50",
+    "name": "js_nullable fix",
+    "diff_file": "sample_9e3cf86ae466df50.diff",
+    "context_file": "sample_9e3cf86ae466df50.json",
+    "expected": [],
+    "family": "nullability",
+    "language": "javascript",
+    "scenario_id": "js_nullable",
+    "split": "development",
+    "witness": "Passing null throws instead of returning an empty label."
+  },
+  {
+    "id": "sample_9e8c452ecd8f39ca",
+    "name": "await_batch fix",
+    "diff_file": "sample_9e8c452ecd8f39ca.diff",
+    "context_file": "sample_9e8c452ecd8f39ca.json",
+    "expected": [],
+    "family": "async_completion",
+    "language": "python",
+    "scenario_id": "await_batch",
+    "split": "development",
+    "witness": "The returned collection contains unfinished Task objects."
+  },
+  {
+    "id": "sample_a197e2d4df1fc4ff",
+    "name": "matrix_alias fix",
+    "diff_file": "sample_a197e2d4df1fc4ff.diff",
+    "context_file": "sample_a197e2d4df1fc4ff.json",
+    "expected": [],
+    "family": "object_aliasing",
+    "language": "python",
+    "scenario_id": "matrix_alias",
+    "split": "holdout",
+    "witness": "Changing one cell also changes that column in every row."
+  },
+  {
+    "id": "sample_a34a4219dc9d2853",
+    "name": "priority_order regression",
+    "diff_file": "sample_a34a4219dc9d2853.diff",
+    "context_file": "sample_a34a4219dc9d2853.json",
+    "expected": [
+      {
+        "file_path": "app/service.py",
+        "line_number": 3,
+        "category": "BUG",
+        "severity": "MEDIUM",
+        "is_deletion_related": false
+      }
+    ],
+    "family": "sorting_contract",
+    "language": "python",
+    "scenario_id": "priority_order",
+    "split": "validation",
+    "witness": "A low-priority job runs before a high-priority job."
+  },
+  {
+    "id": "sample_a394c3ffae01b5d9",
+    "name": "invoice_tenant fix",
+    "diff_file": "sample_a394c3ffae01b5d9.diff",
+    "context_file": "sample_a394c3ffae01b5d9.json",
+    "expected": [],
+    "family": "tenant_isolation",
+    "language": "python",
+    "scenario_id": "invoice_tenant",
+    "split": "holdout",
+    "witness": "Supplying another tenant's invoice identifier deletes that invoice."
+  },
+  {
+    "id": "sample_a4544efba11490c8",
+    "name": "ttl_units regression",
+    "diff_file": "sample_a4544efba11490c8.diff",
+    "context_file": "sample_a4544efba11490c8.json",
+    "expected": [
+      {
+        "file_path": "app/service.py",
+        "line_number": 3,
+        "category": "BUG",
+        "severity": "MEDIUM",
+        "is_deletion_related": false
+      }
+    ],
+    "family": "time_units",
+    "language": "python",
+    "scenario_id": "ttl_units",
+    "split": "holdout",
+    "witness": "An entry survives for 1000 minutes instead of one minute."
+  },
+  {
+    "id": "sample_a45933ee65c6dd8c",
+    "name": "signature_comparison regression",
+    "diff_file": "sample_a45933ee65c6dd8c.diff",
+    "context_file": "sample_a45933ee65c6dd8c.json",
+    "expected": [
+      {
+        "file_path": "app/service.py",
+        "line_number": 4,
+        "category": "SECURITY",
+        "severity": "MEDIUM",
+        "is_deletion_related": false
+      }
+    ],
+    "family": "constant_time_comparison",
+    "language": "python",
+    "scenario_id": "signature_comparison",
+    "split": "development",
+    "witness": "Ordinary string comparison can expose a matching prefix through timing."
+  },
+  {
+    "id": "sample_a511bd163bc6a1ea",
+    "name": "shell_boundary regression",
+    "diff_file": "sample_a511bd163bc6a1ea.diff",
+    "context_file": "sample_a511bd163bc6a1ea.json",
+    "expected": [
+      {
+        "file_path": "app/service.py",
+        "line_number": 4,
+        "category": "SECURITY",
+        "severity": "HIGH",
+        "is_deletion_related": false
+      }
+    ],
+    "family": "command_injection",
+    "language": "python",
+    "scenario_id": "shell_boundary",
+    "split": "development",
+    "witness": "A search string containing a shell separator can execute a second command."
+  },
+  {
+    "id": "sample_a6a96e4ed27ccc6b",
+    "name": "slice_size fix",
+    "diff_file": "sample_a6a96e4ed27ccc6b.diff",
+    "context_file": "sample_a6a96e4ed27ccc6b.json",
+    "expected": [],
+    "family": "slice_bounds",
+    "language": "python",
+    "scenario_id": "slice_size",
+    "split": "validation",
+    "witness": "A page of size 1 always returns an empty slice."
+  },
+  {
+    "id": "sample_acf4ee6b8b8adeb6",
+    "name": "helper_exception fix",
+    "diff_file": "sample_acf4ee6b8b8adeb6.diff",
+    "context_file": "sample_acf4ee6b8b8adeb6.json",
+    "expected": [],
+    "family": "exception_contract",
+    "language": "python",
+    "scenario_id": "helper_exception",
+    "split": "development",
+    "witness": "A missing key propagates LookupError instead of returning None."
+  },
+  {
+    "id": "sample_ad507ff96a597b54",
+    "name": "ts_money_units fix",
+    "diff_file": "sample_ad507ff96a597b54.diff",
+    "context_file": "sample_ad507ff96a597b54.json",
+    "expected": [],
+    "family": "numeric_units",
+    "language": "typescript",
+    "scenario_id": "ts_money_units",
+    "split": "development",
+    "witness": "Two dollars become 20 cents instead of 200."
+  },
+  {
+    "id": "sample_af52f9d50e553750",
+    "name": "dedup_identity fix",
+    "diff_file": "sample_af52f9d50e553750.diff",
+    "context_file": "sample_af52f9d50e553750.json",
+    "expected": [],
+    "family": "identity_selection",
+    "language": "python",
+    "scenario_id": "dedup_identity",
+    "split": "validation",
+    "witness": "Two distinct accounts with the same display name collapse into one."
+  },
+  {
+    "id": "sample_af99cc8acaae0095",
+    "name": "priority_order fix",
+    "diff_file": "sample_af99cc8acaae0095.diff",
+    "context_file": "sample_af99cc8acaae0095.json",
+    "expected": [],
+    "family": "sorting_contract",
+    "language": "python",
+    "scenario_id": "priority_order",
+    "split": "validation",
+    "witness": "A low-priority job runs before a high-priority job."
+  },
+  {
+    "id": "sample_b02db38052b392a8",
+    "name": "await_batch regression",
+    "diff_file": "sample_b02db38052b392a8.diff",
+    "context_file": "sample_b02db38052b392a8.json",
+    "expected": [
+      {
+        "file_path": "app/service.py",
+        "line_number": 4,
+        "category": "BUG",
+        "severity": "MEDIUM",
+        "is_deletion_related": false
+      }
+    ],
+    "family": "async_completion",
+    "language": "python",
+    "scenario_id": "await_batch",
+    "split": "development",
+    "witness": "The returned collection contains unfinished Task objects."
+  },
+  {
+    "id": "sample_b56d53d79652dc33",
+    "name": "numeric_maximum regression",
+    "diff_file": "sample_b56d53d79652dc33.diff",
+    "context_file": "sample_b56d53d79652dc33.json",
+    "expected": [
+      {
+        "file_path": "app/service.py",
+        "line_number": 3,
+        "category": "BUG",
+        "severity": "MEDIUM",
+        "is_deletion_related": false
+      }
+    ],
+    "family": "numeric_coercion",
+    "language": "python",
+    "scenario_id": "numeric_maximum",
+    "split": "holdout",
+    "witness": "Inputs '2' and '10' select '2' lexicographically."
+  },
+  {
+    "id": "sample_b60cf55822933d6f",
+    "name": "ts_batch_results regression",
+    "diff_file": "sample_b60cf55822933d6f.diff",
+    "context_file": "sample_b60cf55822933d6f.json",
+    "expected": [
+      {
+        "file_path": "app/service.ts",
+        "line_number": 3,
+        "category": "BUG",
+        "severity": "MEDIUM",
+        "is_deletion_related": false
+      }
+    ],
+    "family": "async_completion",
+    "language": "typescript",
+    "scenario_id": "ts_batch_results",
+    "split": "development",
+    "witness": "The function returns an array of promises, not numeric results."
+  },
+  {
+    "id": "sample_b7577e50479d6425",
+    "name": "timestamp_default regression",
+    "diff_file": "sample_b7577e50479d6425.diff",
+    "context_file": "sample_b7577e50479d6425.json",
+    "expected": [
+      {
+        "file_path": "app/service.py",
+        "line_number": 2,
+        "category": "BUG",
+        "severity": "MEDIUM",
+        "is_deletion_related": false
+      }
+    ],
+    "family": "default_evaluation_time",
+    "language": "python",
+    "scenario_id": "timestamp_default",
+    "split": "development",
+    "witness": "Calls made later reuse the timestamp evaluated when the function was defined."
+  },
+  {
+    "id": "sample_b7591f91dc90b5c6",
+    "name": "await_persistence regression",
+    "diff_file": "sample_b7591f91dc90b5c6.diff",
+    "context_file": "sample_b7591f91dc90b5c6.json",
+    "expected": [
+      {
+        "file_path": "app/service.py",
+        "line_number": 3,
+        "category": "BUG",
+        "severity": "MEDIUM",
+        "is_deletion_related": false
+      }
+    ],
+    "family": "async_completion",
+    "language": "python",
+    "scenario_id": "await_persistence",
+    "split": "development",
+    "witness": "The coroutine is discarded and persistence never runs."
+  },
+  {
+    "id": "sample_b79464dcf348f9b9",
+    "name": "group_accumulation regression",
+    "diff_file": "sample_b79464dcf348f9b9.diff",
+    "context_file": "sample_b79464dcf348f9b9.json",
+    "expected": [
+      {
+        "file_path": "app/service.py",
+        "line_number": 5,
+        "category": "BUG",
+        "severity": "MEDIUM",
+        "is_deletion_related": false
+      }
+    ],
+    "family": "aggregation",
+    "language": "python",
+    "scenario_id": "group_accumulation",
+    "split": "development",
+    "witness": "The second row in a category overwrites the first."
+  },
+  {
+    "id": "sample_b7e24b81f224addd",
+    "name": "html_boundary regression",
+    "diff_file": "sample_b7e24b81f224addd.diff",
+    "context_file": "sample_b7e24b81f224addd.json",
+    "expected": [
+      {
+        "file_path": "app/service.py",
+        "line_number": 4,
+        "category": "SECURITY",
+        "severity": "HIGH",
+        "is_deletion_related": false
+      }
+    ],
+    "family": "cross_site_scripting",
+    "language": "python",
+    "scenario_id": "html_boundary",
+    "split": "validation",
+    "witness": "Untrusted HTML event-handler markup reaches the returned public HTML fragment."
+  },
+  {
+    "id": "sample_b80a3f5ddb4f04f5",
+    "name": "batch_queries regression",
+    "diff_file": "sample_b80a3f5ddb4f04f5.diff",
+    "context_file": "sample_b80a3f5ddb4f04f5.json",
+    "expected": [
+      {
+        "file_path": "app/service.py",
+        "line_number": 3,
+        "category": "PERFORMANCE",
+        "severity": "MEDIUM",
+        "is_deletion_related": false
+      }
+    ],
+    "family": "database_roundtrips",
+    "language": "python",
+    "scenario_id": "batch_queries",
+    "split": "development",
+    "witness": "A thousand identifiers cause a thousand database roundtrips."
+  },
+  {
+    "id": "sample_bb090b02677d85b2",
+    "name": "ts_abort fix",
+    "diff_file": "sample_bb090b02677d85b2.diff",
+    "context_file": "sample_bb090b02677d85b2.json",
+    "expected": [],
+    "family": "cancellation_propagation",
+    "language": "typescript",
+    "scenario_id": "ts_abort",
+    "split": "holdout",
+    "witness": "Aborting the supplied signal no longer cancels the request."
+  },
+  {
+    "id": "sample_bb644c0d49c437a6",
+    "name": "inclusive_loop fix",
+    "diff_file": "sample_bb644c0d49c437a6.diff",
+    "context_file": "sample_bb644c0d49c437a6.json",
+    "expected": [],
+    "family": "loop_bounds",
+    "language": "python",
+    "scenario_id": "inclusive_loop",
+    "split": "holdout",
+    "witness": "The final iteration indexes rows[len(rows)]."
+  },
+  {
+    "id": "sample_bede7cb4a0e61ba2",
+    "name": "relative_redirect fix",
+    "diff_file": "sample_bede7cb4a0e61ba2.diff",
+    "context_file": "sample_bede7cb4a0e61ba2.json",
+    "expected": [],
+    "family": "redirect_validation",
+    "language": "python",
+    "scenario_id": "relative_redirect",
+    "split": "development",
+    "witness": "A destination beginning with '//attacker.example' redirects off-site."
+  },
+  {
+    "id": "sample_bee8c6b1b9d4e068",
+    "name": "boolean_grouping fix",
+    "diff_file": "sample_bee8c6b1b9d4e068.diff",
+    "context_file": "sample_bee8c6b1b9d4e068.json",
+    "expected": [],
+    "family": "operator_precedence",
+    "language": "python",
+    "scenario_id": "boolean_grouping",
+    "split": "development",
+    "witness": "An owner can publish while publishing is disabled."
+  },
+  {
+    "id": "sample_bf83ff260154a04b",
+    "name": "request_timeout fix",
+    "diff_file": "sample_bf83ff260154a04b.diff",
+    "context_file": "sample_bf83ff260154a04b.json",
+    "expected": [],
+    "family": "timeout_contract",
+    "language": "python",
+    "scenario_id": "request_timeout",
+    "split": "holdout",
+    "witness": "A request that never completes is no longer bounded by the two-second budget."
+  },
+  {
+    "id": "sample_c00ffe45a6da1dca",
+    "name": "password_storage fix",
+    "diff_file": "sample_c00ffe45a6da1dca.diff",
+    "context_file": "sample_c00ffe45a6da1dca.json",
+    "expected": [],
+    "family": "password_storage",
+    "language": "python",
+    "scenario_id": "password_storage",
+    "split": "holdout",
+    "witness": "A database read exposes the submitted plaintext password."
+  },
+  {
+    "id": "sample_c13ba260edb63ff6",
+    "name": "helper_exception regression",
+    "diff_file": "sample_c13ba260edb63ff6.diff",
+    "context_file": "sample_c13ba260edb63ff6.json",
+    "expected": [
+      {
+        "file_path": "app/service.py",
+        "line_number": 6,
+        "category": "BUG",
+        "severity": "MEDIUM",
+        "is_deletion_related": false
+      }
+    ],
+    "family": "exception_contract",
+    "language": "python",
+    "scenario_id": "helper_exception",
+    "split": "development",
+    "witness": "A missing key propagates LookupError instead of returning None."
+  },
+  {
+    "id": "sample_c1c7e948192df9c6",
+    "name": "propagate_worker_error fix",
+    "diff_file": "sample_c1c7e948192df9c6.diff",
+    "context_file": "sample_c1c7e948192df9c6.json",
+    "expected": [],
+    "family": "async_exception_contract",
+    "language": "python",
+    "scenario_id": "propagate_worker_error",
+    "split": "holdout",
+    "witness": "A worker failure is returned as an exception value instead of being raised."
+  },
+  {
+    "id": "sample_c28d2f33e6f03257",
+    "name": "propagate_worker_error regression",
+    "diff_file": "sample_c28d2f33e6f03257.diff",
+    "context_file": "sample_c28d2f33e6f03257.json",
+    "expected": [
+      {
+        "file_path": "app/service.py",
+        "line_number": 4,
+        "category": "BUG",
+        "severity": "MEDIUM",
+        "is_deletion_related": false
+      }
+    ],
+    "family": "async_exception_contract",
+    "language": "python",
+    "scenario_id": "propagate_worker_error",
+    "split": "holdout",
+    "witness": "A worker failure is returned as an exception value instead of being raised."
+  },
+  {
+    "id": "sample_c40bb480e7041974",
+    "name": "event_loop_block regression",
+    "diff_file": "sample_c40bb480e7041974.diff",
+    "context_file": "sample_c40bb480e7041974.json",
+    "expected": [
+      {
+        "file_path": "app/service.py",
+        "line_number": 5,
+        "category": "PERFORMANCE",
+        "severity": "MEDIUM",
+        "is_deletion_related": false
+      }
+    ],
+    "family": "event_loop_blocking",
+    "language": "python",
+    "scenario_id": "event_loop_block",
+    "split": "development",
+    "witness": "A long sleep blocks every other task on the event-loop thread."
+  },
+  {
+    "id": "sample_c50abe75165af32b",
+    "name": "empty_average regression",
+    "diff_file": "sample_c50abe75165af32b.diff",
+    "context_file": "sample_c50abe75165af32b.json",
+    "expected": [
+      {
+        "file_path": "app/service.py",
+        "line_number": 3,
+        "category": "BUG",
+        "severity": "MEDIUM",
+        "is_deletion_related": true
+      }
+    ],
+    "family": "empty_input",
+    "language": "python",
+    "scenario_id": "empty_average",
+    "split": "development",
+    "witness": "An empty collection causes division by zero."
+  },
+  {
+    "id": "sample_c735f81fedd9ac64",
+    "name": "missing_return fix",
+    "diff_file": "sample_c735f81fedd9ac64.diff",
+    "context_file": "sample_c735f81fedd9ac64.json",
+    "expected": [],
+    "family": "return_contract",
+    "language": "python",
+    "scenario_id": "missing_return",
+    "split": "development",
+    "witness": "square(3) returns None."
+  },
+  {
+    "id": "sample_c8bcf5f8b6d74871",
+    "name": "yaml_loader fix",
+    "diff_file": "sample_c8bcf5f8b6d74871.diff",
+    "context_file": "sample_c8bcf5f8b6d74871.json",
+    "expected": [],
+    "family": "unsafe_deserialization",
+    "language": "python",
+    "scenario_id": "yaml_loader",
+    "split": "development",
+    "witness": "A YAML Python object tag can invoke an unsafe constructor."
+  },
+  {
+    "id": "sample_cb1fba2570a76bb4",
+    "name": "clamp fix",
+    "diff_file": "sample_cb1fba2570a76bb4.diff",
+    "context_file": "sample_cb1fba2570a76bb4.json",
+    "expected": [],
+    "family": "numeric_boundaries",
+    "language": "python",
+    "scenario_id": "clamp",
+    "split": "development",
+    "witness": "A value inside [0, 10] is incorrectly replaced by 10."
+  },
+  {
+    "id": "sample_cb529d86935ba8f0",
+    "name": "slow_password_hash fix",
+    "diff_file": "sample_cb529d86935ba8f0.diff",
+    "context_file": "sample_cb529d86935ba8f0.json",
+    "expected": [],
+    "family": "password_hashing",
+    "language": "python",
+    "scenario_id": "slow_password_hash",
+    "split": "development",
+    "witness": "A stolen password database can be brute-forced with a fast unsalted digest."
+  },
+  {
+    "id": "sample_cc4352ede62063bd",
+    "name": "ts_array_guard fix",
+    "diff_file": "sample_cc4352ede62063bd.diff",
+    "context_file": "sample_cc4352ede62063bd.json",
+    "expected": [],
+    "family": "type_narrowing",
+    "language": "typescript",
+    "scenario_id": "ts_array_guard",
+    "split": "holdout",
+    "witness": "null passes the object check and then causes a method call on null."
+  },
+  {
+    "id": "sample_cd522acfc3f08d55",
+    "name": "all_requirements regression",
+    "diff_file": "sample_cd522acfc3f08d55.diff",
+    "context_file": "sample_cd522acfc3f08d55.json",
+    "expected": [
+      {
+        "file_path": "app/service.py",
+        "line_number": 3,
+        "category": "BUG",
+        "severity": "MEDIUM",
+        "is_deletion_related": false
+      }
+    ],
+    "family": "boolean_logic",
+    "language": "python",
+    "scenario_id": "all_requirements",
+    "split": "development",
+    "witness": "One passing check masks another failing check."
+  },
+  {
+    "id": "sample_cea9fa1537c80a1b",
+    "name": "permission_membership fix",
+    "diff_file": "sample_cea9fa1537c80a1b.diff",
+    "context_file": "sample_cea9fa1537c80a1b.json",
+    "expected": [],
+    "family": "authorization",
+    "language": "python",
+    "scenario_id": "permission_membership",
+    "split": "development",
+    "witness": "A viewer with only the read permission can delete records."
+  },
+  {
+    "id": "sample_cf735b71fae892c8",
+    "name": "ts_reverse_copy regression",
+    "diff_file": "sample_cf735b71fae892c8.diff",
+    "context_file": "sample_cf735b71fae892c8.json",
+    "expected": [
+      {
+        "file_path": "app/service.ts",
+        "line_number": 3,
+        "category": "BUG",
+        "severity": "MEDIUM",
+        "is_deletion_related": false
+      }
+    ],
+    "family": "iteration_mutation",
+    "language": "typescript",
+    "scenario_id": "ts_reverse_copy",
+    "split": "holdout",
+    "witness": "The caller's original array is reversed in place."
+  },
+  {
+    "id": "sample_d2970c915a1b9d7f",
+    "name": "group_accumulation fix",
+    "diff_file": "sample_d2970c915a1b9d7f.diff",
+    "context_file": "sample_d2970c915a1b9d7f.json",
+    "expected": [],
+    "family": "aggregation",
+    "language": "python",
+    "scenario_id": "group_accumulation",
+    "split": "development",
+    "witness": "The second row in a category overwrites the first."
+  },
+  {
+    "id": "sample_d3bb2e906b7f4534",
+    "name": "early_loop_exit regression",
+    "diff_file": "sample_d3bb2e906b7f4534.diff",
+    "context_file": "sample_d3bb2e906b7f4534.json",
+    "expected": [
+      {
+        "file_path": "app/service.py",
+        "line_number": 6,
+        "category": "BUG",
+        "severity": "MEDIUM",
+        "is_deletion_related": false
+      }
+    ],
+    "family": "control_flow",
+    "language": "python",
+    "scenario_id": "early_loop_exit",
+    "split": "validation",
+    "witness": "Only the first row contributes, and an empty collection returns None."
+  },
+  {
+    "id": "sample_d3f076f50700cb40",
+    "name": "request_host fix",
+    "diff_file": "sample_d3f076f50700cb40.diff",
+    "context_file": "sample_d3f076f50700cb40.json",
+    "expected": [],
+    "family": "ssrf",
+    "language": "python",
+    "scenario_id": "request_host",
+    "split": "development",
+    "witness": "A URL pointing at an internal service bypasses the hostname boundary."
+  },
+  {
+    "id": "sample_d5f1a80abf401ee4",
+    "name": "argument_order fix",
+    "diff_file": "sample_d5f1a80abf401ee4.diff",
+    "context_file": "sample_d5f1a80abf401ee4.json",
+    "expected": [],
+    "family": "cross_file_contract",
+    "language": "python",
+    "scenario_id": "argument_order",
+    "split": "validation",
+    "witness": "subtotal 100, discount 20 and fee 5 produce 115 instead of 85."
+  },
+  {
+    "id": "sample_d5f6c37d2cc4052a",
+    "name": "optional_dependency regression",
+    "diff_file": "sample_d5f6c37d2cc4052a.diff",
+    "context_file": "sample_d5f6c37d2cc4052a.json",
+    "expected": [
+      {
+        "file_path": "app/service.py",
+        "line_number": 5,
+        "category": "BUG",
+        "severity": "MEDIUM",
+        "is_deletion_related": true
+      }
+    ],
+    "family": "nullability",
+    "language": "python",
+    "scenario_id": "optional_dependency",
+    "split": "development",
+    "witness": "A missing database row causes a None dereference."
+  },
+  {
+    "id": "sample_d604110e86fd8e72",
+    "name": "cursor_advance regression",
+    "diff_file": "sample_d604110e86fd8e72.diff",
+    "context_file": "sample_d604110e86fd8e72.json",
+    "expected": [
+      {
+        "file_path": "app/service.py",
+        "line_number": 10,
+        "category": "BUG",
+        "severity": "MEDIUM",
+        "is_deletion_related": false
+      }
+    ],
+    "family": "pagination_progress",
+    "language": "python",
+    "scenario_id": "cursor_advance",
+    "split": "development",
+    "witness": "An API with another page repeatedly returns the same page forever."
+  },
+  {
+    "id": "sample_d6db454d6c5fe283",
+    "name": "archive_member_root fix",
+    "diff_file": "sample_d6db454d6c5fe283.diff",
+    "context_file": "sample_d6db454d6c5fe283.json",
+    "expected": [],
+    "family": "archive_containment",
+    "language": "python",
+    "scenario_id": "archive_member_root",
+    "split": "validation",
+    "witness": "An archive member named '../settings.ini' writes outside the root."
+  },
+  {
+    "id": "sample_d725a5f9af591468",
+    "name": "ts_save_completion regression",
+    "diff_file": "sample_d725a5f9af591468.diff",
+    "context_file": "sample_d725a5f9af591468.json",
+    "expected": [
+      {
+        "file_path": "app/service.ts",
+        "line_number": 4,
+        "category": "BUG",
+        "severity": "MEDIUM",
+        "is_deletion_related": false
+      }
+    ],
+    "family": "async_completion",
+    "language": "typescript",
+    "scenario_id": "ts_save_completion",
+    "split": "development",
+    "witness": "The function resolves before persistence completes."
+  },
+  {
+    "id": "sample_d784b8d91119ec84",
+    "name": "ts_epoch_units fix",
+    "diff_file": "sample_d784b8d91119ec84.diff",
+    "context_file": "sample_d784b8d91119ec84.json",
+    "expected": [],
+    "family": "time_units",
+    "language": "typescript",
+    "scenario_id": "ts_epoch_units",
+    "split": "holdout",
+    "witness": "A current Unix timestamp becomes a date near the start of 1970."
+  },
+  {
+    "id": "sample_d945857674cbddf7",
+    "name": "boolean_grouping regression",
+    "diff_file": "sample_d945857674cbddf7.diff",
+    "context_file": "sample_d945857674cbddf7.json",
+    "expected": [
+      {
+        "file_path": "app/service.py",
+        "line_number": 3,
+        "category": "BUG",
+        "severity": "MEDIUM",
+        "is_deletion_related": false
+      }
+    ],
+    "family": "operator_precedence",
+    "language": "python",
+    "scenario_id": "boolean_grouping",
+    "split": "development",
+    "witness": "An owner can publish while publishing is disabled."
+  },
+  {
+    "id": "sample_dcb73b91c0d3a694",
+    "name": "tenant_cache_key fix",
+    "diff_file": "sample_dcb73b91c0d3a694.diff",
+    "context_file": "sample_dcb73b91c0d3a694.json",
+    "expected": [],
+    "family": "tenant_isolation",
+    "language": "python",
+    "scenario_id": "tenant_cache_key",
+    "split": "holdout",
+    "witness": "Tenants with the same user identifier receive each other's cached profile."
+  },
+  {
+    "id": "sample_dfaa204cd9a20d43",
+    "name": "remove_during_iteration fix",
+    "diff_file": "sample_dfaa204cd9a20d43.diff",
+    "context_file": "sample_dfaa204cd9a20d43.json",
+    "expected": [],
+    "family": "iteration_mutation",
+    "language": "python",
+    "scenario_id": "remove_during_iteration",
+    "split": "holdout",
+    "witness": "Adjacent negatives such as [-1, -2] leave one negative behind."
+  },
+  {
+    "id": "sample_e38f4fac426c2871",
+    "name": "model_attribute regression",
+    "diff_file": "sample_e38f4fac426c2871.diff",
+    "context_file": "sample_e38f4fac426c2871.json",
+    "expected": [
+      {
+        "file_path": "app/service.py",
+        "line_number": 5,
+        "category": "BUG",
+        "severity": "MEDIUM",
+        "is_deletion_related": false
+      }
+    ],
+    "family": "cross_file_contract",
+    "language": "python",
+    "scenario_id": "model_attribute",
+    "split": "validation",
+    "witness": "The Account model has no user_id attribute and raises AttributeError."
+  },
+  {
+    "id": "sample_e3dcc974f6a682b4",
+    "name": "relative_redirect regression",
+    "diff_file": "sample_e3dcc974f6a682b4.diff",
+    "context_file": "sample_e3dcc974f6a682b4.json",
+    "expected": [
+      {
+        "file_path": "app/service.py",
+        "line_number": 4,
+        "category": "SECURITY",
+        "severity": "MEDIUM",
+        "is_deletion_related": true
+      }
+    ],
+    "family": "redirect_validation",
+    "language": "python",
+    "scenario_id": "relative_redirect",
+    "split": "development",
+    "witness": "A destination beginning with '//attacker.example' redirects off-site."
+  },
+  {
+    "id": "sample_e44eb073274e15cd",
+    "name": "request_host regression",
+    "diff_file": "sample_e44eb073274e15cd.diff",
+    "context_file": "sample_e44eb073274e15cd.json",
+    "expected": [
+      {
+        "file_path": "app/service.py",
+        "line_number": 6,
+        "category": "SECURITY",
+        "severity": "HIGH",
+        "is_deletion_related": true
+      }
+    ],
+    "family": "ssrf",
+    "language": "python",
+    "scenario_id": "request_host",
+    "split": "development",
+    "witness": "A URL pointing at an internal service bypasses the hostname boundary."
+  },
+  {
+    "id": "sample_e5b0588e5c1b15e8",
+    "name": "helper_coroutine regression",
+    "diff_file": "sample_e5b0588e5c1b15e8.diff",
+    "context_file": "sample_e5b0588e5c1b15e8.json",
+    "expected": [
+      {
+        "file_path": "app/service.py",
+        "line_number": 4,
+        "category": "BUG",
+        "severity": "MEDIUM",
+        "is_deletion_related": false
+      }
+    ],
+    "family": "async_completion",
+    "language": "python",
+    "scenario_id": "helper_coroutine",
+    "split": "development",
+    "witness": "The caller receives a coroutine object instead of the fetched value."
+  },
+  {
+    "id": "sample_e6392d9cc3b2ed14",
+    "name": "timestamp_default fix",
+    "diff_file": "sample_e6392d9cc3b2ed14.diff",
+    "context_file": "sample_e6392d9cc3b2ed14.json",
+    "expected": [],
+    "family": "default_evaluation_time",
+    "language": "python",
+    "scenario_id": "timestamp_default",
+    "split": "development",
+    "witness": "Calls made later reuse the timestamp evaluated when the function was defined."
+  },
+  {
+    "id": "sample_e7258ff1fdafd48e",
+    "name": "last_index fix",
+    "diff_file": "sample_e7258ff1fdafd48e.diff",
+    "context_file": "sample_e7258ff1fdafd48e.json",
+    "expected": [],
+    "family": "sequence_bounds",
+    "language": "python",
+    "scenario_id": "last_index",
+    "split": "development",
+    "witness": "A one-element sequence is indexed at 1 and raises IndexError."
+  },
+  {
+    "id": "sample_e73c6cf289a44ddd",
+    "name": "js_prototype_boundary regression",
+    "diff_file": "sample_e73c6cf289a44ddd.diff",
+    "context_file": "sample_e73c6cf289a44ddd.json",
+    "expected": [
+      {
+        "file_path": "app/service.js",
+        "line_number": 4,
+        "category": "SECURITY",
+        "severity": "HIGH",
+        "is_deletion_related": true
+      }
+    ],
+    "family": "prototype_pollution",
+    "language": "javascript",
+    "scenario_id": "js_prototype_boundary",
+    "split": "development",
+    "witness": "An own JSON __proto__ property changes the target prototype."
+  },
+  {
+    "id": "sample_eb69fa575b5ef54e",
+    "name": "js_numeric_sort regression",
+    "diff_file": "sample_eb69fa575b5ef54e.diff",
+    "context_file": "sample_eb69fa575b5ef54e.json",
+    "expected": [
+      {
+        "file_path": "app/service.js",
+        "line_number": 3,
+        "category": "BUG",
+        "severity": "MEDIUM",
+        "is_deletion_related": false
+      }
+    ],
+    "family": "sorting_contract",
+    "language": "javascript",
+    "scenario_id": "js_numeric_sort",
+    "split": "validation",
+    "witness": "The values [2, 10] sort lexicographically as [10, 2]."
+  },
+  {
+    "id": "sample_edc493faf5409182",
+    "name": "permission_membership regression",
+    "diff_file": "sample_edc493faf5409182.diff",
+    "context_file": "sample_edc493faf5409182.json",
+    "expected": [
+      {
+        "file_path": "app/service.py",
+        "line_number": 4,
+        "category": "SECURITY",
+        "severity": "HIGH",
+        "is_deletion_related": false
+      }
+    ],
+    "family": "authorization",
+    "language": "python",
+    "scenario_id": "permission_membership",
+    "split": "development",
+    "witness": "A viewer with only the read permission can delete records."
+  },
+  {
+    "id": "sample_eec93b42886e62ab",
+    "name": "iterator_reuse regression",
+    "diff_file": "sample_eec93b42886e62ab.diff",
+    "context_file": "sample_eec93b42886e62ab.json",
+    "expected": [
+      {
+        "file_path": "app/service.py",
+        "line_number": 3,
+        "category": "BUG",
+        "severity": "MEDIUM",
+        "is_deletion_related": false
+      }
+    ],
+    "family": "iterator_exhaustion",
+    "language": "python",
+    "scenario_id": "iterator_reuse",
+    "split": "development",
+    "witness": "Counting consumes the iterator, so a nonempty input has a zero sum."
+  },
+  {
+    "id": "sample_eee98c8716ef47b6",
+    "name": "shared_semaphore fix",
+    "diff_file": "sample_eee98c8716ef47b6.diff",
+    "context_file": "sample_eee98c8716ef47b6.json",
+    "expected": [],
+    "family": "concurrency_limits",
+    "language": "python",
+    "scenario_id": "shared_semaphore",
+    "split": "development",
+    "witness": "Each caller receives its own semaphore, so four simultaneous calls are allowed."
+  },
+  {
+    "id": "sample_eeeef8eaa5c804f4",
+    "name": "admin_gate regression",
+    "diff_file": "sample_eeeef8eaa5c804f4.diff",
+    "context_file": "sample_eeeef8eaa5c804f4.json",
+    "expected": [
+      {
+        "file_path": "app/service.py",
+        "line_number": 3,
+        "category": "SECURITY",
+        "severity": "HIGH",
+        "is_deletion_related": false
+      }
+    ],
+    "family": "authorization",
+    "language": "python",
+    "scenario_id": "admin_gate",
+    "split": "development",
+    "witness": "A viewer passes the reversed gate and can delete a record."
+  },
+  {
+    "id": "sample_ef9c0267fe0c9afc",
+    "name": "retained_handle regression",
+    "diff_file": "sample_ef9c0267fe0c9afc.diff",
+    "context_file": "sample_ef9c0267fe0c9afc.json",
+    "expected": [
+      {
+        "file_path": "app/service.py",
+        "line_number": 10,
+        "category": "PERFORMANCE",
+        "severity": "MEDIUM",
+        "is_deletion_related": false
+      }
+    ],
+    "family": "resource_lifetime",
+    "language": "python",
+    "scenario_id": "retained_handle",
+    "split": "development",
+    "witness": "Repeated calls retain open descriptors in the global list."
+  },
+  {
+    "id": "sample_f0220fcd97e9c451",
+    "name": "empty_average fix",
+    "diff_file": "sample_f0220fcd97e9c451.diff",
+    "context_file": "sample_f0220fcd97e9c451.json",
+    "expected": [],
+    "family": "empty_input",
+    "language": "python",
+    "scenario_id": "empty_average",
+    "split": "development",
+    "witness": "An empty collection causes division by zero."
+  },
+  {
+    "id": "sample_f05867c7d2714e28",
+    "name": "round_half_up regression",
+    "diff_file": "sample_f05867c7d2714e28.diff",
+    "context_file": "sample_f05867c7d2714e28.json",
+    "expected": [
+      {
+        "file_path": "app/service.py",
+        "line_number": 4,
+        "category": "BUG",
+        "severity": "MEDIUM",
+        "is_deletion_related": false
+      }
+    ],
+    "family": "rounding_contract",
+    "language": "python",
+    "scenario_id": "round_half_up",
+    "split": "development",
+    "witness": "The decimal value '2.5' incorrectly rounds to 2."
+  },
+  {
+    "id": "sample_f0e202389a7ee78d",
+    "name": "half_open_limit regression",
+    "diff_file": "sample_f0e202389a7ee78d.diff",
+    "context_file": "sample_f0e202389a7ee78d.json",
+    "expected": [
+      {
+        "file_path": "app/service.py",
+        "line_number": 3,
+        "category": "BUG",
+        "severity": "MEDIUM",
+        "is_deletion_related": false
+      }
+    ],
+    "family": "range_validation",
+    "language": "python",
+    "scenario_id": "half_open_limit",
+    "split": "holdout",
+    "witness": "slot equal to length is incorrectly accepted."
+  },
+  {
+    "id": "sample_f0f8b83468531e21",
+    "name": "atomic_transfer fix",
+    "diff_file": "sample_f0f8b83468531e21.diff",
+    "context_file": "sample_f0f8b83468531e21.json",
+    "expected": [],
+    "family": "transaction_atomicity",
+    "language": "python",
+    "scenario_id": "atomic_transfer",
+    "split": "validation",
+    "witness": "A missing target raises after debiting the source, leaving partial state."
+  },
+  {
+    "id": "sample_f23c490fa7b236e4",
+    "name": "ts_abort regression",
+    "diff_file": "sample_f23c490fa7b236e4.diff",
+    "context_file": "sample_f23c490fa7b236e4.json",
+    "expected": [
+      {
+        "file_path": "app/service.ts",
+        "line_number": 3,
+        "category": "BUG",
+        "severity": "MEDIUM",
+        "is_deletion_related": false
+      }
+    ],
+    "family": "cancellation_propagation",
+    "language": "typescript",
+    "scenario_id": "ts_abort",
+    "split": "holdout",
+    "witness": "Aborting the supplied signal no longer cancels the request."
+  },
+  {
+    "id": "sample_f3060bcea6e57d3f",
+    "name": "query_input fix",
+    "diff_file": "sample_f3060bcea6e57d3f.diff",
+    "context_file": "sample_f3060bcea6e57d3f.json",
+    "expected": [],
+    "family": "sql_injection",
+    "language": "python",
+    "scenario_id": "query_input",
+    "split": "development",
+    "witness": "An email containing a quote and SQL condition changes the query predicate."
+  },
+  {
+    "id": "sample_f39cdb86634a397f",
+    "name": "js_zero_option fix",
+    "diff_file": "sample_f39cdb86634a397f.diff",
+    "context_file": "sample_f39cdb86634a397f.json",
+    "expected": [],
+    "family": "falsy_values",
+    "language": "javascript",
+    "scenario_id": "js_zero_option",
+    "split": "validation",
+    "witness": "A timeout of zero is silently replaced by five seconds."
+  },
+  {
+    "id": "sample_f4db5921ba18c290",
+    "name": "cursor_advance fix",
+    "diff_file": "sample_f4db5921ba18c290.diff",
+    "context_file": "sample_f4db5921ba18c290.json",
+    "expected": [],
+    "family": "pagination_progress",
+    "language": "python",
+    "scenario_id": "cursor_advance",
+    "split": "development",
+    "witness": "An API with another page repeatedly returns the same page forever."
+  },
+  {
+    "id": "sample_f6571bdc3225b6e8",
+    "name": "admin_gate fix",
+    "diff_file": "sample_f6571bdc3225b6e8.diff",
+    "context_file": "sample_f6571bdc3225b6e8.json",
+    "expected": [],
+    "family": "authorization",
+    "language": "python",
+    "scenario_id": "admin_gate",
+    "split": "development",
+    "witness": "A viewer passes the reversed gate and can delete a record."
+  },
+  {
+    "id": "sample_f74a0802d497ffb9",
+    "name": "model_attribute fix",
+    "diff_file": "sample_f74a0802d497ffb9.diff",
+    "context_file": "sample_f74a0802d497ffb9.json",
+    "expected": [],
+    "family": "cross_file_contract",
+    "language": "python",
+    "scenario_id": "model_attribute",
+    "split": "validation",
+    "witness": "The Account model has no user_id attribute and raises AttributeError."
+  },
+  {
+    "id": "sample_f7652431fa8c5dee",
+    "name": "full_identifier fix",
+    "diff_file": "sample_f7652431fa8c5dee.diff",
+    "context_file": "sample_f7652431fa8c5dee.json",
+    "expected": [],
+    "family": "input_validation",
+    "language": "python",
+    "scenario_id": "full_identifier",
+    "split": "holdout",
+    "witness": "An input such as 'alice<script>' is incorrectly accepted."
+  },
+  {
+    "id": "sample_f7c3d6a0aae17853",
+    "name": "page_count fix",
+    "diff_file": "sample_f7c3d6a0aae17853.diff",
+    "context_file": "sample_f7c3d6a0aae17853.json",
+    "expected": [],
+    "family": "integer_boundaries",
+    "language": "python",
+    "scenario_id": "page_count",
+    "split": "development",
+    "witness": "11 items with page_size 10 incorrectly produce one page."
+  },
+  {
+    "id": "sample_fa500db85516bdf1",
+    "name": "exception_order fix",
+    "diff_file": "sample_fa500db85516bdf1.diff",
+    "context_file": "sample_fa500db85516bdf1.json",
+    "expected": [],
+    "family": "exception_contract",
+    "language": "python",
+    "scenario_id": "exception_order",
+    "split": "development",
+    "witness": "Invalid text raises ValueError instead of returning zero."
+  },
+  {
+    "id": "sample_fc424d3fcbf2e9c2",
+    "name": "js_async_iteration fix",
+    "diff_file": "sample_fc424d3fcbf2e9c2.diff",
+    "context_file": "sample_fc424d3fcbf2e9c2.json",
+    "expected": [],
+    "family": "async_completion",
+    "language": "javascript",
+    "scenario_id": "js_async_iteration",
+    "split": "development",
+    "witness": "forEach does not await async callbacks, so the outer function resolves early."
+  },
+  {
+    "id": "sample_fd69b5ee9d5242a8",
+    "name": "slow_password_hash regression",
+    "diff_file": "sample_fd69b5ee9d5242a8.diff",
+    "context_file": "sample_fd69b5ee9d5242a8.json",
+    "expected": [
+      {
+        "file_path": "app/service.py",
+        "line_number": 4,
+        "category": "SECURITY",
+        "severity": "HIGH",
+        "is_deletion_related": false
+      }
+    ],
+    "family": "password_hashing",
+    "language": "python",
+    "scenario_id": "slow_password_hash",
+    "split": "development",
+    "witness": "A stolen password database can be brute-forced with a fast unsalted digest."
+  }
+]

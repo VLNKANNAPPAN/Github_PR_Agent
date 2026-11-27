@@ -1,0 +1,3 @@
+{
+  "app/service.ts": "interface Store { save(value: string): Promise<void>; }\nexport async function save(store: Store, value: string): Promise<void> {\n  // Do not resolve until persistence completes.\n  store.save(value);\n}\n"
+}

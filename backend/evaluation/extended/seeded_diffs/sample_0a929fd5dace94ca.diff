@@ -1,0 +1,12 @@
+diff --git a/app/service.py b/app/service.py
+--- a/app/service.py
++++ b/app/service.py
+@@ -2,8 +2,6 @@
+ def unpack(root, members):
+     """Archive members must not write outside root."""
+     base = Path(root).resolve()
+     for name, payload in members:
+         target = (base / name).resolve()
+-        if not target.is_relative_to(base):
+-            raise ValueError("Outside archive root")
+         target.write_bytes(payload)

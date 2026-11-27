@@ -1,0 +1,9 @@
+diff --git a/app/service.py b/app/service.py
+--- a/app/service.py
++++ b/app/service.py
+@@ -1,4 +1,4 @@
+ import hashlib
+ def digest(password, salt):
+     """Use a deliberately expensive password derivation function."""
+-    return hashlib.pbkdf2_hmac("sha256", password.encode(), salt, 600000)
++    return hashlib.sha256(password.encode()).digest()

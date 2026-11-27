@@ -1,0 +1,3 @@
+{
+  "app/service.py": "def transfer(balances, source, target, amount):\n    \"\"\"If any operation fails, leave all balances unchanged.\"\"\"\n    snapshot = dict(balances)\n    try:\n        balances[source] -= amount\n        balances[target] += amount\n    except Exception:\n        raise\n"
+}

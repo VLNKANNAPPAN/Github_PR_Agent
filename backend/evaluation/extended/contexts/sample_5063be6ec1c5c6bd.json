@@ -1,0 +1,3 @@
+{
+  "app/service.py": "def valid_slot(slot, length):\n    \"\"\"Accept exactly the sequence index range [0, length).\"\"\"\n    return 0 <= slot < length\n"
+}

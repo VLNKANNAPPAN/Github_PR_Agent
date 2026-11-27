@@ -1,0 +1,3 @@
+{
+  "app/service.ts": "export function newestFirst(events: number[]): number[] {\n  // Return reverse order without modifying the caller's array.\n  return events.reverse();\n}\n"
+}

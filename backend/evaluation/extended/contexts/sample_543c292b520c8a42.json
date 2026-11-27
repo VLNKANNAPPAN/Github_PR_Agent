@@ -1,0 +1,3 @@
+{
+  "app/service.js": "export function sorted(values) {\n  // Sort numeric values in increasing numeric order without changing the input.\n  return values.slice().sort((left, right) => left - right);\n}\n"
+}

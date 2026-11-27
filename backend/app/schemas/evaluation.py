@@ -2,6 +2,7 @@ from datetime import datetime
 from typing import Literal
 
 from app.schemas.finding import Category, Finding, Severity
+from app.schemas.provider import ModelUsage
 from pydantic import BaseModel, ConfigDict, Field
 
 
@@ -21,6 +22,11 @@ class EvaluationCase(BaseModel):
     diff_file: str = Field(pattern=r"^[a-z0-9_-]+\.diff$")
     expected: list[ExpectedFinding]
     context_file: str | None = Field(default=None, pattern=r"^[a-z0-9_-]+\.json$")
+    family: str = ""
+    language: str = ""
+    scenario_id: str = ""
+    split: str = ""
+    witness: str = ""
 
 
 class Metrics(BaseModel):
@@ -50,6 +56,14 @@ class EvaluationSummary(Metrics):
     negative_cases_with_findings: int = Field(default=0, ge=0)
     pipeline_sha256: str = ""
     configuration_sha256: str = ""
+    dataset_name: str = ""
+    models_used: list[str] = Field(default_factory=list)
+    model_token_usage: dict[str, int] = Field(default_factory=dict)
+    metrics_by_model: dict[str, Metrics] = Field(default_factory=dict)
+    metrics_by_language: dict[str, Metrics] = Field(default_factory=dict)
+    metrics_by_family: dict[str, Metrics] = Field(default_factory=dict)
+    metrics_by_split: dict[str, Metrics] = Field(default_factory=dict)
+    resumed_cases: int = 0
 
 
 class CaseResult(BaseModel):
@@ -64,11 +78,27 @@ class CaseResult(BaseModel):
     execution_time_ms: int
     token_usage: int
     warnings: list[str]
+    model_usage: list[ModelUsage] = Field(default_factory=list)
+    evaluated_at: datetime | None = None
+    attempt_count: int = Field(default=1, ge=1)
+    family: str = ""
+    language: str = ""
+    scenario_id: str = ""
+    split: str = ""
 
 
 class EvaluationReport(BaseModel):
     schema_version: Literal[1] = 1
     summary: EvaluationSummary
+    cases: list[CaseResult]
+
+
+class EvaluationCheckpoint(BaseModel):
+    schema_version: Literal[1] = 1
+    provider: str
+    dataset_sha256: str
+    pipeline_sha256: str
+    configuration_sha256: str
     cases: list[CaseResult]
 
 

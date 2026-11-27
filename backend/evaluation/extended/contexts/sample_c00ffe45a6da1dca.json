@@ -1,0 +1,3 @@
+{
+  "app/service.py": "def register(db, username, password, hasher):\n    \"\"\"Persist a password hash, never the raw password.\"\"\"\n    digest = hasher.hash(password)\n    db.save_password(username, digest)\n"
+}

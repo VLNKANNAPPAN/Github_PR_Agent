@@ -1,0 +1,3 @@
+{
+  "app/service.py": "def square(value):\n    \"\"\"Return the squared number.\"\"\"\n    return value * value\n"
+}

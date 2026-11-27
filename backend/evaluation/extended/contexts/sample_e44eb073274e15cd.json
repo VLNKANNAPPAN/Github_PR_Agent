@@ -1,0 +1,3 @@
+{
+  "app/service.py": "from urllib.parse import urlparse\nimport requests\nALLOWED = {\"reports.example.com\"}\ndef fetch(url):\n    \"\"\"Fetch reports only from an approved hostname.\"\"\"\n    return requests.get(url, timeout=5).text\n"
+}

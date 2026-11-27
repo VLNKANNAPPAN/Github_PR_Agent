@@ -1,0 +1,11 @@
+diff --git a/app/service.py b/app/service.py
+--- a/app/service.py
++++ b/app/service.py
+@@ -1,6 +1,6 @@
+ from app.policy import permissions
+ def erase(user, db, identifier):
+     """Require the write permission before deleting data."""
+-    if "write" not in permissions(user):
++    if not permissions(user):
+         raise PermissionError("Write required")
+     db.delete(identifier)

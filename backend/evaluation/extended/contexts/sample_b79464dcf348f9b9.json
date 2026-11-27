@@ -1,0 +1,3 @@
+{
+  "app/service.py": "def group(rows):\n    \"\"\"Retain every row in its category.\"\"\"\n    result = {}\n    for category, value in rows:\n        result[category] = [value]\n    return result\n"
+}

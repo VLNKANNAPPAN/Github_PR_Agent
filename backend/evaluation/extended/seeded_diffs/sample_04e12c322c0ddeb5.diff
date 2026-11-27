@@ -1,0 +1,10 @@
+diff --git a/app/service.py b/app/service.py
+--- a/app/service.py
++++ b/app/service.py
+@@ -1,5 +1,5 @@
+ def at(values, slot):
+     """Reject negative slots instead of indexing from the end."""
+-    if slot >= len(values):
++    if slot < 0 or slot >= len(values):
+         raise IndexError(slot)
+     return values[slot]

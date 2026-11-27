@@ -2,8 +2,11 @@ import json
 from pathlib import Path
 from uuid import uuid4
 
-from app.agent.llm_client import ProviderError
+import httpx
+import pytest
+from app.agent.llm_client import GroqRoutingClient, ProviderError
 from app.api.routes.reviews import get_llm_client
+from app.core.config import Settings
 from app.models import ReviewRecord
 from sqlalchemy import select
 
@@ -80,6 +83,59 @@ async def test_failed_review_is_persisted(client, app):
     review = (await client.get("/api/v1/reviews/" + response.json()["id"])).json()
     assert review["status"] == "partial" and review["findings"]
     assert any("incomplete" in warning for warning in review["warnings"])
+
+
+@pytest.mark.parametrize("upstream_status", [200, 401])
+async def test_actual_groq_provenance_survives_database_and_api_roundtrip(
+    client, app, upstream_status
+):
+    configured = Settings(
+        _env_file=None,
+        llm_provider="groq",
+        groq_api_key="primary-test-credential",
+        deterministic_preflight=False,
+    )
+
+    def respond(request):
+        if upstream_status != 200:
+            return httpx.Response(upstream_status, json={"error": {"message": "private"}})
+        message = {"content": '{"summary":"Review complete","findings":[]}'}
+        if "tools" in json.loads(request.content):
+            message = {
+                "tool_calls": [
+                    {
+                        "id": "metadata",
+                        "function": {"name": "get_changed_files", "arguments": "{}"},
+                    }
+                ]
+            }
+        return httpx.Response(
+            200,
+            json={
+                "choices": [{"finish_reason": "stop", "message": message}],
+                "usage": {"total_tokens": 12},
+            },
+        )
+
+    app.state.settings.llm_provider = "groq"
+    app.state.settings.deterministic_preflight = False
+    routed = GroqRoutingClient(configured, httpx.MockTransport(respond))
+    app.dependency_overrides[get_llm_client] = lambda: routed
+    diff = "diff --git a/a.py b/a.py\n--- /dev/null\n+++ b/a.py\n@@ -0,0 +1 @@\n+x=1\n"
+    response = await client.post("/api/v1/reviews/analyze", json=payload(diff))
+    assert response.status_code == (200 if upstream_status == 200 else 502)
+    review_id = response.json().get("id") or response.json()["error"]["review_id"]
+    detail = (await client.get("/api/v1/reviews/" + review_id)).json()
+    usage = detail["model_usage"]
+    assert usage and {event["model"] for event in usage} == {configured.groq_model}
+    assert {event["status"] for event in usage} == {
+        "succeeded" if upstream_status == 200 else "failed"
+    }
+    assert detail["status"] == ("completed" if upstream_status == 200 else "failed")
+    assert "primary-test-credential" not in json.dumps(detail)
+    with app.state.session_factory() as session:
+        record = session.scalar(select(ReviewRecord))
+        assert record.model_usage == usage
 
 
 async def test_rate_limit(client):

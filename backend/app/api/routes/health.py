@@ -13,7 +13,7 @@ def health(request: Request):
         with request.app.state.engine.connect() as connection:
             connection.execute(text("SELECT 1"))
             # A reachable database with unapplied migrations cannot serve reviews.
-            connection.execute(text("SELECT id FROM reviews LIMIT 0"))
+            connection.execute(text("SELECT id, model_usage FROM reviews LIMIT 0"))
             connection.execute(text("SELECT id, is_deletion_related FROM findings LIMIT 0"))
             connection.execute(text("SELECT id FROM github_jobs LIMIT 0"))
         connected = True

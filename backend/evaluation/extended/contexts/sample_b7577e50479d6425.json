@@ -1,0 +1,3 @@
+{
+  "app/service.py": "from datetime import datetime\ndef stamp(value=datetime.now()):\n    \"\"\"Use the current call time when no timestamp was supplied.\"\"\"\n    if value is None:\n        value = datetime.now()\n    return value\n"
+}

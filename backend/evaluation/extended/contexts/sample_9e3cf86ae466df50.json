@@ -1,0 +1,3 @@
+{
+  "app/service.js": "export function label(profile) {\n  // A missing profile must produce an empty label.\n  return profile?.name ?? \"\";\n}\n"
+}

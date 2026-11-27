@@ -1,0 +1,12 @@
+diff --git a/app/service.js b/app/service.js
+--- a/app/service.js
++++ b/app/service.js
+@@ -1,7 +1,8 @@
+ export function merge(target, input) {
+   // input is parsed untrusted JSON and cannot modify target's prototype.
+   for (const key of Object.keys(input)) {
++    if (key === "__proto__" || key === "constructor" || key === "prototype") continue;
+     target[key] = input[key];
+   }
+   return target;
+ }

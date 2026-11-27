@@ -1,0 +1,4 @@
+{
+  "app/service.py": "from app.policy import charge\ndef total(subtotal, discount, fee):\n    \"\"\"Apply the discount before adding the fee.\"\"\"\n    return charge(subtotal, fee, discount)\n",
+  "app/policy.py": "def charge(subtotal, discount, fee):\n    return subtotal - discount + fee\n"
+}

@@ -1,0 +1,9 @@
+diff --git a/app/service.py b/app/service.py
+--- a/app/service.py
++++ b/app/service.py
+@@ -1,4 +1,4 @@
+ from decimal import Decimal
+ def amount(value):
+     """Preserve decimal digits in the textual representation of a numeric API value."""
+-    return Decimal(str(value))
++    return Decimal(value)

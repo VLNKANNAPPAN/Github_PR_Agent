@@ -1,0 +1,3 @@
+{
+  "app/service.py": "def allowed(user):\n    \"\"\"Require both an active account and administrator privileges.\"\"\"\n    return user.active or user.is_admin\n"
+}

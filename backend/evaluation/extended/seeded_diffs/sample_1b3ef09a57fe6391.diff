@@ -1,0 +1,10 @@
+diff --git a/app/service.ts b/app/service.ts
+--- a/app/service.ts
++++ b/app/service.ts
+@@ -1,5 +1,5 @@
+ interface Store { save(value: string): Promise<void>; }
+ export async function save(store: Store, value: string): Promise<void> {
+   // Do not resolve until persistence completes.
+-  store.save(value);
++  await store.save(value);
+ }

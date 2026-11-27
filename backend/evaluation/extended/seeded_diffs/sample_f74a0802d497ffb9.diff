@@ -1,0 +1,10 @@
+diff --git a/app/service.py b/app/service.py
+--- a/app/service.py
++++ b/app/service.py
+@@ -1,5 +1,5 @@
+ from app.policy import Account
+ def identifier(value):
+     """Return the persisted account identifier."""
+     account = Account(value)
+-    return account.user_id
++    return account.account_id

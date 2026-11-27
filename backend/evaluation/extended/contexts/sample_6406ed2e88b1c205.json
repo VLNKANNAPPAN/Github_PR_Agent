@@ -1,0 +1,3 @@
+{
+  "app/service.js": "export function show(element, untrusted) {\n  // Render external input as literal text.\n  element.innerHTML = untrusted;\n}\n"
+}

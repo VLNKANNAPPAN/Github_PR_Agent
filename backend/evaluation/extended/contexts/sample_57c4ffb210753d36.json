@@ -1,0 +1,3 @@
+{
+  "app/service.py": "def cheapest(prices):\n    \"\"\"Return the smallest price from a nonempty collection.\"\"\"\n    return min(prices)\n"
+}

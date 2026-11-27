@@ -26,6 +26,12 @@ export interface Review {
   summary: string;
   findings: Finding[];
   warnings: string[];
+  model_usage?: {
+    model: string;
+    status: string;
+    token_usage: number;
+    phase: string;
+  }[];
   execution_time_ms: number;
   token_usage: number;
   created_at: string;
@@ -80,6 +86,8 @@ export interface EvaluationSummary extends EvaluationMetric {
   failed_cases: number;
   provider: string;
   model: string | null;
+  models_used?: string[];
+  dataset_name?: string;
   generated_at: string;
   severity_performance: Record<Severity, EvaluationMetric>;
   harmless_change_false_positives: number;

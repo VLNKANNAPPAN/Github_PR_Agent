@@ -1,0 +1,9 @@
+diff --git a/app/service.py b/app/service.py
+--- a/app/service.py
++++ b/app/service.py
+@@ -1,4 +1,4 @@
+ import hmac
+ def verify(expected, supplied):
+     """Compare externally supplied signatures in constant time."""
+-    return hmac.compare_digest(expected, supplied)
++    return expected == supplied

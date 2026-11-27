@@ -1,0 +1,3 @@
+{
+  "app/service.js": "export async function load(url) {\n  // Return parsed JSON after the response has arrived.\n  const response = await fetch(url);\n  return response.json();\n}\n"
+}

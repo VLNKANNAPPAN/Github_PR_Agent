@@ -1,0 +1,4 @@
+{
+  "app/service.py": "def unique(accounts):\n    \"\"\"Deduplicate by persistent identifier, preserving accounts with equal display names.\"\"\"\n    result = {}\n    for account in accounts:\n        result[account.display_name] = account\n    return list(result.values())\n",
+  "app/models.py": "from dataclasses import dataclass\n\n@dataclass\nclass Account:\n    account_id: int\n    display_name: str\n"
+}

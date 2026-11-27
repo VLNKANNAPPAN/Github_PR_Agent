@@ -96,8 +96,41 @@ at teardown. The user's ignored backend environment retains the configured Groq 
 
 ## Remaining production work
 
-Further Groq calls are stopped at the user’s request. Remaining external validation is a
-complete live broader evaluation when quota is available, independent human-labeled PR evaluation,
-and deployment of an HTTPS backend with repository Actions secrets and real publication testing.
-Local code, tests, migrations, pinned builds, quota handling and failure-state verification are
-complete. The repository is prepared for the requested GitHub remote.
+At the version 1.1 checkpoint, live Groq calls were paused at the user's request after the
+provider quota was exhausted. Version 1.2 resumes live testing with the newly authorized
+backup credential and smaller-model fallback. Independent human-labeled PR evaluation and
+an HTTPS deployment with repository Actions secrets and real publication testing remain
+external production work.
+
+## Version 1.2 expanded validation
+
+- Added 200 diffs: 100 regressions and 100 safe fixes, 100 scenarios and 66 semantic families.
+- Added Python/JavaScript/TypeScript coverage and grouped development/validation/holdout splits.
+- Original suites and historical live scores are unchanged; there are 295 committed diffs in total.
+- Added the authorized backup credential, GPT-OSS 20B quota fallback, per-case model provenance
+  and fingerprint-checked checkpoint resume. No key values enter reports or review records.
+- Backend: 171 passed, 1 Windows symlink privilege skip. All 40 JS/TS snapshots syntax-parsed
+  without execution. Generator reproduction, label isolation and completed-error resume verified.
+- Frontend: 9 tests passed; TypeScript/Vite build and Prettier checks passed.
+- Migration 0004 upgrade, PostgreSQL downgrade/upgrade and Alembic drift checks passed.
+- Docker services healthy; a proxy-submitted offline review and provenance were persisted
+  and read back from PostgreSQL. The isolated stack contains no actual provider credentials.
+- Live 20B tool/strict-output/verification smoke completed, 5,451 observed tokens.
+- Expanded live and offline evaluation reports are recorded separately after the frozen runs.
+
+The original 15-case live percentages must not be presented as measured on the expanded corpus.
+The current release gate requires all 200 Extended cases and model-routing provenance.
+
+### Complete offline regression results (version 1.2)
+
+| Suite | Completed | TP | FP | FN | Precision | Recall | F1 |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Original | 15/15 | 9 | 0 | 5 | 100.0% | 64.3% | 78.3% |
+| Challenge | 40/40 | 20 | 0 | 0 | 100.0% | 100.0% | 100.0% |
+| Realistic | 40/40 | 5 | 2 | 15 | 71.4% | 25.0% | 37.0% |
+| Extended | 200/200 | 6 | 4 | 94 | 60.0% | 6.0% | 10.9% |
+
+All 295 offline cases completed. These scores measure static tools without LLM analysis.
+The low Extended recall exposes broad semantic and multi-language gaps; it has not been
+hidden by deleting difficult cases or changing labels. Reports are preserved as
+`evaluation/offline-*-v1.2.json` and matching Markdown files.

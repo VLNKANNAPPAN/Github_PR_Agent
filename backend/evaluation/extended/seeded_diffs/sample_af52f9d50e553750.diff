@@ -1,0 +1,11 @@
+diff --git a/app/service.py b/app/service.py
+--- a/app/service.py
++++ b/app/service.py
+@@ -1,6 +1,6 @@
+ def unique(accounts):
+     """Deduplicate by persistent identifier, preserving accounts with equal display names."""
+     result = {}
+     for account in accounts:
+-        result[account.display_name] = account
++        result[account.account_id] = account
+     return list(result.values())

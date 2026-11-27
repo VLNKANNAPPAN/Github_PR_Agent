@@ -1,0 +1,3 @@
+{
+  "app/service.ts": "export function date(seconds: number): Date {\n  // Input is a Unix timestamp in seconds.\n  return new Date(seconds * 1000);\n}\n"
+}

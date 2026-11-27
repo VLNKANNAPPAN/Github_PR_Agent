@@ -1,0 +1,3 @@
+{
+  "app/service.py": "def collect(event, events=[]):\n    \"\"\"Start a fresh list whenever the caller does not supply one.\"\"\"\n    if events is None:\n        events = []\n    events.append(event)\n    return events\n"
+}

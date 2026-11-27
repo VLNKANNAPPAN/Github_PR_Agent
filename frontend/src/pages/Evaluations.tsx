@@ -59,9 +59,12 @@ export function Evaluations() {
           <div className="evaluation-banner">
             <Badge value={data.result.provider} />
             <span>
-              {data.result.model || "Deterministic static tools"} ·{" "}
-              {data.result.completed_cases}/{data.result.total_cases} cases
+              {data.result.models_used?.length
+                ? data.result.models_used.join(", ")
+                : data.result.model || "Deterministic static tools"}{" "}
+              · {data.result.completed_cases}/{data.result.total_cases} cases
               completed · {date(data.result.generated_at)}
+              {data.result.dataset_name && " · " + data.result.dataset_name}
             </span>
           </div>
           {data.result.failed_cases > 0 && (

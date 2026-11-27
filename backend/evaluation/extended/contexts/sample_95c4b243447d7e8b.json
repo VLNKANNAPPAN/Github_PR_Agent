@@ -1,0 +1,3 @@
+{
+  "app/service.js": "export function newest(events) {\n  // events is nonempty; return its final element.\n  return events[events.length - 1];\n}\n"
+}

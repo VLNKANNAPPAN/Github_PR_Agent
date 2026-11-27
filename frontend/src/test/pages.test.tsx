@@ -242,4 +242,40 @@ describe("API-connected dashboard pages", () => {
     expect(screen.getAllByText("N/A")).toHaveLength(3);
     expect(screen.getByText("Retained findings")).toBeInTheDocument();
   });
+  it("shows successful model provenance without presenting failed routes as used models", async () => {
+    vi.mocked(api.review).mockResolvedValue({
+      ...review,
+      model_usage: [
+        {
+          model: "used-model-a",
+          status: "succeeded",
+          token_usage: 10,
+          phase: "tools",
+        },
+        {
+          model: "unused-model",
+          status: "failed",
+          token_usage: 0,
+          phase: "output",
+        },
+        {
+          model: "used-model-b",
+          status: "succeeded",
+          token_usage: 20,
+          phase: "output",
+        },
+      ],
+    } as never);
+    render(
+      <MemoryRouter initialEntries={["/reviews/review-1"]}>
+        <Routes>
+          <Route path="/reviews/:id" element={<ReviewDetails />} />
+        </Routes>
+      </MemoryRouter>,
+    );
+    expect(
+      await screen.findByText("Models used: used-model-a, used-model-b"),
+    ).toBeInTheDocument();
+    expect(screen.queryByText("unused-model")).not.toBeInTheDocument();
+  });
 });

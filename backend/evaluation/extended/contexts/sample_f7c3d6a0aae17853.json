@@ -1,0 +1,3 @@
+{
+  "app/service.py": "def pages(count, page_size):\n    \"\"\"Count all pages, including a partially filled last page; page_size is positive.\"\"\"\n    return (count + page_size - 1) // page_size\n"
+}

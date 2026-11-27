@@ -1,0 +1,3 @@
+{
+  "app/service.py": "import asyncio\ndef queue():\n    \"\"\"Bound queued work to ten entries, applying producer backpressure.\"\"\"\n    return asyncio.Queue(maxsize=10)\n"
+}

@@ -1,0 +1,3 @@
+{
+  "app/service.ts": "export async function body(response: Response): Promise<string> {\n  // Reject on an unsuccessful response.\n  if (!response.ok) throw new Error(\"Request failed\");\n  return response.text();\n}\n"
+}

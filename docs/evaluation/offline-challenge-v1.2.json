@@ -1,0 +1,1787 @@
+{
+  "schema_version": 1,
+  "summary": {
+    "true_positives": 20,
+    "false_positives": 0,
+    "false_negatives": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "total_cases": 40,
+    "completed_cases": 40,
+    "failed_cases": 0,
+    "provider": "offline",
+    "model": null,
+    "generated_at": "2026-11-27T04:05:37.571422Z",
+    "dataset_sha256": "aff9706c89e73bc8d7b3757927d2129ce43bd057afebb7d298bfdaccfe80fb4b",
+    "line_tolerance": 2,
+    "severity_performance": {
+      "CRITICAL": {
+        "true_positives": 0,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "HIGH": {
+        "true_positives": 6,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "MEDIUM": {
+        "true_positives": 14,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "LOW": {
+        "true_positives": 0,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      }
+    },
+    "harmless_change_false_positives": 0,
+    "detection_metrics": {
+      "true_positives": 20,
+      "false_positives": 0,
+      "false_negatives": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    "severity_agreement": 1.0,
+    "exact_case_accuracy": 1.0,
+    "negative_cases": 20,
+    "negative_cases_with_findings": 0,
+    "pipeline_sha256": "68d6c4b6395c65d65751804d639d60c28fd20b2b0295eb0d508f7a3b046d60bd",
+    "configuration_sha256": "8d5d592c02a0eb7303af522e89aef86bde6eb4a5e4cb0790768de13cdba77f70",
+    "dataset_name": "challenge",
+    "models_used": [],
+    "model_token_usage": {},
+    "metrics_by_model": {
+      "unavailable": {
+        "true_positives": 20,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      }
+    },
+    "metrics_by_language": {},
+    "metrics_by_family": {},
+    "metrics_by_split": {},
+    "resumed_cases": 0
+  },
+  "cases": [
+    {
+      "case_id": "pair_01_a",
+      "status": "completed",
+      "metrics": {
+        "true_positives": 1,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "finding_count": 1,
+      "findings": [
+        {
+          "file_path": "src/module_01.py",
+          "line_number": 2,
+          "severity": "MEDIUM",
+          "category": "BUG",
+          "title": "python:PY001 Nullable default is dereferenced without a guard",
+          "description": "The parameter defaults to None but this path accesses an attribute without a guard.",
+          "evidence": "return profile.display_name",
+          "suggested_fix": "Handle None before accessing the value.",
+          "confidence": 0.9,
+          "source": "STATIC_ANALYSIS",
+          "is_deletion_related": false,
+          "id": "bc992685-446f-4ba6-ac1e-70d703cfa9d2"
+        }
+      ],
+      "expected": [
+        {
+          "category": "BUG",
+          "file_path": "src/module_01.py",
+          "line_number": 2,
+          "severity": "MEDIUM",
+          "is_deletion_related": false
+        }
+      ],
+      "matched_expected_indices": [
+        0
+      ],
+      "matched_prediction_indices": [
+        0
+      ],
+      "execution_time_ms": 1244,
+      "token_usage": 0,
+      "warnings": [
+        "Gitleaks unavailable; built-in credential patterns were used."
+      ],
+      "model_usage": [],
+      "evaluated_at": "2026-11-27T04:04:49.179662Z",
+      "attempt_count": 1,
+      "family": "",
+      "language": "",
+      "scenario_id": "",
+      "split": ""
+    },
+    {
+      "case_id": "pair_01_b",
+      "status": "completed",
+      "metrics": {
+        "true_positives": 0,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "finding_count": 0,
+      "findings": [],
+      "expected": [],
+      "matched_expected_indices": [],
+      "matched_prediction_indices": [],
+      "execution_time_ms": 1412,
+      "token_usage": 0,
+      "warnings": [
+        "Gitleaks unavailable; built-in credential patterns were used."
+      ],
+      "model_usage": [],
+      "evaluated_at": "2026-11-27T04:04:50.429679Z",
+      "attempt_count": 1,
+      "family": "",
+      "language": "",
+      "scenario_id": "",
+      "split": ""
+    },
+    {
+      "case_id": "pair_02_a",
+      "status": "completed",
+      "metrics": {
+        "true_positives": 1,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "finding_count": 1,
+      "findings": [
+        {
+          "file_path": "src/module_02.py",
+          "line_number": 2,
+          "severity": "MEDIUM",
+          "category": "BUG",
+          "title": "python:PY001 Nullable default is dereferenced without a guard",
+          "description": "The parameter defaults to None, but this path indexes it without checking None.",
+          "evidence": "return record[\"id\"]",
+          "suggested_fix": "Handle None before indexing, or make the parameter required.",
+          "confidence": 0.9,
+          "source": "STATIC_ANALYSIS",
+          "is_deletion_related": false,
+          "id": "8f943fa9-9021-4fb7-8bf6-42288b4745d5"
+        }
+      ],
+      "expected": [
+        {
+          "category": "BUG",
+          "file_path": "src/module_02.py",
+          "line_number": 2,
+          "severity": "MEDIUM",
+          "is_deletion_related": false
+        }
+      ],
+      "matched_expected_indices": [
+        0
+      ],
+      "matched_prediction_indices": [
+        0
+      ],
+      "execution_time_ms": 1261,
+      "token_usage": 0,
+      "warnings": [
+        "Gitleaks unavailable; built-in credential patterns were used."
+      ],
+      "model_usage": [],
+      "evaluated_at": "2026-11-27T04:04:51.849617Z",
+      "attempt_count": 1,
+      "family": "",
+      "language": "",
+      "scenario_id": "",
+      "split": ""
+    },
+    {
+      "case_id": "pair_02_b",
+      "status": "completed",
+      "metrics": {
+        "true_positives": 0,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "finding_count": 0,
+      "findings": [],
+      "expected": [],
+      "matched_expected_indices": [],
+      "matched_prediction_indices": [],
+      "execution_time_ms": 1196,
+      "token_usage": 0,
+      "warnings": [
+        "Gitleaks unavailable; built-in credential patterns were used."
+      ],
+      "model_usage": [],
+      "evaluated_at": "2026-11-27T04:04:53.114927Z",
+      "attempt_count": 1,
+      "family": "",
+      "language": "",
+      "scenario_id": "",
+      "split": ""
+    },
+    {
+      "case_id": "pair_03_a",
+      "status": "completed",
+      "metrics": {
+        "true_positives": 1,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "finding_count": 1,
+      "findings": [
+        {
+          "file_path": "src/module_03.py",
+          "line_number": 2,
+          "severity": "MEDIUM",
+          "category": "BUG",
+          "title": "python:PY002 Sequence index equals its length",
+          "description": "Sequence indices stop at len(sequence) - 1; this index is out of bounds.",
+          "evidence": "return entries[len(entries)]",
+          "suggested_fix": "Use the last valid index or negative indexing after checking for empty input.",
+          "confidence": 0.9,
+          "source": "STATIC_ANALYSIS",
+          "is_deletion_related": false,
+          "id": "12f66a20-861b-46b7-b15e-8bd914f589c5"
+        }
+      ],
+      "expected": [
+        {
+          "category": "BUG",
+          "file_path": "src/module_03.py",
+          "line_number": 2,
+          "severity": "MEDIUM",
+          "is_deletion_related": false
+        }
+      ],
+      "matched_expected_indices": [
+        0
+      ],
+      "matched_prediction_indices": [
+        0
+      ],
+      "execution_time_ms": 1104,
+      "token_usage": 0,
+      "warnings": [
+        "Gitleaks unavailable; built-in credential patterns were used."
+      ],
+      "model_usage": [],
+      "evaluated_at": "2026-11-27T04:04:54.326144Z",
+      "attempt_count": 1,
+      "family": "",
+      "language": "",
+      "scenario_id": "",
+      "split": ""
+    },
+    {
+      "case_id": "pair_03_b",
+      "status": "completed",
+      "metrics": {
+        "true_positives": 0,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "finding_count": 0,
+      "findings": [],
+      "expected": [],
+      "matched_expected_indices": [],
+      "matched_prediction_indices": [],
+      "execution_time_ms": 1184,
+      "token_usage": 0,
+      "warnings": [
+        "Gitleaks unavailable; built-in credential patterns were used."
+      ],
+      "model_usage": [],
+      "evaluated_at": "2026-11-27T04:04:55.444609Z",
+      "attempt_count": 1,
+      "family": "",
+      "language": "",
+      "scenario_id": "",
+      "split": ""
+    },
+    {
+      "case_id": "pair_04_a",
+      "status": "completed",
+      "metrics": {
+        "true_positives": 1,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "finding_count": 1,
+      "findings": [
+        {
+          "file_path": "src/module_04.py",
+          "line_number": 3,
+          "severity": "MEDIUM",
+          "category": "BUG",
+          "title": "python:PY003 Inclusive loop bound indexes beyond the sequence",
+          "description": "The range includes len(sequence), which is not a valid sequence index.",
+          "evidence": "print(entries[cursor])",
+          "suggested_fix": "Iterate over the sequence directly or use an exclusive upper bound.",
+          "confidence": 0.9,
+          "source": "STATIC_ANALYSIS",
+          "is_deletion_related": false,
+          "id": "95c953e0-3524-449a-b8bc-c1880a5124e7"
+        }
+      ],
+      "expected": [
+        {
+          "category": "BUG",
+          "file_path": "src/module_04.py",
+          "line_number": 3,
+          "severity": "MEDIUM",
+          "is_deletion_related": false
+        }
+      ],
+      "matched_expected_indices": [
+        0
+      ],
+      "matched_prediction_indices": [
+        0
+      ],
+      "execution_time_ms": 1302,
+      "token_usage": 0,
+      "warnings": [
+        "Gitleaks unavailable; built-in credential patterns were used."
+      ],
+      "model_usage": [],
+      "evaluated_at": "2026-11-27T04:04:56.638103Z",
+      "attempt_count": 1,
+      "family": "",
+      "language": "",
+      "scenario_id": "",
+      "split": ""
+    },
+    {
+      "case_id": "pair_04_b",
+      "status": "completed",
+      "metrics": {
+        "true_positives": 0,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "finding_count": 0,
+      "findings": [],
+      "expected": [],
+      "matched_expected_indices": [],
+      "matched_prediction_indices": [],
+      "execution_time_ms": 1405,
+      "token_usage": 0,
+      "warnings": [
+        "Gitleaks unavailable; built-in credential patterns were used."
+      ],
+      "model_usage": [],
+      "evaluated_at": "2026-11-27T04:04:57.948454Z",
+      "attempt_count": 1,
+      "family": "",
+      "language": "",
+      "scenario_id": "",
+      "split": ""
+    },
+    {
+      "case_id": "pair_05_a",
+      "status": "completed",
+      "metrics": {
+        "true_positives": 1,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "finding_count": 1,
+      "findings": [
+        {
+          "file_path": "src/module_05.py",
+          "line_number": 2,
+          "severity": "MEDIUM",
+          "category": "BUG",
+          "title": "python:PY004 Empty input can produce a zero divisor",
+          "description": "The divisor is the length of an input sequence; empty input makes it zero.",
+          "evidence": "return sum(samples) / len(samples)",
+          "suggested_fix": "Handle empty input or explicitly enforce a nonempty precondition.",
+          "confidence": 0.9,
+          "source": "STATIC_ANALYSIS",
+          "is_deletion_related": false,
+          "id": "4a8c0064-6ab5-4df4-9444-e7f5ee910448"
+        }
+      ],
+      "expected": [
+        {
+          "category": "BUG",
+          "file_path": "src/module_05.py",
+          "line_number": 2,
+          "severity": "MEDIUM",
+          "is_deletion_related": false
+        }
+      ],
+      "matched_expected_indices": [
+        0
+      ],
+      "matched_prediction_indices": [
+        0
+      ],
+      "execution_time_ms": 1181,
+      "token_usage": 0,
+      "warnings": [
+        "Gitleaks unavailable; built-in credential patterns were used."
+      ],
+      "model_usage": [],
+      "evaluated_at": "2026-11-27T04:04:59.365151Z",
+      "attempt_count": 1,
+      "family": "",
+      "language": "",
+      "scenario_id": "",
+      "split": ""
+    },
+    {
+      "case_id": "pair_05_b",
+      "status": "completed",
+      "metrics": {
+        "true_positives": 0,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "finding_count": 0,
+      "findings": [],
+      "expected": [],
+      "matched_expected_indices": [],
+      "matched_prediction_indices": [],
+      "execution_time_ms": 1293,
+      "token_usage": 0,
+      "warnings": [
+        "Gitleaks unavailable; built-in credential patterns were used."
+      ],
+      "model_usage": [],
+      "evaluated_at": "2026-11-27T04:05:00.589483Z",
+      "attempt_count": 1,
+      "family": "",
+      "language": "",
+      "scenario_id": "",
+      "split": ""
+    },
+    {
+      "case_id": "pair_06_a",
+      "status": "completed",
+      "metrics": {
+        "true_positives": 1,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "finding_count": 1,
+      "findings": [
+        {
+          "file_path": "src/module_06.py",
+          "line_number": 2,
+          "severity": "HIGH",
+          "category": "SECURITY",
+          "title": "python:PY005 Input is interpolated into an executed SQL query",
+          "description": "A function input reaches SQL string construction used by execute/executemany.",
+          "evidence": "return db.execute(f\"SELECT * FROM accounts WHERE id={account}\")",
+          "suggested_fix": "Use parameterized SQL and pass input separately from the query text.",
+          "confidence": 0.9,
+          "source": "STATIC_ANALYSIS",
+          "is_deletion_related": false,
+          "id": "9ef7d162-fef0-4265-bad4-81c2576bb83f"
+        }
+      ],
+      "expected": [
+        {
+          "category": "SECURITY",
+          "file_path": "src/module_06.py",
+          "line_number": 2,
+          "severity": "HIGH",
+          "is_deletion_related": false
+        }
+      ],
+      "matched_expected_indices": [
+        0
+      ],
+      "matched_prediction_indices": [
+        0
+      ],
+      "execution_time_ms": 1239,
+      "token_usage": 0,
+      "warnings": [
+        "Gitleaks unavailable; built-in credential patterns were used."
+      ],
+      "model_usage": [],
+      "evaluated_at": "2026-11-27T04:05:01.890950Z",
+      "attempt_count": 1,
+      "family": "",
+      "language": "",
+      "scenario_id": "",
+      "split": ""
+    },
+    {
+      "case_id": "pair_06_b",
+      "status": "completed",
+      "metrics": {
+        "true_positives": 0,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "finding_count": 0,
+      "findings": [],
+      "expected": [],
+      "matched_expected_indices": [],
+      "matched_prediction_indices": [],
+      "execution_time_ms": 1162,
+      "token_usage": 0,
+      "warnings": [
+        "Gitleaks unavailable; built-in credential patterns were used."
+      ],
+      "model_usage": [],
+      "evaluated_at": "2026-11-27T04:05:03.139360Z",
+      "attempt_count": 1,
+      "family": "",
+      "language": "",
+      "scenario_id": "",
+      "split": ""
+    },
+    {
+      "case_id": "pair_07_a",
+      "status": "completed",
+      "metrics": {
+        "true_positives": 1,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "finding_count": 1,
+      "findings": [
+        {
+          "file_path": "src/module_07.py",
+          "line_number": 2,
+          "severity": "HIGH",
+          "category": "SECURITY",
+          "title": "python:PY005 Input is interpolated into an executed SQL query",
+          "description": "A function input reaches SQL string construction used by execute/executemany.",
+          "evidence": "return db.execute(\"SELECT * FROM users WHERE email='%s'\" % email)",
+          "suggested_fix": "Use parameterized SQL and pass input separately from the query text.",
+          "confidence": 0.9,
+          "source": "STATIC_ANALYSIS",
+          "is_deletion_related": false,
+          "id": "8c7f77ee-ce61-4e03-ae88-04d377d79987"
+        }
+      ],
+      "expected": [
+        {
+          "category": "SECURITY",
+          "file_path": "src/module_07.py",
+          "line_number": 2,
+          "severity": "HIGH",
+          "is_deletion_related": false
+        }
+      ],
+      "matched_expected_indices": [
+        0
+      ],
+      "matched_prediction_indices": [
+        0
+      ],
+      "execution_time_ms": 1146,
+      "token_usage": 0,
+      "warnings": [
+        "Gitleaks unavailable; built-in credential patterns were used."
+      ],
+      "model_usage": [],
+      "evaluated_at": "2026-11-27T04:05:04.313630Z",
+      "attempt_count": 1,
+      "family": "",
+      "language": "",
+      "scenario_id": "",
+      "split": ""
+    },
+    {
+      "case_id": "pair_07_b",
+      "status": "completed",
+      "metrics": {
+        "true_positives": 0,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "finding_count": 0,
+      "findings": [],
+      "expected": [],
+      "matched_expected_indices": [],
+      "matched_prediction_indices": [],
+      "execution_time_ms": 1180,
+      "token_usage": 0,
+      "warnings": [
+        "Gitleaks unavailable; built-in credential patterns were used."
+      ],
+      "model_usage": [],
+      "evaluated_at": "2026-11-27T04:05:05.494465Z",
+      "attempt_count": 1,
+      "family": "",
+      "language": "",
+      "scenario_id": "",
+      "split": ""
+    },
+    {
+      "case_id": "pair_08_a",
+      "status": "completed",
+      "metrics": {
+        "true_positives": 1,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "finding_count": 1,
+      "findings": [
+        {
+          "file_path": "src/module_08.py",
+          "line_number": 2,
+          "severity": "HIGH",
+          "category": "SECURITY",
+          "title": "python:PY005 Input is interpolated into an executed SQL query",
+          "description": "A function input reaches SQL string construction used by execute/executemany.",
+          "evidence": "return db.execute(\"SELECT * FROM items WHERE id={}\".format(item))",
+          "suggested_fix": "Use parameterized SQL and pass input separately from the query text.",
+          "confidence": 0.9,
+          "source": "STATIC_ANALYSIS",
+          "is_deletion_related": false,
+          "id": "3dab453c-f730-4fe3-908f-7d157d827cc5"
+        }
+      ],
+      "expected": [
+        {
+          "category": "SECURITY",
+          "file_path": "src/module_08.py",
+          "line_number": 2,
+          "severity": "HIGH",
+          "is_deletion_related": false
+        }
+      ],
+      "matched_expected_indices": [
+        0
+      ],
+      "matched_prediction_indices": [
+        0
+      ],
+      "execution_time_ms": 1142,
+      "token_usage": 0,
+      "warnings": [
+        "Gitleaks unavailable; built-in credential patterns were used."
+      ],
+      "model_usage": [],
+      "evaluated_at": "2026-11-27T04:05:06.696662Z",
+      "attempt_count": 1,
+      "family": "",
+      "language": "",
+      "scenario_id": "",
+      "split": ""
+    },
+    {
+      "case_id": "pair_08_b",
+      "status": "completed",
+      "metrics": {
+        "true_positives": 0,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "finding_count": 0,
+      "findings": [],
+      "expected": [],
+      "matched_expected_indices": [],
+      "matched_prediction_indices": [],
+      "execution_time_ms": 1126,
+      "token_usage": 0,
+      "warnings": [
+        "Gitleaks unavailable; built-in credential patterns were used."
+      ],
+      "model_usage": [],
+      "evaluated_at": "2026-11-27T04:05:07.845480Z",
+      "attempt_count": 1,
+      "family": "",
+      "language": "",
+      "scenario_id": "",
+      "split": ""
+    },
+    {
+      "case_id": "pair_09_a",
+      "status": "completed",
+      "metrics": {
+        "true_positives": 1,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "finding_count": 1,
+      "findings": [
+        {
+          "file_path": "src/module_09.py",
+          "line_number": 2,
+          "severity": "HIGH",
+          "category": "SECURITY",
+          "title": "python:PY006 Raw password parameter reaches database storage",
+          "description": "An unhashed password parameter is passed directly to an INSERT password column.",
+          "evidence": "return db.execute(\"INSERT INTO users (password) VALUES (?)\", (password,))",
+          "suggested_fix": "Hash passwords with an appropriate password-hashing function before storage.",
+          "confidence": 0.9,
+          "source": "STATIC_ANALYSIS",
+          "is_deletion_related": false,
+          "id": "28e0dc20-083d-4897-8a25-dc888ad95a5b"
+        }
+      ],
+      "expected": [
+        {
+          "category": "SECURITY",
+          "file_path": "src/module_09.py",
+          "line_number": 2,
+          "severity": "HIGH",
+          "is_deletion_related": false
+        }
+      ],
+      "matched_expected_indices": [
+        0
+      ],
+      "matched_prediction_indices": [
+        0
+      ],
+      "execution_time_ms": 1125,
+      "token_usage": 0,
+      "warnings": [
+        "Gitleaks unavailable; built-in credential patterns were used."
+      ],
+      "model_usage": [],
+      "evaluated_at": "2026-11-27T04:05:08.982637Z",
+      "attempt_count": 1,
+      "family": "",
+      "language": "",
+      "scenario_id": "",
+      "split": ""
+    },
+    {
+      "case_id": "pair_09_b",
+      "status": "completed",
+      "metrics": {
+        "true_positives": 0,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "finding_count": 0,
+      "findings": [],
+      "expected": [],
+      "matched_expected_indices": [],
+      "matched_prediction_indices": [],
+      "execution_time_ms": 1285,
+      "token_usage": 0,
+      "warnings": [
+        "Gitleaks unavailable; built-in credential patterns were used."
+      ],
+      "model_usage": [],
+      "evaluated_at": "2026-11-27T04:05:10.115688Z",
+      "attempt_count": 1,
+      "family": "",
+      "language": "",
+      "scenario_id": "",
+      "split": ""
+    },
+    {
+      "case_id": "pair_10_a",
+      "status": "completed",
+      "metrics": {
+        "true_positives": 1,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "finding_count": 1,
+      "findings": [
+        {
+          "file_path": "src/module_10.py",
+          "line_number": 4,
+          "severity": "MEDIUM",
+          "category": "PERFORMANCE",
+          "title": "python:PY007 Open file handle is retained globally without closure",
+          "description": "The opened handle escapes into a global container with no close in this function.",
+          "evidence": "RETAINED.append(stream)",
+          "suggested_fix": "Use a context manager and retain the data rather than the open handle.",
+          "confidence": 0.9,
+          "source": "STATIC_ANALYSIS",
+          "is_deletion_related": false,
+          "id": "200f2157-0402-4740-af68-2521bff38f74"
+        }
+      ],
+      "expected": [
+        {
+          "category": "PERFORMANCE",
+          "file_path": "src/module_10.py",
+          "line_number": 4,
+          "severity": "MEDIUM",
+          "is_deletion_related": false
+        }
+      ],
+      "matched_expected_indices": [
+        0
+      ],
+      "matched_prediction_indices": [
+        0
+      ],
+      "execution_time_ms": 1388,
+      "token_usage": 0,
+      "warnings": [
+        "Gitleaks unavailable; built-in credential patterns were used."
+      ],
+      "model_usage": [],
+      "evaluated_at": "2026-11-27T04:05:11.408398Z",
+      "attempt_count": 1,
+      "family": "",
+      "language": "",
+      "scenario_id": "",
+      "split": ""
+    },
+    {
+      "case_id": "pair_10_b",
+      "status": "completed",
+      "metrics": {
+        "true_positives": 0,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "finding_count": 0,
+      "findings": [],
+      "expected": [],
+      "matched_expected_indices": [],
+      "matched_prediction_indices": [],
+      "execution_time_ms": 1167,
+      "token_usage": 0,
+      "warnings": [
+        "Gitleaks unavailable; built-in credential patterns were used."
+      ],
+      "model_usage": [],
+      "evaluated_at": "2026-11-27T04:05:12.805603Z",
+      "attempt_count": 1,
+      "family": "",
+      "language": "",
+      "scenario_id": "",
+      "split": ""
+    },
+    {
+      "case_id": "pair_11_a",
+      "status": "completed",
+      "metrics": {
+        "true_positives": 1,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "finding_count": 1,
+      "findings": [
+        {
+          "file_path": "src/module_11.py",
+          "line_number": 3,
+          "severity": "MEDIUM",
+          "category": "SECURITY",
+          "title": "bandit:B301 Pickle and modules that wrap it can be unsafe when used to deserialize untrusted data, possible security issue.",
+          "description": "Pickle and modules that wrap it can be unsafe when used to deserialize untrusted data, possible security issue.",
+          "evidence": "return pickle.loads(body)",
+          "suggested_fix": "Resolve B301; verify the behavior with surrounding code.",
+          "confidence": 0.95,
+          "source": "STATIC_ANALYSIS",
+          "is_deletion_related": false,
+          "id": "7fa2b616-42d5-40dc-9804-2e38f24db283"
+        }
+      ],
+      "expected": [
+        {
+          "category": "SECURITY",
+          "file_path": "src/module_11.py",
+          "line_number": 3,
+          "severity": "MEDIUM",
+          "is_deletion_related": false
+        }
+      ],
+      "matched_expected_indices": [
+        0
+      ],
+      "matched_prediction_indices": [
+        0
+      ],
+      "execution_time_ms": 1267,
+      "token_usage": 0,
+      "warnings": [
+        "Gitleaks unavailable; built-in credential patterns were used."
+      ],
+      "model_usage": [],
+      "evaluated_at": "2026-11-27T04:05:13.978877Z",
+      "attempt_count": 1,
+      "family": "",
+      "language": "",
+      "scenario_id": "",
+      "split": ""
+    },
+    {
+      "case_id": "pair_11_b",
+      "status": "completed",
+      "metrics": {
+        "true_positives": 0,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "finding_count": 0,
+      "findings": [],
+      "expected": [],
+      "matched_expected_indices": [],
+      "matched_prediction_indices": [],
+      "execution_time_ms": 1186,
+      "token_usage": 0,
+      "warnings": [
+        "Gitleaks unavailable; built-in credential patterns were used."
+      ],
+      "model_usage": [],
+      "evaluated_at": "2026-11-27T04:05:15.271346Z",
+      "attempt_count": 1,
+      "family": "",
+      "language": "",
+      "scenario_id": "",
+      "split": ""
+    },
+    {
+      "case_id": "pair_12_a",
+      "status": "completed",
+      "metrics": {
+        "true_positives": 1,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "finding_count": 1,
+      "findings": [
+        {
+          "file_path": "src/module_12.py",
+          "line_number": 2,
+          "severity": "MEDIUM",
+          "category": "SECURITY",
+          "title": "bandit:B307 Use of possibly insecure function - consider using safer ast.literal_eval.",
+          "description": "Use of possibly insecure function - consider using safer ast.literal_eval.",
+          "evidence": "return eval(body)",
+          "suggested_fix": "Resolve B307; verify the behavior with surrounding code.",
+          "confidence": 0.95,
+          "source": "STATIC_ANALYSIS",
+          "is_deletion_related": false,
+          "id": "c8eb6c4f-8dc7-4470-895d-4b7c6e271c92"
+        }
+      ],
+      "expected": [
+        {
+          "category": "SECURITY",
+          "file_path": "src/module_12.py",
+          "line_number": 2,
+          "severity": "MEDIUM",
+          "is_deletion_related": false
+        }
+      ],
+      "matched_expected_indices": [
+        0
+      ],
+      "matched_prediction_indices": [
+        0
+      ],
+      "execution_time_ms": 1138,
+      "token_usage": 0,
+      "warnings": [
+        "Gitleaks unavailable; built-in credential patterns were used."
+      ],
+      "model_usage": [],
+      "evaluated_at": "2026-11-27T04:05:16.471012Z",
+      "attempt_count": 1,
+      "family": "",
+      "language": "",
+      "scenario_id": "",
+      "split": ""
+    },
+    {
+      "case_id": "pair_12_b",
+      "status": "completed",
+      "metrics": {
+        "true_positives": 0,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "finding_count": 0,
+      "findings": [],
+      "expected": [],
+      "matched_expected_indices": [],
+      "matched_prediction_indices": [],
+      "execution_time_ms": 965,
+      "token_usage": 0,
+      "warnings": [
+        "Gitleaks unavailable; built-in credential patterns were used."
+      ],
+      "model_usage": [],
+      "evaluated_at": "2026-11-27T04:05:17.619079Z",
+      "attempt_count": 1,
+      "family": "",
+      "language": "",
+      "scenario_id": "",
+      "split": ""
+    },
+    {
+      "case_id": "pair_13_a",
+      "status": "completed",
+      "metrics": {
+        "true_positives": 1,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "finding_count": 1,
+      "findings": [
+        {
+          "file_path": "src/module_13.py",
+          "line_number": 2,
+          "severity": "MEDIUM",
+          "category": "BUG",
+          "title": "python:PY004 Empty input can produce a zero divisor",
+          "description": "The divisor is the length of an input sequence; empty input makes it zero.",
+          "evidence": "return 100 // len(scores)",
+          "suggested_fix": "Handle empty input or explicitly enforce a nonempty precondition.",
+          "confidence": 0.9,
+          "source": "STATIC_ANALYSIS",
+          "is_deletion_related": false,
+          "id": "cfbe9618-c8ab-4f81-b1ef-a294279d2d99"
+        }
+      ],
+      "expected": [
+        {
+          "category": "BUG",
+          "file_path": "src/module_13.py",
+          "line_number": 2,
+          "severity": "MEDIUM",
+          "is_deletion_related": false
+        }
+      ],
+      "matched_expected_indices": [
+        0
+      ],
+      "matched_prediction_indices": [
+        0
+      ],
+      "execution_time_ms": 1325,
+      "token_usage": 0,
+      "warnings": [
+        "Gitleaks unavailable; built-in credential patterns were used."
+      ],
+      "model_usage": [],
+      "evaluated_at": "2026-11-27T04:05:18.592417Z",
+      "attempt_count": 1,
+      "family": "",
+      "language": "",
+      "scenario_id": "",
+      "split": ""
+    },
+    {
+      "case_id": "pair_13_b",
+      "status": "completed",
+      "metrics": {
+        "true_positives": 0,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "finding_count": 0,
+      "findings": [],
+      "expected": [],
+      "matched_expected_indices": [],
+      "matched_prediction_indices": [],
+      "execution_time_ms": 1290,
+      "token_usage": 0,
+      "warnings": [
+        "Gitleaks unavailable; built-in credential patterns were used."
+      ],
+      "model_usage": [],
+      "evaluated_at": "2026-11-27T04:05:19.921933Z",
+      "attempt_count": 1,
+      "family": "",
+      "language": "",
+      "scenario_id": "",
+      "split": ""
+    },
+    {
+      "case_id": "pair_14_a",
+      "status": "completed",
+      "metrics": {
+        "true_positives": 1,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "finding_count": 1,
+      "findings": [
+        {
+          "file_path": "src/module_14.py",
+          "line_number": 2,
+          "severity": "MEDIUM",
+          "category": "BUG",
+          "title": "python:PY001 Nullable default is dereferenced without a guard",
+          "description": "The parameter defaults to None, but this path indexes it without checking None.",
+          "evidence": "return entity[0]",
+          "suggested_fix": "Handle None before indexing, or make the parameter required.",
+          "confidence": 0.9,
+          "source": "STATIC_ANALYSIS",
+          "is_deletion_related": false,
+          "id": "75baa8c6-684a-49c6-80ff-6ee215f84d2e"
+        }
+      ],
+      "expected": [
+        {
+          "category": "BUG",
+          "file_path": "src/module_14.py",
+          "line_number": 2,
+          "severity": "MEDIUM",
+          "is_deletion_related": false
+        }
+      ],
+      "matched_expected_indices": [
+        0
+      ],
+      "matched_prediction_indices": [
+        0
+      ],
+      "execution_time_ms": 1229,
+      "token_usage": 0,
+      "warnings": [
+        "Gitleaks unavailable; built-in credential patterns were used."
+      ],
+      "model_usage": [],
+      "evaluated_at": "2026-11-27T04:05:21.218323Z",
+      "attempt_count": 1,
+      "family": "",
+      "language": "",
+      "scenario_id": "",
+      "split": ""
+    },
+    {
+      "case_id": "pair_14_b",
+      "status": "completed",
+      "metrics": {
+        "true_positives": 0,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "finding_count": 0,
+      "findings": [],
+      "expected": [],
+      "matched_expected_indices": [],
+      "matched_prediction_indices": [],
+      "execution_time_ms": 1100,
+      "token_usage": 0,
+      "warnings": [
+        "Gitleaks unavailable; built-in credential patterns were used."
+      ],
+      "model_usage": [],
+      "evaluated_at": "2026-11-27T04:05:22.459154Z",
+      "attempt_count": 1,
+      "family": "",
+      "language": "",
+      "scenario_id": "",
+      "split": ""
+    },
+    {
+      "case_id": "pair_15_a",
+      "status": "completed",
+      "metrics": {
+        "true_positives": 1,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "finding_count": 1,
+      "findings": [
+        {
+          "file_path": "src/module_15.py",
+          "line_number": 2,
+          "severity": "MEDIUM",
+          "category": "BUG",
+          "title": "python:PY002 Sequence index equals its length",
+          "description": "Sequence indices stop at len(sequence) - 1; this index is out of bounds.",
+          "evidence": "return buffer[len(buffer)]",
+          "suggested_fix": "Use the last valid index or negative indexing after checking for empty input.",
+          "confidence": 0.9,
+          "source": "STATIC_ANALYSIS",
+          "is_deletion_related": false,
+          "id": "97ee145f-bf20-4ace-ae3d-ffa447110bc4"
+        }
+      ],
+      "expected": [
+        {
+          "category": "BUG",
+          "file_path": "src/module_15.py",
+          "line_number": 2,
+          "severity": "MEDIUM",
+          "is_deletion_related": false
+        }
+      ],
+      "matched_expected_indices": [
+        0
+      ],
+      "matched_prediction_indices": [
+        0
+      ],
+      "execution_time_ms": 1115,
+      "token_usage": 0,
+      "warnings": [
+        "Gitleaks unavailable; built-in credential patterns were used."
+      ],
+      "model_usage": [],
+      "evaluated_at": "2026-11-27T04:05:23.569621Z",
+      "attempt_count": 1,
+      "family": "",
+      "language": "",
+      "scenario_id": "",
+      "split": ""
+    },
+    {
+      "case_id": "pair_15_b",
+      "status": "completed",
+      "metrics": {
+        "true_positives": 0,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "finding_count": 0,
+      "findings": [],
+      "expected": [],
+      "matched_expected_indices": [],
+      "matched_prediction_indices": [],
+      "execution_time_ms": 1171,
+      "token_usage": 0,
+      "warnings": [
+        "Gitleaks unavailable; built-in credential patterns were used."
+      ],
+      "model_usage": [],
+      "evaluated_at": "2026-11-27T04:05:24.696594Z",
+      "attempt_count": 1,
+      "family": "",
+      "language": "",
+      "scenario_id": "",
+      "split": ""
+    },
+    {
+      "case_id": "pair_16_a",
+      "status": "completed",
+      "metrics": {
+        "true_positives": 1,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "finding_count": 1,
+      "findings": [
+        {
+          "file_path": "src/module_16.py",
+          "line_number": 3,
+          "severity": "MEDIUM",
+          "category": "BUG",
+          "title": "python:PY003 Inclusive loop bound indexes beyond the sequence",
+          "description": "The range includes len(sequence), which is not a valid sequence index.",
+          "evidence": "print(buffer[position])",
+          "suggested_fix": "Iterate over the sequence directly or use an exclusive upper bound.",
+          "confidence": 0.9,
+          "source": "STATIC_ANALYSIS",
+          "is_deletion_related": false,
+          "id": "9140132d-fe70-42c7-8b4c-9d5ad17c68c8"
+        }
+      ],
+      "expected": [
+        {
+          "category": "BUG",
+          "file_path": "src/module_16.py",
+          "line_number": 3,
+          "severity": "MEDIUM",
+          "is_deletion_related": false
+        }
+      ],
+      "matched_expected_indices": [
+        0
+      ],
+      "matched_prediction_indices": [
+        0
+      ],
+      "execution_time_ms": 1025,
+      "token_usage": 0,
+      "warnings": [
+        "Gitleaks unavailable; built-in credential patterns were used."
+      ],
+      "model_usage": [],
+      "evaluated_at": "2026-11-27T04:05:25.875385Z",
+      "attempt_count": 1,
+      "family": "",
+      "language": "",
+      "scenario_id": "",
+      "split": ""
+    },
+    {
+      "case_id": "pair_16_b",
+      "status": "completed",
+      "metrics": {
+        "true_positives": 0,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "finding_count": 0,
+      "findings": [],
+      "expected": [],
+      "matched_expected_indices": [],
+      "matched_prediction_indices": [],
+      "execution_time_ms": 1208,
+      "token_usage": 0,
+      "warnings": [
+        "Gitleaks unavailable; built-in credential patterns were used."
+      ],
+      "model_usage": [],
+      "evaluated_at": "2026-11-27T04:05:26.905842Z",
+      "attempt_count": 1,
+      "family": "",
+      "language": "",
+      "scenario_id": "",
+      "split": ""
+    },
+    {
+      "case_id": "pair_17_a",
+      "status": "completed",
+      "metrics": {
+        "true_positives": 1,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "finding_count": 1,
+      "findings": [
+        {
+          "file_path": "src/module_17.py",
+          "line_number": 2,
+          "severity": "HIGH",
+          "category": "SECURITY",
+          "title": "python:PY005 Input is interpolated into an executed SQL query",
+          "description": "A function input reaches SQL string construction used by execute/executemany.",
+          "evidence": "cursor.execute(f\"DELETE FROM records WHERE id={selector}\")",
+          "suggested_fix": "Use parameterized SQL and pass input separately from the query text.",
+          "confidence": 0.9,
+          "source": "STATIC_ANALYSIS",
+          "is_deletion_related": false,
+          "id": "c2da6ed4-4f87-4992-9422-f59e71bb0901"
+        }
+      ],
+      "expected": [
+        {
+          "category": "SECURITY",
+          "file_path": "src/module_17.py",
+          "line_number": 2,
+          "severity": "HIGH",
+          "is_deletion_related": false
+        }
+      ],
+      "matched_expected_indices": [
+        0
+      ],
+      "matched_prediction_indices": [
+        0
+      ],
+      "execution_time_ms": 1401,
+      "token_usage": 0,
+      "warnings": [
+        "Gitleaks unavailable; built-in credential patterns were used."
+      ],
+      "model_usage": [],
+      "evaluated_at": "2026-11-27T04:05:28.124207Z",
+      "attempt_count": 1,
+      "family": "",
+      "language": "",
+      "scenario_id": "",
+      "split": ""
+    },
+    {
+      "case_id": "pair_17_b",
+      "status": "completed",
+      "metrics": {
+        "true_positives": 0,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "finding_count": 0,
+      "findings": [],
+      "expected": [],
+      "matched_expected_indices": [],
+      "matched_prediction_indices": [],
+      "execution_time_ms": 1017,
+      "token_usage": 0,
+      "warnings": [
+        "Gitleaks unavailable; built-in credential patterns were used."
+      ],
+      "model_usage": [],
+      "evaluated_at": "2026-11-27T04:05:29.532141Z",
+      "attempt_count": 1,
+      "family": "",
+      "language": "",
+      "scenario_id": "",
+      "split": ""
+    },
+    {
+      "case_id": "pair_18_a",
+      "status": "completed",
+      "metrics": {
+        "true_positives": 1,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "finding_count": 1,
+      "findings": [
+        {
+          "file_path": "src/module_18.py",
+          "line_number": 2,
+          "severity": "HIGH",
+          "category": "SECURITY",
+          "title": "python:PY006 Raw password parameter reaches database storage",
+          "description": "An unhashed password parameter is passed directly to an INSERT password column.",
+          "evidence": "connection.execute(\"INSERT INTO credentials (password) VALUES (?)\", (raw_password,))",
+          "suggested_fix": "Hash passwords with an appropriate password-hashing function before storage.",
+          "confidence": 0.9,
+          "source": "STATIC_ANALYSIS",
+          "is_deletion_related": false,
+          "id": "f2333e37-b629-4c56-89b8-506e46c8359c"
+        }
+      ],
+      "expected": [
+        {
+          "category": "SECURITY",
+          "file_path": "src/module_18.py",
+          "line_number": 2,
+          "severity": "HIGH",
+          "is_deletion_related": false
+        }
+      ],
+      "matched_expected_indices": [
+        0
+      ],
+      "matched_prediction_indices": [
+        0
+      ],
+      "execution_time_ms": 1296,
+      "token_usage": 0,
+      "warnings": [
+        "Gitleaks unavailable; built-in credential patterns were used."
+      ],
+      "model_usage": [],
+      "evaluated_at": "2026-11-27T04:05:30.563354Z",
+      "attempt_count": 1,
+      "family": "",
+      "language": "",
+      "scenario_id": "",
+      "split": ""
+    },
+    {
+      "case_id": "pair_18_b",
+      "status": "completed",
+      "metrics": {
+        "true_positives": 0,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "finding_count": 0,
+      "findings": [],
+      "expected": [],
+      "matched_expected_indices": [],
+      "matched_prediction_indices": [],
+      "execution_time_ms": 1173,
+      "token_usage": 0,
+      "warnings": [
+        "Gitleaks unavailable; built-in credential patterns were used."
+      ],
+      "model_usage": [],
+      "evaluated_at": "2026-11-27T04:05:31.868939Z",
+      "attempt_count": 1,
+      "family": "",
+      "language": "",
+      "scenario_id": "",
+      "split": ""
+    },
+    {
+      "case_id": "pair_19_a",
+      "status": "completed",
+      "metrics": {
+        "true_positives": 1,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "finding_count": 1,
+      "findings": [
+        {
+          "file_path": "src/module_19.py",
+          "line_number": 3,
+          "severity": "MEDIUM",
+          "category": "SECURITY",
+          "title": "bandit:B301 Pickle and modules that wrap it can be unsafe when used to deserialize untrusted data, possible security issue.",
+          "description": "Pickle and modules that wrap it can be unsafe when used to deserialize untrusted data, possible security issue.",
+          "evidence": "return pickle.loads(payload)",
+          "suggested_fix": "Resolve B301; verify the behavior with surrounding code.",
+          "confidence": 0.95,
+          "source": "STATIC_ANALYSIS",
+          "is_deletion_related": false,
+          "id": "fe50940b-f781-4044-b5f3-8662daea9ec1"
+        }
+      ],
+      "expected": [
+        {
+          "category": "SECURITY",
+          "file_path": "src/module_19.py",
+          "line_number": 3,
+          "severity": "MEDIUM",
+          "is_deletion_related": false
+        }
+      ],
+      "matched_expected_indices": [
+        0
+      ],
+      "matched_prediction_indices": [
+        0
+      ],
+      "execution_time_ms": 1050,
+      "token_usage": 0,
+      "warnings": [
+        "Gitleaks unavailable; built-in credential patterns were used."
+      ],
+      "model_usage": [],
+      "evaluated_at": "2026-11-27T04:05:33.062965Z",
+      "attempt_count": 1,
+      "family": "",
+      "language": "",
+      "scenario_id": "",
+      "split": ""
+    },
+    {
+      "case_id": "pair_19_b",
+      "status": "completed",
+      "metrics": {
+        "true_positives": 0,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "finding_count": 0,
+      "findings": [],
+      "expected": [],
+      "matched_expected_indices": [],
+      "matched_prediction_indices": [],
+      "execution_time_ms": 1107,
+      "token_usage": 0,
+      "warnings": [
+        "Gitleaks unavailable; built-in credential patterns were used."
+      ],
+      "model_usage": [],
+      "evaluated_at": "2026-11-27T04:05:34.118282Z",
+      "attempt_count": 1,
+      "family": "",
+      "language": "",
+      "scenario_id": "",
+      "split": ""
+    },
+    {
+      "case_id": "pair_20_a",
+      "status": "completed",
+      "metrics": {
+        "true_positives": 1,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "finding_count": 1,
+      "findings": [
+        {
+          "file_path": "src/module_20.py",
+          "line_number": 2,
+          "severity": "MEDIUM",
+          "category": "SECURITY",
+          "title": "bandit:B307 Use of possibly insecure function - consider using safer ast.literal_eval.",
+          "description": "Use of possibly insecure function - consider using safer ast.literal_eval.",
+          "evidence": "return eval(expression)",
+          "suggested_fix": "Resolve B307; verify the behavior with surrounding code.",
+          "confidence": 0.95,
+          "source": "STATIC_ANALYSIS",
+          "is_deletion_related": false,
+          "id": "6eee85c5-1724-42fe-b2bc-e264d67b880a"
+        }
+      ],
+      "expected": [
+        {
+          "category": "SECURITY",
+          "file_path": "src/module_20.py",
+          "line_number": 2,
+          "severity": "MEDIUM",
+          "is_deletion_related": false
+        }
+      ],
+      "matched_expected_indices": [
+        0
+      ],
+      "matched_prediction_indices": [
+        0
+      ],
+      "execution_time_ms": 1130,
+      "token_usage": 0,
+      "warnings": [
+        "Gitleaks unavailable; built-in credential patterns were used."
+      ],
+      "model_usage": [],
+      "evaluated_at": "2026-11-27T04:05:35.238449Z",
+      "attempt_count": 1,
+      "family": "",
+      "language": "",
+      "scenario_id": "",
+      "split": ""
+    },
+    {
+      "case_id": "pair_20_b",
+      "status": "completed",
+      "metrics": {
+        "true_positives": 0,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "finding_count": 0,
+      "findings": [],
+      "expected": [],
+      "matched_expected_indices": [],
+      "matched_prediction_indices": [],
+      "execution_time_ms": 1133,
+      "token_usage": 0,
+      "warnings": [
+        "Gitleaks unavailable; built-in credential patterns were used."
+      ],
+      "model_usage": [],
+      "evaluated_at": "2026-11-27T04:05:36.375017Z",
+      "attempt_count": 1,
+      "family": "",
+      "language": "",
+      "scenario_id": "",
+      "split": ""
+    }
+  ]
+}

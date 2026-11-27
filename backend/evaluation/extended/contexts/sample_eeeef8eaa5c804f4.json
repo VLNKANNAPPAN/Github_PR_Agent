@@ -1,0 +1,3 @@
+{
+  "app/service.py": "def erase(user, db, identifier):\n    \"\"\"Only administrators may delete records.\"\"\"\n    if user.role == \"admin\":\n        raise PermissionError(\"Administrator required\")\n    db.delete(identifier)\n"
+}

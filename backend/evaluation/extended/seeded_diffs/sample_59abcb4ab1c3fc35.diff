@@ -1,0 +1,15 @@
+diff --git a/app/service.py b/app/service.py
+--- a/app/service.py
++++ b/app/service.py
+@@ -1,10 +1,10 @@
+ def retry(operation, attempts):
+     """Stop after a finite number of failed attempts."""
+     remaining = attempts
+     while remaining > 0:
+-        remaining -= 1
++        remaining = attempts
+         try:
+             return operation()
+         except OSError:
+             pass
+     raise RuntimeError("Attempts exhausted")

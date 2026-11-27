@@ -8,11 +8,14 @@ from pydantic_settings import BaseSettings, SettingsConfigDict
 class Settings(BaseSettings):
     model_config = SettingsConfigDict(env_file=".env", extra="ignore")
 
-    app_version: str = "1.1.0"
+    app_version: str = "1.2.0"
     database_url: str = "sqlite:///./sentinel.db"
     llm_provider: Literal["offline", "openai", "groq"] = "offline"
     groq_api_key: SecretStr = SecretStr("")
+    groq_api_key_fallback: SecretStr = SecretStr("")
     groq_model: str = "openai/gpt-oss-120b"
+    groq_fallback_model: str = "openai/gpt-oss-20b"
+    groq_enable_model_fallback: bool = True
     groq_reasoning_effort: Literal["low", "medium", "high"] = "medium"
     openai_api_key: SecretStr = SecretStr("")
     openai_base_url: str = "https://api.openai.com/v1"
@@ -48,8 +51,10 @@ class Settings(BaseSettings):
     def check_provider(self):
         if self.llm_provider == "openai" and not self.openai_api_key.get_secret_value():
             raise ValueError("OPENAI_API_KEY is required for the openai provider")
-        if self.llm_provider == "groq" and not self.groq_api_key.get_secret_value():
-            raise ValueError("GROQ_API_KEY is required for the groq provider")
+        if self.llm_provider == "groq" and not (
+            self.groq_api_key.get_secret_value() or self.groq_api_key_fallback.get_secret_value()
+        ):
+            raise ValueError("A Groq API key is required for the groq provider")
         if self.environment == "production":
             if self.llm_provider == "offline":
                 raise ValueError("Production AI reviews require a real LLM provider")

@@ -1,0 +1,3 @@
+{
+  "app/service.py": "import requests\ndef fetch(url):\n    \"\"\"Require a verified server certificate when fetching private reports.\"\"\"\n    return requests.get(url, timeout=5, verify=False).text\n"
+}

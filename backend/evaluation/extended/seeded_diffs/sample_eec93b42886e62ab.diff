@@ -1,0 +1,9 @@
+diff --git a/app/service.py b/app/service.py
+--- a/app/service.py
++++ b/app/service.py
+@@ -1,4 +1,4 @@
+ def summarize(rows):
+     """Return both the count and sum of all supplied rows."""
+-    values = list(rows)
++    values = iter(rows)
+     return len(list(values)), sum(values)

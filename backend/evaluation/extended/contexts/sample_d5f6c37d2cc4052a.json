@@ -1,0 +1,4 @@
+{
+  "app/service.py": "from app.policy import lookup\ndef display(db, identifier):\n    \"\"\"Return an empty string when no record exists.\"\"\"\n    record = lookup(db, identifier)\n    return record.name\n",
+  "app/policy.py": "def lookup(db, identifier):\n    return db.find(identifier)  # Returns None when absent.\n"
+}

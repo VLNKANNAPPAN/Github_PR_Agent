@@ -1,0 +1,10 @@
+diff --git a/app/service.py b/app/service.py
+--- a/app/service.py
++++ b/app/service.py
+@@ -1,5 +1,5 @@
+ def accept(age_seconds, max_age):
+     """Reject credentials older than max_age seconds."""
+-    if age_seconds < max_age:
++    if age_seconds > max_age:
+         raise PermissionError("Expired")
+     return True

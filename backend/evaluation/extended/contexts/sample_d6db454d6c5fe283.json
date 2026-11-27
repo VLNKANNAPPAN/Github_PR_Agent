@@ -1,0 +1,3 @@
+{
+  "app/service.py": "from pathlib import Path\ndef unpack(root, members):\n    \"\"\"Archive members must not write outside root.\"\"\"\n    base = Path(root).resolve()\n    for name, payload in members:\n        target = (base / name).resolve()\n        if not target.is_relative_to(base):\n            raise ValueError(\"Outside archive root\")\n        target.write_bytes(payload)\n"
+}

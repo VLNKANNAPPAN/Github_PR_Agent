@@ -1,0 +1,7 @@
+diff --git a/src/module_09.py b/src/module_09.py
+new file mode 100644
+--- /dev/null
++++ b/src/module_09.py
+@@ -0,0 +1,2 @@
++def save(db, password, password_hasher):
++    return db.execute("INSERT INTO users (password) VALUES (?)", (password_hasher.hash(password),))

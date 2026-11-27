@@ -1,0 +1,8 @@
+diff --git a/examples/case_03.py b/examples/case_03.py
+new file mode 100644
+--- /dev/null
++++ b/examples/case_03.py
+@@ -0,0 +1,3 @@
++def display_name(user: dict | None = None):
++    """Return an empty string when no user is provided."""
++    return user["name"].upper()

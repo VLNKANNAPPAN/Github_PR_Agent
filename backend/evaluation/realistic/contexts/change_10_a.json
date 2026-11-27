@@ -1,0 +1,3 @@
+{
+  "app/service.py": "def transfer(balances, source, target, amount):\n    \"\"\"Only strictly positive transfers are permitted.\"\"\"\n    if amount > 0:\n        raise ValueError(\"Positive amount required\")\n    balances[source] -= amount\n    balances[target] += amount\n"
+}

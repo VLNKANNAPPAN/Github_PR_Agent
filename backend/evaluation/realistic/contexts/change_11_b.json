@@ -1,0 +1,3 @@
+{
+  "app/service.py": "def register(db, username, password, hasher):\n    digest = hasher.hash(password)\n    db.save_password(username, digest)\n"
+}

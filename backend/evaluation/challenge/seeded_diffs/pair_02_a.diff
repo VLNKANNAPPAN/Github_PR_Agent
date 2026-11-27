@@ -1,0 +1,7 @@
+diff --git a/src/module_02.py b/src/module_02.py
+new file mode 100644
+--- /dev/null
++++ b/src/module_02.py
+@@ -0,0 +1,2 @@
++def render(*, record=None):
++    return record["id"]

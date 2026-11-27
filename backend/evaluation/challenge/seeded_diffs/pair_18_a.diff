@@ -1,0 +1,7 @@
+diff --git a/src/module_18.py b/src/module_18.py
+new file mode 100644
+--- /dev/null
++++ b/src/module_18.py
+@@ -0,0 +1,2 @@
++def persist(connection, raw_password):
++    connection.execute("INSERT INTO credentials (password) VALUES (?)", (raw_password,))

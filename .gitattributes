@@ -1,0 +1,6 @@
+# Keep analysis and frozen evaluation fingerprints identical across checkout platforms.
+* text=auto eol=lf whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
+*.py -text
+backend/evaluation/** -text
+# Blank hunk context lines are meaningful unified-diff bytes.
+*.diff whitespace=cr-at-eol,-blank-at-eol,-blank-at-eof

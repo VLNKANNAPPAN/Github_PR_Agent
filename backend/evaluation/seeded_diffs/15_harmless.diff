@@ -1,0 +1,7 @@
+diff --git a/examples/case_15.py b/examples/case_15.py
+new file mode 100644
+--- /dev/null
++++ b/examples/case_15.py
+@@ -0,0 +1,2 @@
++def greet(name: str) -> str:
++    return f"Hello, {name}!"

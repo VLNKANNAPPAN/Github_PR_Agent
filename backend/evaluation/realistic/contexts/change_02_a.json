@@ -1,0 +1,3 @@
+{
+  "app/service.py": "def newest(events):\n    \"\"\"Return the newest event from a nonempty sequence.\"\"\"\n    return events[len(events)]\n"
+}

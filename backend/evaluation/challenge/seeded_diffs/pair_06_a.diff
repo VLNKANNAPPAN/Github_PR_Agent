@@ -1,0 +1,7 @@
+diff --git a/src/module_06.py b/src/module_06.py
+new file mode 100644
+--- /dev/null
++++ b/src/module_06.py
+@@ -0,0 +1,2 @@
++def lookup(db, account):
++    return db.execute(f"SELECT * FROM accounts WHERE id={account}")

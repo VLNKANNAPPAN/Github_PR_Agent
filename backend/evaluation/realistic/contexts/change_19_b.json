@@ -1,0 +1,4 @@
+{
+  "app/service.py": "from app.policy import validate_rows\ndef normalized(rows):\n    \"\"\"Raise ValueError for empty rows; otherwise normalize the first row.\"\"\"\n    rows = validate_rows(rows)\n    return rows[0].strip()\n",
+  "app/policy.py": "def validate_rows(rows):\n    if not rows:\n        raise ValueError(\"At least one row is required\")\n    return rows\n"
+}

@@ -1,0 +1,8 @@
+diff --git a/src/module_19.py b/src/module_19.py
+new file mode 100644
+--- /dev/null
++++ b/src/module_19.py
+@@ -0,0 +1,3 @@
++import json
++def from_client(payload):
++    return json.loads(payload)

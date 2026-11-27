@@ -1,0 +1,11 @@
+diff --git a/examples/case_13.py b/examples/case_13.py
+new file mode 100644
+--- /dev/null
++++ b/examples/case_13.py
+@@ -0,0 +1,6 @@
++from fastapi import FastAPI
++app = FastAPI()
++USERS = {1: {"name": "Example"}}
++@app.delete("/users/{user_id}")
++def delete_user(user_id: int):
++    return USERS.pop(user_id, None)

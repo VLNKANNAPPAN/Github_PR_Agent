@@ -1,0 +1,3 @@
+{
+  "app/service.py": "from urllib.parse import urlparse\nfrom flask import redirect\ndef after_login(next_url):\n    if urlparse(next_url).netloc:\n        raise ValueError(\"Relative redirects only\")\n    return redirect(next_url)\n"
+}

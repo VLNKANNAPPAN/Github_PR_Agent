@@ -1,0 +1,10 @@
+{
+  "recorded_at": "2026-11-26T20:41:37.151994+00:00",
+  "model": "openai/gpt-oss-120b",
+  "http_status": 429,
+  "scope": "tokens_per_day",
+  "limit": 200000,
+  "used_observed": 199533,
+  "requested_observed": 2212,
+  "note": "Sanitized live provider diagnostic. No account identifiers or credentials retained."
+}

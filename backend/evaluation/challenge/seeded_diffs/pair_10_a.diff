@@ -1,0 +1,10 @@
+diff --git a/src/module_10.py b/src/module_10.py
+new file mode 100644
+--- /dev/null
++++ b/src/module_10.py
+@@ -0,0 +1,5 @@
++RETAINED=[]
++def load(path):
++    stream=open(path)
++    RETAINED.append(stream)
++    return stream.readline()

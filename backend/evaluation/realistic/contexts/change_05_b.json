@@ -1,0 +1,3 @@
+{
+  "app/service.py": "import subprocess\ndef archive_members(archive):\n    return subprocess.run([\"tar\", \"-tf\", archive], check=True, capture_output=True)\n"
+}

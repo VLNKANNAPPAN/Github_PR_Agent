@@ -1,0 +1,59 @@
+{
+  "purpose": "Interrupted integration diagnostic, not a complete benchmark",
+  "pipeline_sha256": "e9144000a9073beb9d45b7bf4f9dec3db117c2827b2cc729e1549d310f1707c3",
+  "dataset_sha256": "f2091c6eb01898938443f6ddd00afcb9a839d4dc7e952cc05c0b1bd49953383d",
+  "cases": [
+    {
+      "case_id": "change_01_a",
+      "status": "failed",
+      "metrics": {
+        "true_positives": 0,
+        "false_positives": 0,
+        "false_negatives": 1,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "finding_count": 0,
+      "findings": [],
+      "expected": [
+        {
+          "category": "BUG",
+          "file_path": "app/service.py",
+          "line_number": 3,
+          "severity": "MEDIUM",
+          "is_deletion_related": true
+        }
+      ],
+      "matched_expected_indices": [],
+      "matched_prediction_indices": [],
+      "execution_time_ms": 180006,
+      "token_usage": 1525,
+      "warnings": [
+        "Evaluation case failed due to provider, output, timeout or budget limits."
+      ]
+    },
+    {
+      "case_id": "change_01_b",
+      "status": "failed",
+      "metrics": {
+        "true_positives": 0,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "finding_count": 0,
+      "findings": [],
+      "expected": [],
+      "matched_expected_indices": [],
+      "matched_prediction_indices": [],
+      "execution_time_ms": 133482,
+      "token_usage": 1537,
+      "warnings": [
+        "Evaluation case failed due to provider, output, timeout or budget limits."
+      ]
+    }
+  ]
+}

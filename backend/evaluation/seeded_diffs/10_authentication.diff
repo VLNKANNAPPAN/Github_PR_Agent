@@ -1,0 +1,10 @@
+diff --git a/examples/case_10.py b/examples/case_10.py
+new file mode 100644
+--- /dev/null
++++ b/examples/case_10.py
+@@ -0,0 +1,5 @@
++def authenticate(stored_hash, submitted_hash):
++    """Return True only when the submitted hash matches the stored hash."""
++    if stored_hash != submitted_hash:
++        return True
++    return False

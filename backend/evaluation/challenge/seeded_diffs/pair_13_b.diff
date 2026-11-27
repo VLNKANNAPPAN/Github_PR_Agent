@@ -1,0 +1,9 @@
+diff --git a/src/module_13.py b/src/module_13.py
+new file mode 100644
+--- /dev/null
++++ b/src/module_13.py
+@@ -0,0 +1,4 @@
++def ratio(scores):
++    if len(scores) == 0:
++        return 0
++    return 100 // len(scores)

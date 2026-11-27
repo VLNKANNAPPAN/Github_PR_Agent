@@ -1,0 +1,547 @@
+{
+  "schema_version": 1,
+  "summary": {
+    "true_positives": 2,
+    "false_positives": 2,
+    "false_negatives": 12,
+    "precision": 0.5,
+    "recall": 0.14285714285714285,
+    "f1": 0.22222222222222224,
+    "total_cases": 15,
+    "completed_cases": 15,
+    "failed_cases": 0,
+    "provider": "offline",
+    "model": null,
+    "generated_at": "2026-11-26T17:14:56.876152Z",
+    "dataset_sha256": "cfd35433c84b263f163cadb803339de8ce193d15df41ea67fd94bddb019091d0",
+    "line_tolerance": 2,
+    "severity_performance": {
+      "CRITICAL": {
+        "true_positives": 0,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "HIGH": {
+        "true_positives": 1,
+        "false_positives": 0,
+        "false_negatives": 5,
+        "precision": 1.0,
+        "recall": 0.16666666666666666,
+        "f1": 0.2857142857142857
+      },
+      "MEDIUM": {
+        "true_positives": 1,
+        "false_positives": 1,
+        "false_negatives": 7,
+        "precision": 0.5,
+        "recall": 0.125,
+        "f1": 0.2
+      },
+      "LOW": {
+        "true_positives": 0,
+        "false_positives": 1,
+        "false_negatives": 0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      }
+    },
+    "harmless_change_false_positives": 0
+  },
+  "cases": [
+    {
+      "case_id": "01_sql_injection",
+      "status": "completed",
+      "metrics": {
+        "true_positives": 0,
+        "false_positives": 1,
+        "false_negatives": 1,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "finding_count": 1,
+      "findings": [
+        {
+          "file_path": "examples/case_01.py",
+          "line_number": 4,
+          "severity": "MEDIUM",
+          "category": "SECURITY",
+          "title": "bandit:B608 Possible SQL injection vector through string-based query construction.",
+          "description": "Possible SQL injection vector through string-based query construction.",
+          "evidence": "cursor.execute(f\"SELECT * FROM users WHERE name = '{username}'\")",
+          "suggested_fix": "Resolve B608; verify the behavior with surrounding code.",
+          "confidence": 0.75,
+          "source": "STATIC_ANALYSIS",
+          "id": "d8b4b732-7c05-42f4-b89f-5d1555e36f2c"
+        }
+      ],
+      "expected": [
+        {
+          "category": "SECURITY",
+          "file_path": "examples/case_01.py",
+          "line_number": 4,
+          "severity": "HIGH"
+        }
+      ],
+      "matched_expected_indices": [],
+      "matched_prediction_indices": [],
+      "execution_time_ms": 615,
+      "token_usage": 0,
+      "warnings": [
+        "Gitleaks unavailable; built-in credential patterns were used."
+      ]
+    },
+    {
+      "case_id": "02_hardcoded_key",
+      "status": "completed",
+      "metrics": {
+        "true_positives": 1,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "finding_count": 1,
+      "findings": [
+        {
+          "file_path": "examples/case_02.py",
+          "line_number": 2,
+          "severity": "HIGH",
+          "category": "SECURITY",
+          "title": "Potential exposed credential",
+          "description": "A changed line contains a potential secret.",
+          "evidence": "api_key = \"[REDACTED]\"",
+          "suggested_fix": "Remove the credential, load it from a secret store, and rotate it if it was real.",
+          "confidence": 0.85,
+          "source": "STATIC_ANALYSIS",
+          "id": "4a4634e9-26ca-4d65-b8bf-68771eeafcfe"
+        }
+      ],
+      "expected": [
+        {
+          "category": "SECURITY",
+          "file_path": "examples/case_02.py",
+          "line_number": 2,
+          "severity": "HIGH"
+        }
+      ],
+      "matched_expected_indices": [
+        0
+      ],
+      "matched_prediction_indices": [
+        0
+      ],
+      "execution_time_ms": 632,
+      "token_usage": 0,
+      "warnings": [
+        "Gitleaks unavailable; built-in credential patterns were used."
+      ]
+    },
+    {
+      "case_id": "03_missing_null_check",
+      "status": "completed",
+      "metrics": {
+        "true_positives": 0,
+        "false_positives": 0,
+        "false_negatives": 1,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "finding_count": 0,
+      "findings": [],
+      "expected": [
+        {
+          "category": "BUG",
+          "file_path": "examples/case_03.py",
+          "line_number": 3,
+          "severity": "MEDIUM"
+        }
+      ],
+      "matched_expected_indices": [],
+      "matched_prediction_indices": [],
+      "execution_time_ms": 597,
+      "token_usage": 0,
+      "warnings": [
+        "Gitleaks unavailable; built-in credential patterns were used."
+      ]
+    },
+    {
+      "case_id": "04_off_by_one",
+      "status": "completed",
+      "metrics": {
+        "true_positives": 0,
+        "false_positives": 0,
+        "false_negatives": 1,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "finding_count": 0,
+      "findings": [],
+      "expected": [
+        {
+          "category": "BUG",
+          "file_path": "examples/case_04.py",
+          "line_number": 3,
+          "severity": "MEDIUM"
+        }
+      ],
+      "matched_expected_indices": [],
+      "matched_prediction_indices": [],
+      "execution_time_ms": 608,
+      "token_usage": 0,
+      "warnings": [
+        "Gitleaks unavailable; built-in credential patterns were used."
+      ]
+    },
+    {
+      "case_id": "05_loop_boundary",
+      "status": "completed",
+      "metrics": {
+        "true_positives": 0,
+        "false_positives": 0,
+        "false_negatives": 1,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "finding_count": 0,
+      "findings": [],
+      "expected": [
+        {
+          "category": "BUG",
+          "file_path": "examples/case_05.py",
+          "line_number": 4,
+          "severity": "MEDIUM"
+        }
+      ],
+      "matched_expected_indices": [],
+      "matched_prediction_indices": [],
+      "execution_time_ms": 593,
+      "token_usage": 0,
+      "warnings": [
+        "Gitleaks unavailable; built-in credential patterns were used."
+      ]
+    },
+    {
+      "case_id": "06_unhandled_exception",
+      "status": "completed",
+      "metrics": {
+        "true_positives": 0,
+        "false_positives": 0,
+        "false_negatives": 1,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "finding_count": 0,
+      "findings": [],
+      "expected": [
+        {
+          "category": "BUG",
+          "file_path": "examples/case_06.py",
+          "line_number": 3,
+          "severity": "MEDIUM"
+        }
+      ],
+      "matched_expected_indices": [],
+      "matched_prediction_indices": [],
+      "execution_time_ms": 661,
+      "token_usage": 0,
+      "warnings": [
+        "Gitleaks unavailable; built-in credential patterns were used."
+      ]
+    },
+    {
+      "case_id": "07_unsafe_deserialization",
+      "status": "completed",
+      "metrics": {
+        "true_positives": 1,
+        "false_positives": 1,
+        "false_negatives": 0,
+        "precision": 0.5,
+        "recall": 1.0,
+        "f1": 0.6666666666666666
+      },
+      "finding_count": 2,
+      "findings": [
+        {
+          "file_path": "examples/case_07.py",
+          "line_number": 1,
+          "severity": "LOW",
+          "category": "SECURITY",
+          "title": "bandit:B403 Consider possible security implications associated with pickle module.",
+          "description": "Consider possible security implications associated with pickle module.",
+          "evidence": "import pickle",
+          "suggested_fix": "Resolve B403; verify the behavior with surrounding code.",
+          "confidence": 0.95,
+          "source": "STATIC_ANALYSIS",
+          "id": "cdfcd956-adc8-431e-b291-9b27b1ef1c89"
+        },
+        {
+          "file_path": "examples/case_07.py",
+          "line_number": 4,
+          "severity": "MEDIUM",
+          "category": "SECURITY",
+          "title": "bandit:B301 Pickle and modules that wrap it can be unsafe when used to deserialize untrusted data, possible security issue.",
+          "description": "Pickle and modules that wrap it can be unsafe when used to deserialize untrusted data, possible security issue.",
+          "evidence": "return pickle.loads(body)",
+          "suggested_fix": "Resolve B301; verify the behavior with surrounding code.",
+          "confidence": 0.95,
+          "source": "STATIC_ANALYSIS",
+          "id": "0aeeb261-96c6-4fc6-93b6-02a565b1327d"
+        }
+      ],
+      "expected": [
+        {
+          "category": "SECURITY",
+          "file_path": "examples/case_07.py",
+          "line_number": 4,
+          "severity": "MEDIUM"
+        }
+      ],
+      "matched_expected_indices": [
+        0
+      ],
+      "matched_prediction_indices": [
+        1
+      ],
+      "execution_time_ms": 606,
+      "token_usage": 0,
+      "warnings": [
+        "Gitleaks unavailable; built-in credential patterns were used."
+      ]
+    },
+    {
+      "case_id": "08_input_validation",
+      "status": "completed",
+      "metrics": {
+        "true_positives": 0,
+        "false_positives": 0,
+        "false_negatives": 1,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "finding_count": 0,
+      "findings": [],
+      "expected": [
+        {
+          "category": "SECURITY",
+          "file_path": "examples/case_08.py",
+          "line_number": 3,
+          "severity": "HIGH"
+        }
+      ],
+      "matched_expected_indices": [],
+      "matched_prediction_indices": [],
+      "execution_time_ms": 644,
+      "token_usage": 0,
+      "warnings": [
+        "Gitleaks unavailable; built-in credential patterns were used."
+      ]
+    },
+    {
+      "case_id": "09_resource_leak",
+      "status": "completed",
+      "metrics": {
+        "true_positives": 0,
+        "false_positives": 0,
+        "false_negatives": 1,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "finding_count": 0,
+      "findings": [],
+      "expected": [
+        {
+          "category": "PERFORMANCE",
+          "file_path": "examples/case_09.py",
+          "line_number": 4,
+          "severity": "MEDIUM"
+        }
+      ],
+      "matched_expected_indices": [],
+      "matched_prediction_indices": [],
+      "execution_time_ms": 675,
+      "token_usage": 0,
+      "warnings": [
+        "Gitleaks unavailable; built-in credential patterns were used."
+      ]
+    },
+    {
+      "case_id": "10_authentication",
+      "status": "completed",
+      "metrics": {
+        "true_positives": 0,
+        "false_positives": 0,
+        "false_negatives": 1,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "finding_count": 0,
+      "findings": [],
+      "expected": [
+        {
+          "category": "SECURITY",
+          "file_path": "examples/case_10.py",
+          "line_number": 3,
+          "severity": "HIGH"
+        }
+      ],
+      "matched_expected_indices": [],
+      "matched_prediction_indices": [],
+      "execution_time_ms": 592,
+      "token_usage": 0,
+      "warnings": [
+        "Gitleaks unavailable; built-in credential patterns were used."
+      ]
+    },
+    {
+      "case_id": "11_plaintext_password",
+      "status": "completed",
+      "metrics": {
+        "true_positives": 0,
+        "false_positives": 0,
+        "false_negatives": 1,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "finding_count": 0,
+      "findings": [],
+      "expected": [
+        {
+          "category": "SECURITY",
+          "file_path": "examples/case_11.py",
+          "line_number": 3,
+          "severity": "HIGH"
+        }
+      ],
+      "matched_expected_indices": [],
+      "matched_prediction_indices": [],
+      "execution_time_ms": 600,
+      "token_usage": 0,
+      "warnings": [
+        "Gitleaks unavailable; built-in credential patterns were used."
+      ]
+    },
+    {
+      "case_id": "12_conditional_logic",
+      "status": "completed",
+      "metrics": {
+        "true_positives": 0,
+        "false_positives": 0,
+        "false_negatives": 1,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "finding_count": 0,
+      "findings": [],
+      "expected": [
+        {
+          "category": "BUG",
+          "file_path": "examples/case_12.py",
+          "line_number": 3,
+          "severity": "MEDIUM"
+        }
+      ],
+      "matched_expected_indices": [],
+      "matched_prediction_indices": [],
+      "execution_time_ms": 744,
+      "token_usage": 0,
+      "warnings": [
+        "Gitleaks unavailable; built-in credential patterns were used."
+      ]
+    },
+    {
+      "case_id": "13_authorization",
+      "status": "completed",
+      "metrics": {
+        "true_positives": 0,
+        "false_positives": 0,
+        "false_negatives": 1,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "finding_count": 0,
+      "findings": [],
+      "expected": [
+        {
+          "category": "SECURITY",
+          "file_path": "examples/case_13.py",
+          "line_number": 6,
+          "severity": "HIGH"
+        }
+      ],
+      "matched_expected_indices": [],
+      "matched_prediction_indices": [],
+      "execution_time_ms": 584,
+      "token_usage": 0,
+      "warnings": [
+        "Gitleaks unavailable; built-in credential patterns were used."
+      ]
+    },
+    {
+      "case_id": "14_empty_edge_case",
+      "status": "completed",
+      "metrics": {
+        "true_positives": 0,
+        "false_positives": 0,
+        "false_negatives": 1,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "finding_count": 0,
+      "findings": [],
+      "expected": [
+        {
+          "category": "BUG",
+          "file_path": "examples/case_14.py",
+          "line_number": 3,
+          "severity": "MEDIUM"
+        }
+      ],
+      "matched_expected_indices": [],
+      "matched_prediction_indices": [],
+      "execution_time_ms": 600,
+      "token_usage": 0,
+      "warnings": [
+        "Gitleaks unavailable; built-in credential patterns were used."
+      ]
+    },
+    {
+      "case_id": "15_harmless",
+      "status": "completed",
+      "metrics": {
+        "true_positives": 0,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "finding_count": 0,
+      "findings": [],
+      "expected": [],
+      "matched_expected_indices": [],
+      "matched_prediction_indices": [],
+      "execution_time_ms": 637,
+      "token_usage": 0,
+      "warnings": [
+        "Gitleaks unavailable; built-in credential patterns were used."
+      ]
+    }
+  ]
+}

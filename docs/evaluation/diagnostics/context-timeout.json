@@ -1,0 +1,58 @@
+{
+  "purpose": "Interrupted integration diagnostic, not a complete benchmark",
+  "pipeline_sha256": "d64efcbf9de6668b6f6c0abde47b2b2f7f35d62792c6ef5a01cbc24f5a9c7ee0",
+  "dataset_sha256": "f2091c6eb01898938443f6ddd00afcb9a839d4dc7e952cc05c0b1bd49953383d",
+  "cases": [
+    {
+      "case_id": "change_01_a",
+      "status": "failed",
+      "metrics": {
+        "true_positives": 1,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "finding_count": 1,
+      "findings": [
+        {
+          "file_path": "app/service.py",
+          "line_number": 3,
+          "severity": "MEDIUM",
+          "category": "BUG",
+          "title": "Missing None check leads to TypeError",
+          "description": "The function previously returned an empty string when `profile` was None. The guard was removed, so the remaining statement `return profile[\"display\"]` unconditionally indexes into `profile`. If the caller passes None (the default), a TypeError is raised, breaking the request handling path.",
+          "evidence": "Removed guard line: `if profile is None:`\nSurviving line causing the crash: `return profile[\"display\"]`",
+          "suggested_fix": "Re\u2011introduce the None check (e.g., `if profile is None: return \"\"`) or add explicit validation before indexing.",
+          "confidence": 0.95,
+          "source": "LLM",
+          "is_deletion_related": true,
+          "id": "7f66ad1f-e0cb-4a86-9bbe-cee92ec6b52f"
+        }
+      ],
+      "expected": [
+        {
+          "category": "BUG",
+          "file_path": "app/service.py",
+          "line_number": 3,
+          "severity": "MEDIUM",
+          "is_deletion_related": true
+        }
+      ],
+      "matched_expected_indices": [
+        0
+      ],
+      "matched_prediction_indices": [
+        0
+      ],
+      "execution_time_ms": 180021,
+      "token_usage": 7468,
+      "warnings": [
+        "AI coverage is incomplete; do not treat this as a clean review.",
+        "AI stage stopped: timeout.",
+        "Gitleaks unavailable; built-in credential patterns were used."
+      ]
+    }
+  ]
+}

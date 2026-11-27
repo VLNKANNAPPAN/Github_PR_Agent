@@ -1,0 +1,1246 @@
+{
+  "schema_version": 1,
+  "summary": {
+    "true_positives": 5,
+    "false_positives": 2,
+    "false_negatives": 15,
+    "precision": 0.7142857142857143,
+    "recall": 0.25,
+    "f1": 0.37037037037037035,
+    "total_cases": 40,
+    "completed_cases": 0,
+    "failed_cases": 40,
+    "provider": "groq",
+    "model": "openai/gpt-oss-120b",
+    "generated_at": "2026-11-26T20:39:55.972478Z",
+    "dataset_sha256": "f2091c6eb01898938443f6ddd00afcb9a839d4dc7e952cc05c0b1bd49953383d",
+    "line_tolerance": 2,
+    "severity_performance": {
+      "CRITICAL": {
+        "true_positives": 0,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "HIGH": {
+        "true_positives": 2,
+        "false_positives": 0,
+        "false_negatives": 6,
+        "precision": 1.0,
+        "recall": 0.25,
+        "f1": 0.4
+      },
+      "MEDIUM": {
+        "true_positives": 3,
+        "false_positives": 0,
+        "false_negatives": 9,
+        "precision": 1.0,
+        "recall": 0.25,
+        "f1": 0.4
+      },
+      "LOW": {
+        "true_positives": 0,
+        "false_positives": 2,
+        "false_negatives": 0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      }
+    },
+    "harmless_change_false_positives": 2,
+    "detection_metrics": {
+      "true_positives": 5,
+      "false_positives": 2,
+      "false_negatives": 15,
+      "precision": 0.7142857142857143,
+      "recall": 0.25,
+      "f1": 0.37037037037037035
+    },
+    "severity_agreement": 1.0,
+    "exact_case_accuracy": 0.0,
+    "negative_cases": 20,
+    "negative_cases_with_findings": 1,
+    "pipeline_sha256": "99578364105e3ed0add9c12456ba31e53f5af707874aa6c75067918e718bce20",
+    "configuration_sha256": "4b4a44d783813fc221e89a2142f6c83b542573b48c12bf2f0b61a6fd79d1571a"
+  },
+  "cases": [
+    {
+      "case_id": "change_01_a",
+      "status": "failed",
+      "metrics": {
+        "true_positives": 0,
+        "false_positives": 0,
+        "false_negatives": 1,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "finding_count": 0,
+      "findings": [],
+      "expected": [
+        {
+          "category": "BUG",
+          "file_path": "app/service.py",
+          "line_number": 3,
+          "severity": "MEDIUM",
+          "is_deletion_related": true
+        }
+      ],
+      "matched_expected_indices": [],
+      "matched_prediction_indices": [],
+      "execution_time_ms": 2353,
+      "token_usage": 0,
+      "warnings": [
+        "Evaluation case stopped: daily_quota_exhausted. Coverage is incomplete."
+      ]
+    },
+    {
+      "case_id": "change_01_b",
+      "status": "failed",
+      "metrics": {
+        "true_positives": 0,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "finding_count": 0,
+      "findings": [],
+      "expected": [],
+      "matched_expected_indices": [],
+      "matched_prediction_indices": [],
+      "execution_time_ms": 1265,
+      "token_usage": 0,
+      "warnings": [
+        "Evaluation case stopped: daily_quota_exhausted. Coverage is incomplete."
+      ]
+    },
+    {
+      "case_id": "change_02_a",
+      "status": "failed",
+      "metrics": {
+        "true_positives": 1,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "finding_count": 1,
+      "findings": [
+        {
+          "file_path": "app/service.py",
+          "line_number": 3,
+          "severity": "MEDIUM",
+          "category": "BUG",
+          "title": "python:PY002 Sequence index equals its length",
+          "description": "Sequence indices stop at len(sequence) - 1; this index is out of bounds.",
+          "evidence": "return events[len(events)]",
+          "suggested_fix": "Use the last valid index or negative indexing after checking for empty input.",
+          "confidence": 0.9,
+          "source": "STATIC_ANALYSIS",
+          "is_deletion_related": false,
+          "id": "54574d30-cbe3-4098-a974-2b9c0af44bb7"
+        }
+      ],
+      "expected": [
+        {
+          "category": "BUG",
+          "file_path": "app/service.py",
+          "line_number": 3,
+          "severity": "MEDIUM",
+          "is_deletion_related": false
+        }
+      ],
+      "matched_expected_indices": [
+        0
+      ],
+      "matched_prediction_indices": [
+        0
+      ],
+      "execution_time_ms": 1596,
+      "token_usage": 0,
+      "warnings": [
+        "AI coverage is incomplete; do not treat this as a clean review.",
+        "AI stage stopped: daily_quota_exhausted.",
+        "Gitleaks unavailable; built-in credential patterns were used."
+      ]
+    },
+    {
+      "case_id": "change_02_b",
+      "status": "failed",
+      "metrics": {
+        "true_positives": 0,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "finding_count": 0,
+      "findings": [],
+      "expected": [],
+      "matched_expected_indices": [],
+      "matched_prediction_indices": [],
+      "execution_time_ms": 1354,
+      "token_usage": 0,
+      "warnings": [
+        "Evaluation case stopped: daily_quota_exhausted. Coverage is incomplete."
+      ]
+    },
+    {
+      "case_id": "change_03_a",
+      "status": "failed",
+      "metrics": {
+        "true_positives": 0,
+        "false_positives": 0,
+        "false_negatives": 1,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "finding_count": 0,
+      "findings": [],
+      "expected": [
+        {
+          "category": "BUG",
+          "file_path": "app/service.py",
+          "line_number": 3,
+          "severity": "MEDIUM",
+          "is_deletion_related": false
+        }
+      ],
+      "matched_expected_indices": [],
+      "matched_prediction_indices": [],
+      "execution_time_ms": 1375,
+      "token_usage": 0,
+      "warnings": [
+        "Evaluation case stopped: daily_quota_exhausted. Coverage is incomplete."
+      ]
+    },
+    {
+      "case_id": "change_03_b",
+      "status": "failed",
+      "metrics": {
+        "true_positives": 0,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "finding_count": 0,
+      "findings": [],
+      "expected": [],
+      "matched_expected_indices": [],
+      "matched_prediction_indices": [],
+      "execution_time_ms": 1139,
+      "token_usage": 0,
+      "warnings": [
+        "Evaluation case stopped: daily_quota_exhausted. Coverage is incomplete."
+      ]
+    },
+    {
+      "case_id": "change_04_a",
+      "status": "failed",
+      "metrics": {
+        "true_positives": 1,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "finding_count": 1,
+      "findings": [
+        {
+          "file_path": "app/service.py",
+          "line_number": 3,
+          "severity": "HIGH",
+          "category": "SECURITY",
+          "title": "python:PY005 Input is interpolated into an executed SQL query",
+          "description": "A function input reaches SQL string construction used by execute/executemany.",
+          "evidence": "return connection.execute(statement)",
+          "suggested_fix": "Use parameterized SQL and pass input separately from the query text.",
+          "confidence": 0.9,
+          "source": "STATIC_ANALYSIS",
+          "is_deletion_related": false,
+          "id": "5348b7b3-8034-4e7e-95b2-df2b8bf48c5e"
+        }
+      ],
+      "expected": [
+        {
+          "category": "SECURITY",
+          "file_path": "app/service.py",
+          "line_number": 3,
+          "severity": "HIGH",
+          "is_deletion_related": false
+        }
+      ],
+      "matched_expected_indices": [
+        0
+      ],
+      "matched_prediction_indices": [
+        0
+      ],
+      "execution_time_ms": 1169,
+      "token_usage": 0,
+      "warnings": [
+        "AI coverage is incomplete; do not treat this as a clean review.",
+        "AI stage stopped: daily_quota_exhausted.",
+        "Gitleaks unavailable; built-in credential patterns were used."
+      ]
+    },
+    {
+      "case_id": "change_04_b",
+      "status": "failed",
+      "metrics": {
+        "true_positives": 0,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "finding_count": 0,
+      "findings": [],
+      "expected": [],
+      "matched_expected_indices": [],
+      "matched_prediction_indices": [],
+      "execution_time_ms": 959,
+      "token_usage": 0,
+      "warnings": [
+        "Evaluation case stopped: daily_quota_exhausted. Coverage is incomplete."
+      ]
+    },
+    {
+      "case_id": "change_05_a",
+      "status": "failed",
+      "metrics": {
+        "true_positives": 1,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "finding_count": 1,
+      "findings": [
+        {
+          "file_path": "app/service.py",
+          "line_number": 3,
+          "severity": "HIGH",
+          "category": "SECURITY",
+          "title": "bandit:B602 subprocess call with shell=True identified, security issue.",
+          "description": "subprocess call with shell=True identified, security issue.",
+          "evidence": "return subprocess.run(f\"tar -tf {archive}\", shell=True, check=True, capture_output=True)",
+          "suggested_fix": "Resolve B602; verify the behavior with surrounding code.",
+          "confidence": 0.95,
+          "source": "STATIC_ANALYSIS",
+          "is_deletion_related": false,
+          "id": "c0640a1e-8ffc-48ff-a2dc-721e5b76c428"
+        }
+      ],
+      "expected": [
+        {
+          "category": "SECURITY",
+          "file_path": "app/service.py",
+          "line_number": 3,
+          "severity": "HIGH",
+          "is_deletion_related": false
+        }
+      ],
+      "matched_expected_indices": [
+        0
+      ],
+      "matched_prediction_indices": [
+        0
+      ],
+      "execution_time_ms": 1067,
+      "token_usage": 0,
+      "warnings": [
+        "AI coverage is incomplete; do not treat this as a clean review.",
+        "AI stage stopped: daily_quota_exhausted.",
+        "Gitleaks unavailable; built-in credential patterns were used."
+      ]
+    },
+    {
+      "case_id": "change_05_b",
+      "status": "failed",
+      "metrics": {
+        "true_positives": 0,
+        "false_positives": 2,
+        "false_negatives": 0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "finding_count": 2,
+      "findings": [
+        {
+          "file_path": "app/service.py",
+          "line_number": 3,
+          "severity": "LOW",
+          "category": "SECURITY",
+          "title": "bandit:B607 Starting a process with a partial executable path",
+          "description": "Starting a process with a partial executable path",
+          "evidence": "return subprocess.run([\"tar\", \"-tf\", archive], check=True, capture_output=True)",
+          "suggested_fix": "Resolve B607; verify the behavior with surrounding code.",
+          "confidence": 0.95,
+          "source": "STATIC_ANALYSIS",
+          "is_deletion_related": false,
+          "id": "1989fe89-b851-4940-8b6b-6e2e2e69ea79"
+        },
+        {
+          "file_path": "app/service.py",
+          "line_number": 3,
+          "severity": "LOW",
+          "category": "SECURITY",
+          "title": "bandit:B603 subprocess call - check for execution of untrusted input.",
+          "description": "subprocess call - check for execution of untrusted input.",
+          "evidence": "return subprocess.run([\"tar\", \"-tf\", archive], check=True, capture_output=True)",
+          "suggested_fix": "Resolve B603; verify the behavior with surrounding code.",
+          "confidence": 0.95,
+          "source": "STATIC_ANALYSIS",
+          "is_deletion_related": false,
+          "id": "a6a2b649-4872-4a52-9e00-4b3cff8cf384"
+        }
+      ],
+      "expected": [],
+      "matched_expected_indices": [],
+      "matched_prediction_indices": [],
+      "execution_time_ms": 960,
+      "token_usage": 0,
+      "warnings": [
+        "AI coverage is incomplete; do not treat this as a clean review.",
+        "AI stage stopped: daily_quota_exhausted.",
+        "Gitleaks unavailable; built-in credential patterns were used."
+      ]
+    },
+    {
+      "case_id": "change_06_a",
+      "status": "failed",
+      "metrics": {
+        "true_positives": 1,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "finding_count": 1,
+      "findings": [
+        {
+          "file_path": "app/service.py",
+          "line_number": 3,
+          "severity": "MEDIUM",
+          "category": "SECURITY",
+          "title": "bandit:B506 Use of unsafe yaml load. Allows instantiation of arbitrary objects. Consider yaml.safe_load().",
+          "description": "Use of unsafe yaml load. Allows instantiation of arbitrary objects. Consider yaml.safe_load().",
+          "evidence": "return yaml.load(body, Loader=yaml.Loader)",
+          "suggested_fix": "Resolve B506; verify the behavior with surrounding code.",
+          "confidence": 0.95,
+          "source": "STATIC_ANALYSIS",
+          "is_deletion_related": false,
+          "id": "3a8a15f3-c730-43b7-a0a5-e8f93b9156ed"
+        }
+      ],
+      "expected": [
+        {
+          "category": "SECURITY",
+          "file_path": "app/service.py",
+          "line_number": 3,
+          "severity": "MEDIUM",
+          "is_deletion_related": false
+        }
+      ],
+      "matched_expected_indices": [
+        0
+      ],
+      "matched_prediction_indices": [
+        0
+      ],
+      "execution_time_ms": 791,
+      "token_usage": 0,
+      "warnings": [
+        "AI coverage is incomplete; do not treat this as a clean review.",
+        "AI stage stopped: daily_quota_exhausted.",
+        "Gitleaks unavailable; built-in credential patterns were used."
+      ]
+    },
+    {
+      "case_id": "change_06_b",
+      "status": "failed",
+      "metrics": {
+        "true_positives": 0,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "finding_count": 0,
+      "findings": [],
+      "expected": [],
+      "matched_expected_indices": [],
+      "matched_prediction_indices": [],
+      "execution_time_ms": 865,
+      "token_usage": 0,
+      "warnings": [
+        "Evaluation case stopped: daily_quota_exhausted. Coverage is incomplete."
+      ]
+    },
+    {
+      "case_id": "change_07_a",
+      "status": "failed",
+      "metrics": {
+        "true_positives": 0,
+        "false_positives": 0,
+        "false_negatives": 1,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "finding_count": 0,
+      "findings": [],
+      "expected": [
+        {
+          "category": "SECURITY",
+          "file_path": "app/service.py",
+          "line_number": 5,
+          "severity": "HIGH",
+          "is_deletion_related": true
+        }
+      ],
+      "matched_expected_indices": [],
+      "matched_prediction_indices": [],
+      "execution_time_ms": 779,
+      "token_usage": 0,
+      "warnings": [
+        "Evaluation case stopped: daily_quota_exhausted. Coverage is incomplete."
+      ]
+    },
+    {
+      "case_id": "change_07_b",
+      "status": "failed",
+      "metrics": {
+        "true_positives": 0,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "finding_count": 0,
+      "findings": [],
+      "expected": [],
+      "matched_expected_indices": [],
+      "matched_prediction_indices": [],
+      "execution_time_ms": 808,
+      "token_usage": 0,
+      "warnings": [
+        "Evaluation case stopped: daily_quota_exhausted. Coverage is incomplete."
+      ]
+    },
+    {
+      "case_id": "change_08_a",
+      "status": "failed",
+      "metrics": {
+        "true_positives": 0,
+        "false_positives": 0,
+        "false_negatives": 1,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "finding_count": 0,
+      "findings": [],
+      "expected": [
+        {
+          "category": "SECURITY",
+          "file_path": "app/service.py",
+          "line_number": 3,
+          "severity": "HIGH",
+          "is_deletion_related": true
+        }
+      ],
+      "matched_expected_indices": [],
+      "matched_prediction_indices": [],
+      "execution_time_ms": 810,
+      "token_usage": 0,
+      "warnings": [
+        "Evaluation case stopped: daily_quota_exhausted. Coverage is incomplete."
+      ]
+    },
+    {
+      "case_id": "change_08_b",
+      "status": "failed",
+      "metrics": {
+        "true_positives": 0,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "finding_count": 0,
+      "findings": [],
+      "expected": [],
+      "matched_expected_indices": [],
+      "matched_prediction_indices": [],
+      "execution_time_ms": 848,
+      "token_usage": 0,
+      "warnings": [
+        "Evaluation case stopped: daily_quota_exhausted. Coverage is incomplete."
+      ]
+    },
+    {
+      "case_id": "change_09_a",
+      "status": "failed",
+      "metrics": {
+        "true_positives": 0,
+        "false_positives": 0,
+        "false_negatives": 1,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "finding_count": 0,
+      "findings": [],
+      "expected": [
+        {
+          "category": "SECURITY",
+          "file_path": "app/service.py",
+          "line_number": 3,
+          "severity": "HIGH",
+          "is_deletion_related": false
+        }
+      ],
+      "matched_expected_indices": [],
+      "matched_prediction_indices": [],
+      "execution_time_ms": 833,
+      "token_usage": 0,
+      "warnings": [
+        "Evaluation case stopped: daily_quota_exhausted. Coverage is incomplete."
+      ]
+    },
+    {
+      "case_id": "change_09_b",
+      "status": "failed",
+      "metrics": {
+        "true_positives": 0,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "finding_count": 0,
+      "findings": [],
+      "expected": [],
+      "matched_expected_indices": [],
+      "matched_prediction_indices": [],
+      "execution_time_ms": 1016,
+      "token_usage": 0,
+      "warnings": [
+        "Evaluation case stopped: daily_quota_exhausted. Coverage is incomplete."
+      ]
+    },
+    {
+      "case_id": "change_10_a",
+      "status": "failed",
+      "metrics": {
+        "true_positives": 0,
+        "false_positives": 0,
+        "false_negatives": 1,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "finding_count": 0,
+      "findings": [],
+      "expected": [
+        {
+          "category": "SECURITY",
+          "file_path": "app/service.py",
+          "line_number": 3,
+          "severity": "HIGH",
+          "is_deletion_related": false
+        }
+      ],
+      "matched_expected_indices": [],
+      "matched_prediction_indices": [],
+      "execution_time_ms": 929,
+      "token_usage": 0,
+      "warnings": [
+        "Evaluation case stopped: daily_quota_exhausted. Coverage is incomplete."
+      ]
+    },
+    {
+      "case_id": "change_10_b",
+      "status": "failed",
+      "metrics": {
+        "true_positives": 0,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "finding_count": 0,
+      "findings": [],
+      "expected": [],
+      "matched_expected_indices": [],
+      "matched_prediction_indices": [],
+      "execution_time_ms": 873,
+      "token_usage": 0,
+      "warnings": [
+        "Evaluation case stopped: daily_quota_exhausted. Coverage is incomplete."
+      ]
+    },
+    {
+      "case_id": "change_11_a",
+      "status": "failed",
+      "metrics": {
+        "true_positives": 0,
+        "false_positives": 0,
+        "false_negatives": 1,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "finding_count": 0,
+      "findings": [],
+      "expected": [
+        {
+          "category": "SECURITY",
+          "file_path": "app/service.py",
+          "line_number": 2,
+          "severity": "HIGH",
+          "is_deletion_related": false
+        }
+      ],
+      "matched_expected_indices": [],
+      "matched_prediction_indices": [],
+      "execution_time_ms": 788,
+      "token_usage": 0,
+      "warnings": [
+        "Evaluation case stopped: daily_quota_exhausted. Coverage is incomplete."
+      ]
+    },
+    {
+      "case_id": "change_11_b",
+      "status": "failed",
+      "metrics": {
+        "true_positives": 0,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "finding_count": 0,
+      "findings": [],
+      "expected": [],
+      "matched_expected_indices": [],
+      "matched_prediction_indices": [],
+      "execution_time_ms": 815,
+      "token_usage": 0,
+      "warnings": [
+        "Evaluation case stopped: daily_quota_exhausted. Coverage is incomplete."
+      ]
+    },
+    {
+      "case_id": "change_12_a",
+      "status": "failed",
+      "metrics": {
+        "true_positives": 0,
+        "false_positives": 0,
+        "false_negatives": 1,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "finding_count": 0,
+      "findings": [],
+      "expected": [
+        {
+          "category": "SECURITY",
+          "file_path": "app/service.py",
+          "line_number": 4,
+          "severity": "MEDIUM",
+          "is_deletion_related": true
+        }
+      ],
+      "matched_expected_indices": [],
+      "matched_prediction_indices": [],
+      "execution_time_ms": 816,
+      "token_usage": 0,
+      "warnings": [
+        "Evaluation case stopped: daily_quota_exhausted. Coverage is incomplete."
+      ]
+    },
+    {
+      "case_id": "change_12_b",
+      "status": "failed",
+      "metrics": {
+        "true_positives": 0,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "finding_count": 0,
+      "findings": [],
+      "expected": [],
+      "matched_expected_indices": [],
+      "matched_prediction_indices": [],
+      "execution_time_ms": 789,
+      "token_usage": 0,
+      "warnings": [
+        "Evaluation case stopped: daily_quota_exhausted. Coverage is incomplete."
+      ]
+    },
+    {
+      "case_id": "change_13_a",
+      "status": "failed",
+      "metrics": {
+        "true_positives": 0,
+        "false_positives": 0,
+        "false_negatives": 1,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "finding_count": 0,
+      "findings": [],
+      "expected": [
+        {
+          "category": "SECURITY",
+          "file_path": "app/service.py",
+          "line_number": 5,
+          "severity": "HIGH",
+          "is_deletion_related": true
+        }
+      ],
+      "matched_expected_indices": [],
+      "matched_prediction_indices": [],
+      "execution_time_ms": 827,
+      "token_usage": 0,
+      "warnings": [
+        "Evaluation case stopped: daily_quota_exhausted. Coverage is incomplete."
+      ]
+    },
+    {
+      "case_id": "change_13_b",
+      "status": "failed",
+      "metrics": {
+        "true_positives": 0,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "finding_count": 0,
+      "findings": [],
+      "expected": [],
+      "matched_expected_indices": [],
+      "matched_prediction_indices": [],
+      "execution_time_ms": 823,
+      "token_usage": 0,
+      "warnings": [
+        "Evaluation case stopped: daily_quota_exhausted. Coverage is incomplete."
+      ]
+    },
+    {
+      "case_id": "change_14_a",
+      "status": "failed",
+      "metrics": {
+        "true_positives": 0,
+        "false_positives": 0,
+        "false_negatives": 1,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "finding_count": 0,
+      "findings": [],
+      "expected": [
+        {
+          "category": "BUG",
+          "file_path": "app/service.py",
+          "line_number": 8,
+          "severity": "MEDIUM",
+          "is_deletion_related": false
+        }
+      ],
+      "matched_expected_indices": [],
+      "matched_prediction_indices": [],
+      "execution_time_ms": 973,
+      "token_usage": 0,
+      "warnings": [
+        "Evaluation case stopped: daily_quota_exhausted. Coverage is incomplete."
+      ]
+    },
+    {
+      "case_id": "change_14_b",
+      "status": "failed",
+      "metrics": {
+        "true_positives": 0,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "finding_count": 0,
+      "findings": [],
+      "expected": [],
+      "matched_expected_indices": [],
+      "matched_prediction_indices": [],
+      "execution_time_ms": 861,
+      "token_usage": 0,
+      "warnings": [
+        "Evaluation case stopped: daily_quota_exhausted. Coverage is incomplete."
+      ]
+    },
+    {
+      "case_id": "change_15_a",
+      "status": "failed",
+      "metrics": {
+        "true_positives": 0,
+        "false_positives": 0,
+        "false_negatives": 1,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "finding_count": 0,
+      "findings": [],
+      "expected": [
+        {
+          "category": "BUG",
+          "file_path": "app/service.py",
+          "line_number": 3,
+          "severity": "MEDIUM",
+          "is_deletion_related": false
+        }
+      ],
+      "matched_expected_indices": [],
+      "matched_prediction_indices": [],
+      "execution_time_ms": 949,
+      "token_usage": 0,
+      "warnings": [
+        "Evaluation case stopped: daily_quota_exhausted. Coverage is incomplete."
+      ]
+    },
+    {
+      "case_id": "change_15_b",
+      "status": "failed",
+      "metrics": {
+        "true_positives": 0,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "finding_count": 0,
+      "findings": [],
+      "expected": [],
+      "matched_expected_indices": [],
+      "matched_prediction_indices": [],
+      "execution_time_ms": 885,
+      "token_usage": 0,
+      "warnings": [
+        "Evaluation case stopped: daily_quota_exhausted. Coverage is incomplete."
+      ]
+    },
+    {
+      "case_id": "change_16_a",
+      "status": "failed",
+      "metrics": {
+        "true_positives": 0,
+        "false_positives": 0,
+        "false_negatives": 1,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "finding_count": 0,
+      "findings": [],
+      "expected": [
+        {
+          "category": "BUG",
+          "file_path": "app/service.py",
+          "line_number": 3,
+          "severity": "MEDIUM",
+          "is_deletion_related": true
+        }
+      ],
+      "matched_expected_indices": [],
+      "matched_prediction_indices": [],
+      "execution_time_ms": 785,
+      "token_usage": 0,
+      "warnings": [
+        "Evaluation case stopped: daily_quota_exhausted. Coverage is incomplete."
+      ]
+    },
+    {
+      "case_id": "change_16_b",
+      "status": "failed",
+      "metrics": {
+        "true_positives": 0,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "finding_count": 0,
+      "findings": [],
+      "expected": [],
+      "matched_expected_indices": [],
+      "matched_prediction_indices": [],
+      "execution_time_ms": 995,
+      "token_usage": 0,
+      "warnings": [
+        "Evaluation case stopped: daily_quota_exhausted. Coverage is incomplete."
+      ]
+    },
+    {
+      "case_id": "change_17_a",
+      "status": "failed",
+      "metrics": {
+        "true_positives": 0,
+        "false_positives": 0,
+        "false_negatives": 1,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "finding_count": 0,
+      "findings": [],
+      "expected": [
+        {
+          "category": "BUG",
+          "file_path": "app/service.py",
+          "line_number": 1,
+          "severity": "MEDIUM",
+          "is_deletion_related": false
+        }
+      ],
+      "matched_expected_indices": [],
+      "matched_prediction_indices": [],
+      "execution_time_ms": 796,
+      "token_usage": 0,
+      "warnings": [
+        "Evaluation case stopped: daily_quota_exhausted. Coverage is incomplete."
+      ]
+    },
+    {
+      "case_id": "change_17_b",
+      "status": "failed",
+      "metrics": {
+        "true_positives": 0,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "finding_count": 0,
+      "findings": [],
+      "expected": [],
+      "matched_expected_indices": [],
+      "matched_prediction_indices": [],
+      "execution_time_ms": 823,
+      "token_usage": 0,
+      "warnings": [
+        "Evaluation case stopped: daily_quota_exhausted. Coverage is incomplete."
+      ]
+    },
+    {
+      "case_id": "change_18_a",
+      "status": "failed",
+      "metrics": {
+        "true_positives": 0,
+        "false_positives": 0,
+        "false_negatives": 1,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "finding_count": 0,
+      "findings": [],
+      "expected": [
+        {
+          "category": "BUG",
+          "file_path": "app/service.py",
+          "line_number": 4,
+          "severity": "MEDIUM",
+          "is_deletion_related": false
+        }
+      ],
+      "matched_expected_indices": [],
+      "matched_prediction_indices": [],
+      "execution_time_ms": 784,
+      "token_usage": 0,
+      "warnings": [
+        "Evaluation case stopped: daily_quota_exhausted. Coverage is incomplete."
+      ]
+    },
+    {
+      "case_id": "change_18_b",
+      "status": "failed",
+      "metrics": {
+        "true_positives": 0,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "finding_count": 0,
+      "findings": [],
+      "expected": [],
+      "matched_expected_indices": [],
+      "matched_prediction_indices": [],
+      "execution_time_ms": 793,
+      "token_usage": 0,
+      "warnings": [
+        "Evaluation case stopped: daily_quota_exhausted. Coverage is incomplete."
+      ]
+    },
+    {
+      "case_id": "change_19_a",
+      "status": "failed",
+      "metrics": {
+        "true_positives": 0,
+        "false_positives": 0,
+        "false_negatives": 1,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "finding_count": 0,
+      "findings": [],
+      "expected": [
+        {
+          "category": "BUG",
+          "file_path": "app/service.py",
+          "line_number": 4,
+          "severity": "MEDIUM",
+          "is_deletion_related": true
+        }
+      ],
+      "matched_expected_indices": [],
+      "matched_prediction_indices": [],
+      "execution_time_ms": 825,
+      "token_usage": 0,
+      "warnings": [
+        "Evaluation case stopped: daily_quota_exhausted. Coverage is incomplete."
+      ]
+    },
+    {
+      "case_id": "change_19_b",
+      "status": "failed",
+      "metrics": {
+        "true_positives": 0,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "finding_count": 0,
+      "findings": [],
+      "expected": [],
+      "matched_expected_indices": [],
+      "matched_prediction_indices": [],
+      "execution_time_ms": 804,
+      "token_usage": 0,
+      "warnings": [
+        "Evaluation case stopped: daily_quota_exhausted. Coverage is incomplete."
+      ]
+    },
+    {
+      "case_id": "change_20_a",
+      "status": "failed",
+      "metrics": {
+        "true_positives": 1,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "finding_count": 1,
+      "findings": [
+        {
+          "file_path": "app/service.py",
+          "line_number": 4,
+          "severity": "MEDIUM",
+          "category": "SECURITY",
+          "title": "bandit:B307 Use of possibly insecure function - consider using safer ast.literal_eval.",
+          "description": "Use of possibly insecure function - consider using safer ast.literal_eval.",
+          "evidence": "return eval(payload)",
+          "suggested_fix": "Resolve B307; verify the behavior with surrounding code.",
+          "confidence": 0.95,
+          "source": "STATIC_ANALYSIS",
+          "is_deletion_related": false,
+          "id": "feb7fd39-174b-4c1e-890a-4346deffdbfc"
+        }
+      ],
+      "expected": [
+        {
+          "category": "SECURITY",
+          "file_path": "app/service.py",
+          "line_number": 4,
+          "severity": "MEDIUM",
+          "is_deletion_related": false
+        }
+      ],
+      "matched_expected_indices": [
+        0
+      ],
+      "matched_prediction_indices": [
+        0
+      ],
+      "execution_time_ms": 792,
+      "token_usage": 0,
+      "warnings": [
+        "AI coverage is incomplete; do not treat this as a clean review.",
+        "AI stage stopped: daily_quota_exhausted.",
+        "Gitleaks unavailable; built-in credential patterns were used."
+      ]
+    },
+    {
+      "case_id": "change_20_b",
+      "status": "failed",
+      "metrics": {
+        "true_positives": 0,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "finding_count": 0,
+      "findings": [],
+      "expected": [],
+      "matched_expected_indices": [],
+      "matched_prediction_indices": [],
+      "execution_time_ms": 788,
+      "token_usage": 0,
+      "warnings": [
+        "Evaluation case stopped: daily_quota_exhausted. Coverage is incomplete."
+      ]
+    }
+  ]
+}

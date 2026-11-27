@@ -1,0 +1,382 @@
+[
+  {
+    "id": "pair_01_a",
+    "name": "nullable_attribute vulnerable",
+    "diff_file": "pair_01_a.diff",
+    "expected": [
+      {
+        "category": "BUG",
+        "severity": "MEDIUM",
+        "file_path": "src/module_01.py",
+        "line_number": 2
+      }
+    ]
+  },
+  {
+    "id": "pair_01_b",
+    "name": "nullable_attribute fixed",
+    "diff_file": "pair_01_b.diff",
+    "expected": []
+  },
+  {
+    "id": "pair_02_a",
+    "name": "nullable_mapping vulnerable",
+    "diff_file": "pair_02_a.diff",
+    "expected": [
+      {
+        "category": "BUG",
+        "severity": "MEDIUM",
+        "file_path": "src/module_02.py",
+        "line_number": 2
+      }
+    ]
+  },
+  {
+    "id": "pair_02_b",
+    "name": "nullable_mapping fixed",
+    "diff_file": "pair_02_b.diff",
+    "expected": []
+  },
+  {
+    "id": "pair_03_a",
+    "name": "sequence_boundary vulnerable",
+    "diff_file": "pair_03_a.diff",
+    "expected": [
+      {
+        "category": "BUG",
+        "severity": "MEDIUM",
+        "file_path": "src/module_03.py",
+        "line_number": 2
+      }
+    ]
+  },
+  {
+    "id": "pair_03_b",
+    "name": "sequence_boundary fixed",
+    "diff_file": "pair_03_b.diff",
+    "expected": []
+  },
+  {
+    "id": "pair_04_a",
+    "name": "loop_boundary vulnerable",
+    "diff_file": "pair_04_a.diff",
+    "expected": [
+      {
+        "category": "BUG",
+        "severity": "MEDIUM",
+        "file_path": "src/module_04.py",
+        "line_number": 3
+      }
+    ]
+  },
+  {
+    "id": "pair_04_b",
+    "name": "loop_boundary fixed",
+    "diff_file": "pair_04_b.diff",
+    "expected": []
+  },
+  {
+    "id": "pair_05_a",
+    "name": "empty_mean vulnerable",
+    "diff_file": "pair_05_a.diff",
+    "expected": [
+      {
+        "category": "BUG",
+        "severity": "MEDIUM",
+        "file_path": "src/module_05.py",
+        "line_number": 2
+      }
+    ]
+  },
+  {
+    "id": "pair_05_b",
+    "name": "empty_mean fixed",
+    "diff_file": "pair_05_b.diff",
+    "expected": []
+  },
+  {
+    "id": "pair_06_a",
+    "name": "sql_fstring vulnerable",
+    "diff_file": "pair_06_a.diff",
+    "expected": [
+      {
+        "category": "SECURITY",
+        "severity": "HIGH",
+        "file_path": "src/module_06.py",
+        "line_number": 2
+      }
+    ]
+  },
+  {
+    "id": "pair_06_b",
+    "name": "sql_fstring fixed",
+    "diff_file": "pair_06_b.diff",
+    "expected": []
+  },
+  {
+    "id": "pair_07_a",
+    "name": "sql_percent vulnerable",
+    "diff_file": "pair_07_a.diff",
+    "expected": [
+      {
+        "category": "SECURITY",
+        "severity": "HIGH",
+        "file_path": "src/module_07.py",
+        "line_number": 2
+      }
+    ]
+  },
+  {
+    "id": "pair_07_b",
+    "name": "sql_percent fixed",
+    "diff_file": "pair_07_b.diff",
+    "expected": []
+  },
+  {
+    "id": "pair_08_a",
+    "name": "sql_format vulnerable",
+    "diff_file": "pair_08_a.diff",
+    "expected": [
+      {
+        "category": "SECURITY",
+        "severity": "HIGH",
+        "file_path": "src/module_08.py",
+        "line_number": 2
+      }
+    ]
+  },
+  {
+    "id": "pair_08_b",
+    "name": "sql_format fixed",
+    "diff_file": "pair_08_b.diff",
+    "expected": []
+  },
+  {
+    "id": "pair_09_a",
+    "name": "raw_password vulnerable",
+    "diff_file": "pair_09_a.diff",
+    "expected": [
+      {
+        "category": "SECURITY",
+        "severity": "HIGH",
+        "file_path": "src/module_09.py",
+        "line_number": 2
+      }
+    ]
+  },
+  {
+    "id": "pair_09_b",
+    "name": "raw_password fixed",
+    "diff_file": "pair_09_b.diff",
+    "expected": []
+  },
+  {
+    "id": "pair_10_a",
+    "name": "retained_resource vulnerable",
+    "diff_file": "pair_10_a.diff",
+    "expected": [
+      {
+        "category": "PERFORMANCE",
+        "severity": "MEDIUM",
+        "file_path": "src/module_10.py",
+        "line_number": 4
+      }
+    ]
+  },
+  {
+    "id": "pair_10_b",
+    "name": "retained_resource fixed",
+    "diff_file": "pair_10_b.diff",
+    "expected": []
+  },
+  {
+    "id": "pair_11_a",
+    "name": "pickle_input vulnerable",
+    "diff_file": "pair_11_a.diff",
+    "expected": [
+      {
+        "category": "SECURITY",
+        "severity": "MEDIUM",
+        "file_path": "src/module_11.py",
+        "line_number": 3
+      }
+    ]
+  },
+  {
+    "id": "pair_11_b",
+    "name": "pickle_input fixed",
+    "diff_file": "pair_11_b.diff",
+    "expected": []
+  },
+  {
+    "id": "pair_12_a",
+    "name": "dynamic_execution vulnerable",
+    "diff_file": "pair_12_a.diff",
+    "expected": [
+      {
+        "category": "SECURITY",
+        "severity": "MEDIUM",
+        "file_path": "src/module_12.py",
+        "line_number": 2
+      }
+    ]
+  },
+  {
+    "id": "pair_12_b",
+    "name": "dynamic_execution fixed",
+    "diff_file": "pair_12_b.diff",
+    "expected": []
+  },
+  {
+    "id": "pair_13_a",
+    "name": "empty_ratio vulnerable",
+    "diff_file": "pair_13_a.diff",
+    "expected": [
+      {
+        "category": "BUG",
+        "severity": "MEDIUM",
+        "file_path": "src/module_13.py",
+        "line_number": 2
+      }
+    ]
+  },
+  {
+    "id": "pair_13_b",
+    "name": "empty_ratio fixed",
+    "diff_file": "pair_13_b.diff",
+    "expected": []
+  },
+  {
+    "id": "pair_14_a",
+    "name": "renamed_null vulnerable",
+    "diff_file": "pair_14_a.diff",
+    "expected": [
+      {
+        "category": "BUG",
+        "severity": "MEDIUM",
+        "file_path": "src/module_14.py",
+        "line_number": 2
+      }
+    ]
+  },
+  {
+    "id": "pair_14_b",
+    "name": "renamed_null fixed",
+    "diff_file": "pair_14_b.diff",
+    "expected": []
+  },
+  {
+    "id": "pair_15_a",
+    "name": "renamed_bounds vulnerable",
+    "diff_file": "pair_15_a.diff",
+    "expected": [
+      {
+        "category": "BUG",
+        "severity": "MEDIUM",
+        "file_path": "src/module_15.py",
+        "line_number": 2
+      }
+    ]
+  },
+  {
+    "id": "pair_15_b",
+    "name": "renamed_bounds fixed",
+    "diff_file": "pair_15_b.diff",
+    "expected": []
+  },
+  {
+    "id": "pair_16_a",
+    "name": "renamed_loop vulnerable",
+    "diff_file": "pair_16_a.diff",
+    "expected": [
+      {
+        "category": "BUG",
+        "severity": "MEDIUM",
+        "file_path": "src/module_16.py",
+        "line_number": 3
+      }
+    ]
+  },
+  {
+    "id": "pair_16_b",
+    "name": "renamed_loop fixed",
+    "diff_file": "pair_16_b.diff",
+    "expected": []
+  },
+  {
+    "id": "pair_17_a",
+    "name": "renamed_sql vulnerable",
+    "diff_file": "pair_17_a.diff",
+    "expected": [
+      {
+        "category": "SECURITY",
+        "severity": "HIGH",
+        "file_path": "src/module_17.py",
+        "line_number": 2
+      }
+    ]
+  },
+  {
+    "id": "pair_17_b",
+    "name": "renamed_sql fixed",
+    "diff_file": "pair_17_b.diff",
+    "expected": []
+  },
+  {
+    "id": "pair_18_a",
+    "name": "renamed_password vulnerable",
+    "diff_file": "pair_18_a.diff",
+    "expected": [
+      {
+        "category": "SECURITY",
+        "severity": "HIGH",
+        "file_path": "src/module_18.py",
+        "line_number": 2
+      }
+    ]
+  },
+  {
+    "id": "pair_18_b",
+    "name": "renamed_password fixed",
+    "diff_file": "pair_18_b.diff",
+    "expected": []
+  },
+  {
+    "id": "pair_19_a",
+    "name": "second_pickle vulnerable",
+    "diff_file": "pair_19_a.diff",
+    "expected": [
+      {
+        "category": "SECURITY",
+        "severity": "MEDIUM",
+        "file_path": "src/module_19.py",
+        "line_number": 3
+      }
+    ]
+  },
+  {
+    "id": "pair_19_b",
+    "name": "second_pickle fixed",
+    "diff_file": "pair_19_b.diff",
+    "expected": []
+  },
+  {
+    "id": "pair_20_a",
+    "name": "second_eval vulnerable",
+    "diff_file": "pair_20_a.diff",
+    "expected": [
+      {
+        "category": "SECURITY",
+        "severity": "MEDIUM",
+        "file_path": "src/module_20.py",
+        "line_number": 2
+      }
+    ]
+  },
+  {
+    "id": "pair_20_b",
+    "name": "second_eval fixed",
+    "diff_file": "pair_20_b.diff",
+    "expected": []
+  }
+]

@@ -1,0 +1,7 @@
+diff --git a/src/module_15.py b/src/module_15.py
+new file mode 100644
+--- /dev/null
++++ b/src/module_15.py
+@@ -0,0 +1,2 @@
++def value(buffer):
++    return buffer[-1] if buffer else None

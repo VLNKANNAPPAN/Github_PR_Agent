@@ -1,0 +1,7 @@
+diff --git a/src/module_03.py b/src/module_03.py
+new file mode 100644
+--- /dev/null
++++ b/src/module_03.py
+@@ -0,0 +1,2 @@
++def final_entry(entries):
++    return entries[len(entries)]

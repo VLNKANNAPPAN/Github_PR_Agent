@@ -1,0 +1,3 @@
+{
+  "app/service.py": "import yaml\ndef parse_request(body):\n    return yaml.load(body, Loader=yaml.Loader)\n"
+}

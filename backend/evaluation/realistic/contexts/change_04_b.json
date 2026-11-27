@@ -1,0 +1,3 @@
+{
+  "app/service.py": "def search(connection, supplied):\n    statement = \"SELECT * FROM accounts WHERE email=?\"\n    return connection.execute(statement, (supplied,))\n"
+}

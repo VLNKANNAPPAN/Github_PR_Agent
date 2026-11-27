@@ -1,0 +1,3 @@
+{
+  "app/service.py": "from threading import Lock\nLOCK = Lock()\nCOUNT = 0\ndef increment():\n    \"\"\"Increment the process-wide count atomically across threads.\"\"\"\n    global COUNT\n    value = COUNT\n    COUNT = value + 1\n"
+}

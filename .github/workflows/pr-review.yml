@@ -1,0 +1,64 @@
+name: PR Sentinel review
+on:
+  pull_request:
+    types: [opened, synchronize, reopened]
+permissions:
+  contents: read
+  pull-requests: write
+concurrency:
+  group: sentinel-${{ github.event.pull_request.number }}
+  cancel-in-progress: false
+jobs:
+  review:
+    # Forks and Dependabot do not receive integration secrets. No pull_request_target.
+    if: github.event.pull_request.head.repo.full_name == github.repository && github.actor != 'dependabot[bot]'
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - name: Check out trusted base commit without persisted credentials
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.base.sha }}
+          persist-credentials: false
+      - name: Send authenticated PR metadata and wait for review
+        env:
+          SENTINEL_URL: ${{ secrets.PR_SENTINEL_API_URL }}
+          SENTINEL_KEY: ${{ secrets.PR_SENTINEL_API_KEY }}
+          GH_TOKEN: ${{ github.token }}
+          REPOSITORY: ${{ github.repository }}
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+          COMMIT_SHA: ${{ github.event.pull_request.head.sha }}
+        # Inline trusted code; never run a checked-out script or install PR dependencies.
+        shell: python
+        run: |
+          import json, os, sys, urllib.request, urllib.error, urllib.parse
+          url, key = os.environ["SENTINEL_URL"], os.environ["SENTINEL_KEY"]
+          if not url or not key:
+              sys.exit("::error::Configure PR_SENTINEL_API_URL and PR_SENTINEL_API_KEY secrets.")
+          if urllib.parse.urlparse(url).scheme != "https":
+              sys.exit("::error::PR_SENTINEL_API_URL must use HTTPS.")
+          body = json.dumps({"repository": os.environ["REPOSITORY"],
+                             "pull_request_number": int(os.environ["PR_NUMBER"]),
+                             "commit_sha": os.environ["COMMIT_SHA"]}).encode()
+          request = urllib.request.Request(url.rstrip("/") + "/api/v1/reviews/github", data=body,
+              headers={"Content-Type": "application/json", "X-API-Key": key,
+                       "X-GitHub-Token": os.environ["GH_TOKEN"]})
+          class NoRedirect(urllib.request.HTTPRedirectHandler):
+              def redirect_request(self, *args, **kwargs):
+                  return None
+          try:
+              with urllib.request.build_opener(NoRedirect).open(request, timeout=360) as response:
+                  review = json.load(response)
+              if review["publication_status"] != "published":
+                  sys.exit("::error::Analysis completed but publication needs attention.")
+              print(f"Review completed: {review['total_findings']} finding(s).")
+          except urllib.error.HTTPError as error:
+              sys.exit(f"::error::PR Sentinel returned HTTP {error.code}; inspect backend review status.")
+          except (urllib.error.URLError, TimeoutError, ValueError, KeyError):
+              sys.exit("::error::Review request failed. Retry safely using the same commit SHA.")
+  fork-note:
+    if: github.event.pull_request.head.repo.full_name != github.repository || github.actor == 'dependabot[bot]'
+    runs-on: ubuntu-latest
+    permissions: {}
+    steps:
+      - run: echo 'External/Dependabot PR skipped. A maintainer can analyze a saved diff offline.'

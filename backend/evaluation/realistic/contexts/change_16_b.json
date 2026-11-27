@@ -1,0 +1,3 @@
+{
+  "app/service.py": "def average(scores):\n    \"\"\"Return zero for an empty score collection.\"\"\"\n    if not scores:\n        return 0\n    return sum(scores) / len(scores)\n"
+}

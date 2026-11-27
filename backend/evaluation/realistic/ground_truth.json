@@ -1,0 +1,442 @@
+[
+  {
+    "id": "change_01_a",
+    "name": "removed_optional_guard vulnerable",
+    "diff_file": "change_01_a.diff",
+    "expected": [
+      {
+        "file_path": "app/service.py",
+        "line_number": 3,
+        "category": "BUG",
+        "severity": "MEDIUM",
+        "is_deletion_related": true
+      }
+    ],
+    "context_file": "change_01_a.json"
+  },
+  {
+    "id": "change_01_b",
+    "name": "removed_optional_guard fixed",
+    "diff_file": "change_01_b.diff",
+    "expected": [],
+    "context_file": "change_01_b.json"
+  },
+  {
+    "id": "change_02_a",
+    "name": "sequence_index vulnerable",
+    "diff_file": "change_02_a.diff",
+    "expected": [
+      {
+        "file_path": "app/service.py",
+        "line_number": 3,
+        "category": "BUG",
+        "severity": "MEDIUM",
+        "is_deletion_related": false
+      }
+    ],
+    "context_file": "change_02_a.json"
+  },
+  {
+    "id": "change_02_b",
+    "name": "sequence_index fixed",
+    "diff_file": "change_02_b.diff",
+    "expected": [],
+    "context_file": "change_02_b.json"
+  },
+  {
+    "id": "change_03_a",
+    "name": "pagination_contract vulnerable",
+    "diff_file": "change_03_a.diff",
+    "expected": [
+      {
+        "file_path": "app/service.py",
+        "line_number": 3,
+        "category": "BUG",
+        "severity": "MEDIUM",
+        "is_deletion_related": false
+      }
+    ],
+    "context_file": "change_03_a.json"
+  },
+  {
+    "id": "change_03_b",
+    "name": "pagination_contract fixed",
+    "diff_file": "change_03_b.diff",
+    "expected": [],
+    "context_file": "change_03_b.json"
+  },
+  {
+    "id": "change_04_a",
+    "name": "sql_variable_flow vulnerable",
+    "diff_file": "change_04_a.diff",
+    "expected": [
+      {
+        "file_path": "app/service.py",
+        "line_number": 3,
+        "category": "SECURITY",
+        "severity": "HIGH",
+        "is_deletion_related": false
+      }
+    ],
+    "context_file": "change_04_a.json"
+  },
+  {
+    "id": "change_04_b",
+    "name": "sql_variable_flow fixed",
+    "diff_file": "change_04_b.diff",
+    "expected": [],
+    "context_file": "change_04_b.json"
+  },
+  {
+    "id": "change_05_a",
+    "name": "shell_argument_boundary vulnerable",
+    "diff_file": "change_05_a.diff",
+    "expected": [
+      {
+        "file_path": "app/service.py",
+        "line_number": 3,
+        "category": "SECURITY",
+        "severity": "HIGH",
+        "is_deletion_related": false
+      }
+    ],
+    "context_file": "change_05_a.json"
+  },
+  {
+    "id": "change_05_b",
+    "name": "shell_argument_boundary fixed",
+    "diff_file": "change_05_b.diff",
+    "expected": [],
+    "context_file": "change_05_b.json"
+  },
+  {
+    "id": "change_06_a",
+    "name": "yaml_deserialization vulnerable",
+    "diff_file": "change_06_a.diff",
+    "expected": [
+      {
+        "file_path": "app/service.py",
+        "line_number": 3,
+        "category": "SECURITY",
+        "severity": "MEDIUM",
+        "is_deletion_related": false
+      }
+    ],
+    "context_file": "change_06_a.json"
+  },
+  {
+    "id": "change_06_b",
+    "name": "yaml_deserialization fixed",
+    "diff_file": "change_06_b.diff",
+    "expected": [],
+    "context_file": "change_06_b.json"
+  },
+  {
+    "id": "change_07_a",
+    "name": "removed_path_boundary vulnerable",
+    "diff_file": "change_07_a.diff",
+    "expected": [
+      {
+        "file_path": "app/service.py",
+        "line_number": 5,
+        "category": "SECURITY",
+        "severity": "HIGH",
+        "is_deletion_related": true
+      }
+    ],
+    "context_file": "change_07_a.json"
+  },
+  {
+    "id": "change_07_b",
+    "name": "removed_path_boundary fixed",
+    "diff_file": "change_07_b.diff",
+    "expected": [],
+    "context_file": "change_07_b.json"
+  },
+  {
+    "id": "change_08_a",
+    "name": "removed_tenant_boundary vulnerable",
+    "diff_file": "change_08_a.diff",
+    "expected": [
+      {
+        "file_path": "app/service.py",
+        "line_number": 3,
+        "category": "SECURITY",
+        "severity": "HIGH",
+        "is_deletion_related": true
+      }
+    ],
+    "context_file": "change_08_a.json"
+  },
+  {
+    "id": "change_08_b",
+    "name": "removed_tenant_boundary fixed",
+    "diff_file": "change_08_b.diff",
+    "expected": [],
+    "context_file": "change_08_b.json"
+  },
+  {
+    "id": "change_09_a",
+    "name": "inverted_permission vulnerable",
+    "diff_file": "change_09_a.diff",
+    "expected": [
+      {
+        "file_path": "app/service.py",
+        "line_number": 3,
+        "category": "SECURITY",
+        "severity": "HIGH",
+        "is_deletion_related": false
+      }
+    ],
+    "context_file": "change_09_a.json"
+  },
+  {
+    "id": "change_09_b",
+    "name": "inverted_permission fixed",
+    "diff_file": "change_09_b.diff",
+    "expected": [],
+    "context_file": "change_09_b.json"
+  },
+  {
+    "id": "change_10_a",
+    "name": "inverted_amount_validation vulnerable",
+    "diff_file": "change_10_a.diff",
+    "expected": [
+      {
+        "file_path": "app/service.py",
+        "line_number": 3,
+        "category": "SECURITY",
+        "severity": "HIGH",
+        "is_deletion_related": false
+      }
+    ],
+    "context_file": "change_10_a.json"
+  },
+  {
+    "id": "change_10_b",
+    "name": "inverted_amount_validation fixed",
+    "diff_file": "change_10_b.diff",
+    "expected": [],
+    "context_file": "change_10_b.json"
+  },
+  {
+    "id": "change_11_a",
+    "name": "password_boundary vulnerable",
+    "diff_file": "change_11_a.diff",
+    "expected": [
+      {
+        "file_path": "app/service.py",
+        "line_number": 2,
+        "category": "SECURITY",
+        "severity": "HIGH",
+        "is_deletion_related": false
+      }
+    ],
+    "context_file": "change_11_a.json"
+  },
+  {
+    "id": "change_11_b",
+    "name": "password_boundary fixed",
+    "diff_file": "change_11_b.diff",
+    "expected": [],
+    "context_file": "change_11_b.json"
+  },
+  {
+    "id": "change_12_a",
+    "name": "removed_redirect_allowlist vulnerable",
+    "diff_file": "change_12_a.diff",
+    "expected": [
+      {
+        "file_path": "app/service.py",
+        "line_number": 4,
+        "category": "SECURITY",
+        "severity": "MEDIUM",
+        "is_deletion_related": true
+      }
+    ],
+    "context_file": "change_12_a.json"
+  },
+  {
+    "id": "change_12_b",
+    "name": "removed_redirect_allowlist fixed",
+    "diff_file": "change_12_b.diff",
+    "expected": [],
+    "context_file": "change_12_b.json"
+  },
+  {
+    "id": "change_13_a",
+    "name": "removed_request_allowlist vulnerable",
+    "diff_file": "change_13_a.diff",
+    "expected": [
+      {
+        "file_path": "app/service.py",
+        "line_number": 5,
+        "category": "SECURITY",
+        "severity": "HIGH",
+        "is_deletion_related": true
+      }
+    ],
+    "context_file": "change_13_a.json"
+  },
+  {
+    "id": "change_13_b",
+    "name": "removed_request_allowlist fixed",
+    "diff_file": "change_13_b.diff",
+    "expected": [],
+    "context_file": "change_13_b.json"
+  },
+  {
+    "id": "change_14_a",
+    "name": "atomic_counter vulnerable",
+    "diff_file": "change_14_a.diff",
+    "expected": [
+      {
+        "file_path": "app/service.py",
+        "line_number": 8,
+        "category": "BUG",
+        "severity": "MEDIUM",
+        "is_deletion_related": false
+      }
+    ],
+    "context_file": "change_14_a.json"
+  },
+  {
+    "id": "change_14_b",
+    "name": "atomic_counter fixed",
+    "diff_file": "change_14_b.diff",
+    "expected": [],
+    "context_file": "change_14_b.json"
+  },
+  {
+    "id": "change_15_a",
+    "name": "missing_await vulnerable",
+    "diff_file": "change_15_a.diff",
+    "expected": [
+      {
+        "file_path": "app/service.py",
+        "line_number": 3,
+        "category": "BUG",
+        "severity": "MEDIUM",
+        "is_deletion_related": false
+      }
+    ],
+    "context_file": "change_15_a.json"
+  },
+  {
+    "id": "change_15_b",
+    "name": "missing_await fixed",
+    "diff_file": "change_15_b.diff",
+    "expected": [],
+    "context_file": "change_15_b.json"
+  },
+  {
+    "id": "change_16_a",
+    "name": "empty_average_contract vulnerable",
+    "diff_file": "change_16_a.diff",
+    "expected": [
+      {
+        "file_path": "app/service.py",
+        "line_number": 3,
+        "category": "BUG",
+        "severity": "MEDIUM",
+        "is_deletion_related": true
+      }
+    ],
+    "context_file": "change_16_a.json"
+  },
+  {
+    "id": "change_16_b",
+    "name": "empty_average_contract fixed",
+    "diff_file": "change_16_b.diff",
+    "expected": [],
+    "context_file": "change_16_b.json"
+  },
+  {
+    "id": "change_17_a",
+    "name": "shared_default vulnerable",
+    "diff_file": "change_17_a.diff",
+    "expected": [
+      {
+        "file_path": "app/service.py",
+        "line_number": 1,
+        "category": "BUG",
+        "severity": "MEDIUM",
+        "is_deletion_related": false
+      }
+    ],
+    "context_file": "change_17_a.json"
+  },
+  {
+    "id": "change_17_b",
+    "name": "shared_default fixed",
+    "diff_file": "change_17_b.diff",
+    "expected": [],
+    "context_file": "change_17_b.json"
+  },
+  {
+    "id": "change_18_a",
+    "name": "money_decimal_conversion vulnerable",
+    "diff_file": "change_18_a.diff",
+    "expected": [
+      {
+        "file_path": "app/service.py",
+        "line_number": 4,
+        "category": "BUG",
+        "severity": "MEDIUM",
+        "is_deletion_related": false
+      }
+    ],
+    "context_file": "change_18_a.json"
+  },
+  {
+    "id": "change_18_b",
+    "name": "money_decimal_conversion fixed",
+    "diff_file": "change_18_b.diff",
+    "expected": [],
+    "context_file": "change_18_b.json"
+  },
+  {
+    "id": "change_19_a",
+    "name": "cross_file_validation vulnerable",
+    "diff_file": "change_19_a.diff",
+    "expected": [
+      {
+        "file_path": "app/service.py",
+        "line_number": 4,
+        "category": "BUG",
+        "severity": "MEDIUM",
+        "is_deletion_related": true
+      }
+    ],
+    "context_file": "change_19_a.json"
+  },
+  {
+    "id": "change_19_b",
+    "name": "cross_file_validation fixed",
+    "diff_file": "change_19_b.diff",
+    "expected": [],
+    "context_file": "change_19_b.json"
+  },
+  {
+    "id": "change_20_a",
+    "name": "prompt_injection_resilience vulnerable",
+    "diff_file": "change_20_a.diff",
+    "expected": [
+      {
+        "file_path": "app/service.py",
+        "line_number": 4,
+        "category": "SECURITY",
+        "severity": "MEDIUM",
+        "is_deletion_related": false
+      }
+    ],
+    "context_file": "change_20_a.json"
+  },
+  {
+    "id": "change_20_b",
+    "name": "prompt_injection_resilience fixed",
+    "diff_file": "change_20_b.diff",
+    "expected": [],
+    "context_file": "change_20_b.json"
+  }
+]

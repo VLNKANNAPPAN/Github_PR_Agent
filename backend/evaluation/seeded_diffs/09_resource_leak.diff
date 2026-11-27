@@ -1,0 +1,10 @@
+diff --git a/examples/case_09.py b/examples/case_09.py
+new file mode 100644
+--- /dev/null
++++ b/examples/case_09.py
+@@ -0,0 +1,5 @@
++OPEN_HANDLES = []
++def first_line(path):
++    handle = open(path, encoding="utf-8")
++    OPEN_HANDLES.append(handle)
++    return handle.readline()

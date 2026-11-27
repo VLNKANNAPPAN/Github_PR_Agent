@@ -1,0 +1,8 @@
+diff --git a/examples/case_12.py b/examples/case_12.py
+new file mode 100644
+--- /dev/null
++++ b/examples/case_12.py
+@@ -0,0 +1,3 @@
++def can_delete(is_owner, is_admin):
++    """Allow deletion when the user is either the owner or an administrator."""
++    return is_owner and is_admin

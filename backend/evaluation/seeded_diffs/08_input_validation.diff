@@ -1,0 +1,9 @@
+diff --git a/examples/case_08.py b/examples/case_08.py
+new file mode 100644
+--- /dev/null
++++ b/examples/case_08.py
+@@ -0,0 +1,4 @@
++def transfer(balances, source, target, amount):
++    """Transfer a strictly positive amount between accounts."""
++    balances[source] -= amount
++    balances[target] += amount

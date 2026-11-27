@@ -1,0 +1,9 @@
+diff --git a/examples/case_07.py b/examples/case_07.py
+new file mode 100644
+--- /dev/null
++++ b/examples/case_07.py
+@@ -0,0 +1,4 @@
++import pickle
++def load_request(body: bytes):
++    # body is supplied by an unauthenticated HTTP client.
++    return pickle.loads(body)

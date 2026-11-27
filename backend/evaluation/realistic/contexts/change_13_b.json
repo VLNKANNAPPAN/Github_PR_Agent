@@ -1,0 +1,3 @@
+{
+  "app/service.py": "from urllib.parse import urlparse\nimport requests\nALLOWED = {\"reports.example.com\"}\ndef fetch_report(url):\n    if urlparse(url).hostname not in ALLOWED:\n        raise ValueError(\"Unapproved host\")\n    return requests.get(url, timeout=5).text\n"
+}

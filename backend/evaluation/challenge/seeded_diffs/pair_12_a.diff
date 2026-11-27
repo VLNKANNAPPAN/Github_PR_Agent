@@ -1,0 +1,7 @@
+diff --git a/src/module_12.py b/src/module_12.py
+new file mode 100644
+--- /dev/null
++++ b/src/module_12.py
+@@ -0,0 +1,2 @@
++def read(body):
++    return eval(body)

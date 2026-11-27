@@ -1,0 +1,3 @@
+{
+  "app/service.py": "def delete_invoice(db, tenant_id, invoice_id):\n    invoice = db.get_invoice(invoice_id)\n    if invoice.tenant_id != tenant_id:\n        raise PermissionError(\"Different tenant\")\n    db.delete(invoice)\n    return invoice_id\n"
+}

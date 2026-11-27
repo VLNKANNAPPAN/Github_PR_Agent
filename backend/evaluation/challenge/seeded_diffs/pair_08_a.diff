@@ -1,0 +1,7 @@
+diff --git a/src/module_08.py b/src/module_08.py
+new file mode 100644
+--- /dev/null
++++ b/src/module_08.py
+@@ -0,0 +1,2 @@
++def lookup(db, item):
++    return db.execute("SELECT * FROM items WHERE id={}".format(item))

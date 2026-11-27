@@ -1,0 +1,8 @@
+diff --git a/examples/case_04.py b/examples/case_04.py
+new file mode 100644
+--- /dev/null
++++ b/examples/case_04.py
+@@ -0,0 +1,3 @@
++def last_item(items):
++    """Return the final item of a nonempty sequence."""
++    return items[len(items)]

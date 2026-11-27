@@ -1,0 +1,8 @@
+diff --git a/src/module_04.py b/src/module_04.py
+new file mode 100644
+--- /dev/null
++++ b/src/module_04.py
+@@ -0,0 +1,3 @@
++def process(entries):
++    for entry in entries:
++        print(entry)

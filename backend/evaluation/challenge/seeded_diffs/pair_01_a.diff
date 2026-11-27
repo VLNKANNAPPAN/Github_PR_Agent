@@ -1,0 +1,7 @@
+diff --git a/src/module_01.py b/src/module_01.py
+new file mode 100644
+--- /dev/null
++++ b/src/module_01.py
+@@ -0,0 +1,2 @@
++def render(profile=None):
++    return profile.display_name

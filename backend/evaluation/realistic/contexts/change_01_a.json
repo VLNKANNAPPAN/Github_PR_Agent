@@ -1,0 +1,3 @@
+{
+  "app/service.py": "def display(profile=None):\n    \"\"\"Return an empty label for a missing profile.\"\"\"\n    return profile[\"display\"]\n"
+}

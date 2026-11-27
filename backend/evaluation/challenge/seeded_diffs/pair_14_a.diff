@@ -1,0 +1,7 @@
+diff --git a/src/module_14.py b/src/module_14.py
+new file mode 100644
+--- /dev/null
++++ b/src/module_14.py
+@@ -0,0 +1,2 @@
++def value(entity=None):
++    return entity[0]

@@ -1,0 +1,190 @@
+[
+  {
+    "id": "01_sql_injection",
+    "name": "SQL injection",
+    "diff_file": "01_sql_injection.diff",
+    "expected": [
+      {
+        "category": "SECURITY",
+        "severity": "HIGH",
+        "file_path": "examples/case_01.py",
+        "line_number": 4
+      }
+    ]
+  },
+  {
+    "id": "02_hardcoded_key",
+    "name": "Hardcoded API key",
+    "diff_file": "02_hardcoded_key.diff",
+    "expected": [
+      {
+        "category": "SECURITY",
+        "severity": "HIGH",
+        "file_path": "examples/case_02.py",
+        "line_number": 2
+      }
+    ]
+  },
+  {
+    "id": "03_missing_null_check",
+    "name": "Missing null check",
+    "diff_file": "03_missing_null_check.diff",
+    "expected": [
+      {
+        "category": "BUG",
+        "severity": "MEDIUM",
+        "file_path": "examples/case_03.py",
+        "line_number": 3
+      }
+    ]
+  },
+  {
+    "id": "04_off_by_one",
+    "name": "Off-by-one error",
+    "diff_file": "04_off_by_one.diff",
+    "expected": [
+      {
+        "category": "BUG",
+        "severity": "MEDIUM",
+        "file_path": "examples/case_04.py",
+        "line_number": 3
+      }
+    ]
+  },
+  {
+    "id": "05_loop_boundary",
+    "name": "Incorrect loop boundary",
+    "diff_file": "05_loop_boundary.diff",
+    "expected": [
+      {
+        "category": "BUG",
+        "severity": "MEDIUM",
+        "file_path": "examples/case_05.py",
+        "line_number": 4
+      }
+    ]
+  },
+  {
+    "id": "06_unhandled_exception",
+    "name": "Unhandled exception",
+    "diff_file": "06_unhandled_exception.diff",
+    "expected": [
+      {
+        "category": "BUG",
+        "severity": "MEDIUM",
+        "file_path": "examples/case_06.py",
+        "line_number": 3
+      }
+    ]
+  },
+  {
+    "id": "07_unsafe_deserialization",
+    "name": "Unsafe deserialization",
+    "diff_file": "07_unsafe_deserialization.diff",
+    "expected": [
+      {
+        "category": "SECURITY",
+        "severity": "MEDIUM",
+        "file_path": "examples/case_07.py",
+        "line_number": 4
+      }
+    ]
+  },
+  {
+    "id": "08_input_validation",
+    "name": "Missing input validation",
+    "diff_file": "08_input_validation.diff",
+    "expected": [
+      {
+        "category": "SECURITY",
+        "severity": "HIGH",
+        "file_path": "examples/case_08.py",
+        "line_number": 3
+      }
+    ]
+  },
+  {
+    "id": "09_resource_leak",
+    "name": "Resource leak",
+    "diff_file": "09_resource_leak.diff",
+    "expected": [
+      {
+        "category": "PERFORMANCE",
+        "severity": "MEDIUM",
+        "file_path": "examples/case_09.py",
+        "line_number": 4
+      }
+    ]
+  },
+  {
+    "id": "10_authentication",
+    "name": "Incorrect authentication check",
+    "diff_file": "10_authentication.diff",
+    "expected": [
+      {
+        "category": "SECURITY",
+        "severity": "HIGH",
+        "file_path": "examples/case_10.py",
+        "line_number": 3
+      }
+    ]
+  },
+  {
+    "id": "11_plaintext_password",
+    "name": "Insecure password handling",
+    "diff_file": "11_plaintext_password.diff",
+    "expected": [
+      {
+        "category": "SECURITY",
+        "severity": "HIGH",
+        "file_path": "examples/case_11.py",
+        "line_number": 3
+      }
+    ]
+  },
+  {
+    "id": "12_conditional_logic",
+    "name": "Incorrect conditional logic",
+    "diff_file": "12_conditional_logic.diff",
+    "expected": [
+      {
+        "category": "BUG",
+        "severity": "MEDIUM",
+        "file_path": "examples/case_12.py",
+        "line_number": 3
+      }
+    ]
+  },
+  {
+    "id": "13_authorization",
+    "name": "Missing authorization check",
+    "diff_file": "13_authorization.diff",
+    "expected": [
+      {
+        "category": "SECURITY",
+        "severity": "HIGH",
+        "file_path": "examples/case_13.py",
+        "line_number": 6
+      }
+    ]
+  },
+  {
+    "id": "14_empty_edge_case",
+    "name": "Unhandled edge case",
+    "diff_file": "14_empty_edge_case.diff",
+    "expected": [
+      {
+        "category": "BUG",
+        "severity": "MEDIUM",
+        "file_path": "examples/case_14.py",
+        "line_number": 3
+      }
+    ]
+  },
+  {
+    "id": "15_harmless",
+    "name": "Harmless greeting change",
+    "diff_file": "15_harmless.diff",
+    "expected": []
+  }
+]

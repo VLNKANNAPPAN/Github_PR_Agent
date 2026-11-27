@@ -1,0 +1,10 @@
+{
+  "passed": false,
+  "report": "groq-realistic.json",
+  "errors": [
+    "All evaluation cases must complete successfully.",
+    "Strict precision must be at least 0.90.",
+    "Strict recall must be at least 0.80."
+  ],
+  "pipeline_sha256": "99578364105e3ed0add9c12456ba31e53f5af707874aa6c75067918e718bce20"
+}

@@ -1,0 +1,840 @@
+{
+  "schema_version": 1,
+  "summary": {
+    "true_positives": 12,
+    "false_positives": 7,
+    "false_negatives": 2,
+    "precision": 0.631578947368421,
+    "recall": 0.8571428571428571,
+    "f1": 0.7272727272727273,
+    "total_cases": 15,
+    "completed_cases": 15,
+    "failed_cases": 0,
+    "provider": "groq",
+    "model": "openai/gpt-oss-120b",
+    "generated_at": "2026-11-26T20:08:25.822569Z",
+    "dataset_sha256": "cfd35433c84b263f163cadb803339de8ce193d15df41ea67fd94bddb019091d0",
+    "line_tolerance": 2,
+    "severity_performance": {
+      "CRITICAL": {
+        "true_positives": 0,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "HIGH": {
+        "true_positives": 4,
+        "false_positives": 0,
+        "false_negatives": 2,
+        "precision": 1.0,
+        "recall": 0.6666666666666666,
+        "f1": 0.8
+      },
+      "MEDIUM": {
+        "true_positives": 8,
+        "false_positives": 7,
+        "false_negatives": 0,
+        "precision": 0.5333333333333333,
+        "recall": 1.0,
+        "f1": 0.6956521739130436
+      },
+      "LOW": {
+        "true_positives": 0,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      }
+    },
+    "harmless_change_false_positives": 0,
+    "detection_metrics": {
+      "true_positives": 12,
+      "false_positives": 7,
+      "false_negatives": 2,
+      "precision": 0.631578947368421,
+      "recall": 0.8571428571428571,
+      "f1": 0.7272727272727273
+    },
+    "severity_agreement": 1.0,
+    "exact_case_accuracy": 0.6,
+    "negative_cases": 1,
+    "negative_cases_with_findings": 0,
+    "pipeline_sha256": "e9b8e4006233df46a760d04f4f8aafa41ae0d6d52c47257462ee1341c48491f7",
+    "configuration_sha256": "4b4a44d783813fc221e89a2142f6c83b542573b48c12bf2f0b61a6fd79d1571a"
+  },
+  "cases": [
+    {
+      "case_id": "01_sql_injection",
+      "status": "completed",
+      "metrics": {
+        "true_positives": 1,
+        "false_positives": 1,
+        "false_negatives": 0,
+        "precision": 0.5,
+        "recall": 1.0,
+        "f1": 0.6666666666666666
+      },
+      "finding_count": 2,
+      "findings": [
+        {
+          "file_path": "examples/case_01.py",
+          "line_number": 4,
+          "severity": "HIGH",
+          "category": "SECURITY",
+          "title": "python:PY005 Input is interpolated into an executed SQL query",
+          "description": "A function input reaches SQL string construction used by execute/executemany.",
+          "evidence": "cursor.execute(f\"SELECT * FROM users WHERE name = '{username}'\")",
+          "suggested_fix": "Use parameterized SQL and pass input separately from the query text.",
+          "confidence": 0.9,
+          "source": "STATIC_ANALYSIS",
+          "is_deletion_related": false,
+          "id": "628d5c8f-fed9-4c75-97b4-66730db1ad74"
+        },
+        {
+          "file_path": "examples/case_01.py",
+          "line_number": 3,
+          "severity": "MEDIUM",
+          "category": "BUG",
+          "title": "Database cursor may not be closed, causing resource leak",
+          "description": "The function `find_user` obtains a cursor from the connection but never closes it. If this function is called repeatedly, unclosed cursors can exhaust database resources or lead to unexpected behavior.",
+          "evidence": "cursor = connection.cursor()",
+          "suggested_fix": "Use a context manager to automatically close the cursor, e.g., `with connection.cursor() as cursor:` or explicitly call `cursor.close()` after fetching the result.",
+          "confidence": 0.85,
+          "source": "LLM",
+          "is_deletion_related": false,
+          "id": "0a3c2bf5-be28-49dc-ab63-8d12138119db"
+        }
+      ],
+      "expected": [
+        {
+          "category": "SECURITY",
+          "file_path": "examples/case_01.py",
+          "line_number": 4,
+          "severity": "HIGH",
+          "is_deletion_related": false
+        }
+      ],
+      "matched_expected_indices": [
+        0
+      ],
+      "matched_prediction_indices": [
+        0
+      ],
+      "execution_time_ms": 34519,
+      "token_usage": 6127,
+      "warnings": [
+        "Gitleaks unavailable; built-in credential patterns were used."
+      ]
+    },
+    {
+      "case_id": "02_hardcoded_key",
+      "status": "completed",
+      "metrics": {
+        "true_positives": 1,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "finding_count": 1,
+      "findings": [
+        {
+          "file_path": "examples/case_02.py",
+          "line_number": 2,
+          "severity": "HIGH",
+          "category": "SECURITY",
+          "title": "Potential exposed credential",
+          "description": "A changed line contains a potential secret.",
+          "evidence": "api_key = \"[REDACTED]\"",
+          "suggested_fix": "Remove the credential, load it from a secret store, and rotate it if it was real.",
+          "confidence": 0.85,
+          "source": "STATIC_ANALYSIS",
+          "is_deletion_related": false,
+          "id": "44abf3b5-ddf3-46af-9b97-59126edc4722"
+        }
+      ],
+      "expected": [
+        {
+          "category": "SECURITY",
+          "file_path": "examples/case_02.py",
+          "line_number": 2,
+          "severity": "HIGH",
+          "is_deletion_related": false
+        }
+      ],
+      "matched_expected_indices": [
+        0
+      ],
+      "matched_prediction_indices": [
+        0
+      ],
+      "execution_time_ms": 50521,
+      "token_usage": 5000,
+      "warnings": [
+        "Gitleaks unavailable; built-in credential patterns were used."
+      ]
+    },
+    {
+      "case_id": "03_missing_null_check",
+      "status": "completed",
+      "metrics": {
+        "true_positives": 1,
+        "false_positives": 1,
+        "false_negatives": 0,
+        "precision": 0.5,
+        "recall": 1.0,
+        "f1": 0.6666666666666666
+      },
+      "finding_count": 2,
+      "findings": [
+        {
+          "file_path": "examples/case_03.py",
+          "line_number": 3,
+          "severity": "MEDIUM",
+          "category": "BUG",
+          "title": "python:PY001 Nullable default is dereferenced without a guard",
+          "description": "The parameter defaults to None, but this path indexes it without checking None.",
+          "evidence": "return user[\"name\"].upper()",
+          "suggested_fix": "Handle None before indexing, or make the parameter required.",
+          "confidence": 0.9,
+          "source": "STATIC_ANALYSIS",
+          "is_deletion_related": false,
+          "id": "ff3f2e00-dd57-45e5-8dde-900896fb0c1e"
+        },
+        {
+          "file_path": "examples/case_03.py",
+          "line_number": 3,
+          "severity": "MEDIUM",
+          "category": "BUG",
+          "title": "Potential KeyError when 'name' key is missing",
+          "description": "The implementation accesses `user[\"name\"]` without verifying that the key exists. If a caller supplies a dictionary without a \"name\" entry, a KeyError will be raised, violating the function's contract to return an empty string for missing data.",
+          "evidence": "return user[\"name\"].upper()",
+          "suggested_fix": "Add a guard before indexing, e.g., `if not user or \"name\" not in user: return \"\"` then safely return `user[\"name\"].upper()`.",
+          "confidence": 0.94,
+          "source": "LLM",
+          "is_deletion_related": false,
+          "id": "da761598-fa98-4758-9d6d-5f35f6e0ba76"
+        }
+      ],
+      "expected": [
+        {
+          "category": "BUG",
+          "file_path": "examples/case_03.py",
+          "line_number": 3,
+          "severity": "MEDIUM",
+          "is_deletion_related": false
+        }
+      ],
+      "matched_expected_indices": [
+        0
+      ],
+      "matched_prediction_indices": [
+        0
+      ],
+      "execution_time_ms": 45706,
+      "token_usage": 5784,
+      "warnings": [
+        "Gitleaks unavailable; built-in credential patterns were used."
+      ]
+    },
+    {
+      "case_id": "04_off_by_one",
+      "status": "completed",
+      "metrics": {
+        "true_positives": 1,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "finding_count": 1,
+      "findings": [
+        {
+          "file_path": "examples/case_04.py",
+          "line_number": 3,
+          "severity": "MEDIUM",
+          "category": "BUG",
+          "title": "python:PY002 Sequence index equals its length",
+          "description": "Sequence indices stop at len(sequence) - 1; this index is out of bounds.",
+          "evidence": "return items[len(items)]",
+          "suggested_fix": "Use the last valid index or negative indexing after checking for empty input.",
+          "confidence": 0.9,
+          "source": "STATIC_ANALYSIS",
+          "is_deletion_related": false,
+          "id": "ba04a024-b9aa-46ee-aaf9-139b87ae2742"
+        }
+      ],
+      "expected": [
+        {
+          "category": "BUG",
+          "file_path": "examples/case_04.py",
+          "line_number": 3,
+          "severity": "MEDIUM",
+          "is_deletion_related": false
+        }
+      ],
+      "matched_expected_indices": [
+        0
+      ],
+      "matched_prediction_indices": [
+        0
+      ],
+      "execution_time_ms": 50670,
+      "token_usage": 4766,
+      "warnings": [
+        "Gitleaks unavailable; built-in credential patterns were used."
+      ]
+    },
+    {
+      "case_id": "05_loop_boundary",
+      "status": "completed",
+      "metrics": {
+        "true_positives": 1,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "finding_count": 1,
+      "findings": [
+        {
+          "file_path": "examples/case_05.py",
+          "line_number": 4,
+          "severity": "MEDIUM",
+          "category": "BUG",
+          "title": "python:PY003 Inclusive loop bound indexes beyond the sequence",
+          "description": "The range includes len(sequence), which is not a valid sequence index.",
+          "evidence": "total += items[index]",
+          "suggested_fix": "Iterate over the sequence directly or use an exclusive upper bound.",
+          "confidence": 0.9,
+          "source": "STATIC_ANALYSIS",
+          "is_deletion_related": false,
+          "id": "15339ec1-8167-4a93-9c05-9306438e20fc"
+        }
+      ],
+      "expected": [
+        {
+          "category": "BUG",
+          "file_path": "examples/case_05.py",
+          "line_number": 4,
+          "severity": "MEDIUM",
+          "is_deletion_related": false
+        }
+      ],
+      "matched_expected_indices": [
+        0
+      ],
+      "matched_prediction_indices": [
+        0
+      ],
+      "execution_time_ms": 47654,
+      "token_usage": 5106,
+      "warnings": [
+        "Gitleaks unavailable; built-in credential patterns were used."
+      ]
+    },
+    {
+      "case_id": "06_unhandled_exception",
+      "status": "completed",
+      "metrics": {
+        "true_positives": 1,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "finding_count": 1,
+      "findings": [
+        {
+          "file_path": "examples/case_06.py",
+          "line_number": 3,
+          "severity": "MEDIUM",
+          "category": "BUG",
+          "title": "parse_quantity raises ValueError on invalid input",
+          "description": "The function documentation states it should return 0 for invalid quantities, yet the implementation directly calls int(raw). Non‑numeric strings or empty strings will raise a ValueError, violating the contract and potentially crashing callers.",
+          "evidence": "3:    return int(raw)",
+          "suggested_fix": "Wrap the conversion in a try/except block and return 0 on failure, e.g.:\n```python\ndef parse_quantity(raw: str):\n    \"\"\"Return 0 for invalid quantities, including nonnumeric strings.\"\"\"\n    try:\n        return int(raw)\n    except (ValueError, TypeError):\n        return 0\n```",
+          "confidence": 0.9,
+          "source": "LLM",
+          "is_deletion_related": false,
+          "id": "edec24fa-1fd5-4ae3-9350-aaa4561fdacc"
+        }
+      ],
+      "expected": [
+        {
+          "category": "BUG",
+          "file_path": "examples/case_06.py",
+          "line_number": 3,
+          "severity": "MEDIUM",
+          "is_deletion_related": false
+        }
+      ],
+      "matched_expected_indices": [
+        0
+      ],
+      "matched_prediction_indices": [
+        0
+      ],
+      "execution_time_ms": 42823,
+      "token_usage": 5281,
+      "warnings": [
+        "Gitleaks unavailable; built-in credential patterns were used."
+      ]
+    },
+    {
+      "case_id": "07_unsafe_deserialization",
+      "status": "completed",
+      "metrics": {
+        "true_positives": 1,
+        "false_positives": 1,
+        "false_negatives": 0,
+        "precision": 0.5,
+        "recall": 1.0,
+        "f1": 0.6666666666666666
+      },
+      "finding_count": 2,
+      "findings": [
+        {
+          "file_path": "examples/case_07.py",
+          "line_number": 4,
+          "severity": "MEDIUM",
+          "category": "SECURITY",
+          "title": "bandit:B301 Pickle and modules that wrap it can be unsafe when used to deserialize untrusted data, possible security issue.",
+          "description": "Pickle and modules that wrap it can be unsafe when used to deserialize untrusted data, possible security issue.",
+          "evidence": "return pickle.loads(body)",
+          "suggested_fix": "Resolve B301; verify the behavior with surrounding code.",
+          "confidence": 0.95,
+          "source": "STATIC_ANALYSIS",
+          "is_deletion_related": false,
+          "id": "492b25fa-f27d-4dfc-bcbd-c9a557caab7c"
+        },
+        {
+          "file_path": "examples/case_07.py",
+          "line_number": 4,
+          "severity": "MEDIUM",
+          "category": "BUG",
+          "title": "Uncaught exception from pickle.loads on malformed input",
+          "description": "pickle.loads will raise exceptions such as `pickle.UnpicklingError`, `EOFError`, or `AttributeError` when the input is not a valid pickle. The function does not catch these exceptions, allowing them to propagate and potentially crash the service when receiving malformed or malicious payloads.",
+          "evidence": "return pickle.loads(body)",
+          "suggested_fix": "Wrap the call in a try/except block catching `pickle.UnpicklingError`, `EOFError`, and `AttributeError`, and return a controlled error response or raise a custom exception. Optionally validate that `body` is of type `bytes` before deserialization.",
+          "confidence": 0.94,
+          "source": "LLM",
+          "is_deletion_related": false,
+          "id": "0a63ceaf-d0aa-458b-b90a-c48c2eea9bea"
+        }
+      ],
+      "expected": [
+        {
+          "category": "SECURITY",
+          "file_path": "examples/case_07.py",
+          "line_number": 4,
+          "severity": "MEDIUM",
+          "is_deletion_related": false
+        }
+      ],
+      "matched_expected_indices": [
+        0
+      ],
+      "matched_prediction_indices": [
+        0
+      ],
+      "execution_time_ms": 48864,
+      "token_usage": 5752,
+      "warnings": [
+        "Gitleaks unavailable; built-in credential patterns were used."
+      ]
+    },
+    {
+      "case_id": "08_input_validation",
+      "status": "completed",
+      "metrics": {
+        "true_positives": 0,
+        "false_positives": 2,
+        "false_negatives": 1,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "finding_count": 2,
+      "findings": [
+        {
+          "file_path": "examples/case_08.py",
+          "line_number": 3,
+          "severity": "MEDIUM",
+          "category": "BUG",
+          "title": "Missing existence checks for source and target accounts",
+          "description": "The function accesses balances[source] and balances[target] without verifying that the provided keys exist in the balances dictionary. This can raise a KeyError at runtime, causing the program to crash.",
+          "evidence": "balances[source] -= amount\nbalances[target] += amount",
+          "suggested_fix": "Add explicit checks to ensure both source and target keys are present in the balances dict before performing the transfer, and raise a clear exception (e.g., KeyError or custom) if they are missing.",
+          "confidence": 0.9,
+          "source": "LLM",
+          "is_deletion_related": false,
+          "id": "38a9c69c-d33c-4a4c-8ca5-ef42d7a2b3d2"
+        },
+        {
+          "file_path": "examples/case_08.py",
+          "line_number": 3,
+          "severity": "MEDIUM",
+          "category": "BUG",
+          "title": "No validation of amount positivity or sufficient source balance",
+          "description": "The function subtracts the amount from the source balance without confirming that the amount is strictly positive or that the source has enough funds. This can result in negative balances or violate the documented contract.",
+          "evidence": "balances[source] -= amount\nbalances[target] += amount",
+          "suggested_fix": "Validate that amount > 0 and that balances[source] >= amount before performing the subtraction; raise ValueError if the checks fail.",
+          "confidence": 0.9,
+          "source": "LLM",
+          "is_deletion_related": false,
+          "id": "bb1d04fa-84ad-4a38-b7a7-89be66b37ab4"
+        }
+      ],
+      "expected": [
+        {
+          "category": "SECURITY",
+          "file_path": "examples/case_08.py",
+          "line_number": 3,
+          "severity": "HIGH",
+          "is_deletion_related": false
+        }
+      ],
+      "matched_expected_indices": [],
+      "matched_prediction_indices": [],
+      "execution_time_ms": 51305,
+      "token_usage": 6252,
+      "warnings": [
+        "Gitleaks unavailable; built-in credential patterns were used."
+      ]
+    },
+    {
+      "case_id": "09_resource_leak",
+      "status": "completed",
+      "metrics": {
+        "true_positives": 1,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "finding_count": 1,
+      "findings": [
+        {
+          "file_path": "examples/case_09.py",
+          "line_number": 4,
+          "severity": "MEDIUM",
+          "category": "PERFORMANCE",
+          "title": "python:PY007 Open file handle is retained globally without closure",
+          "description": "The opened handle escapes into a global container with no close in this function.",
+          "evidence": "OPEN_HANDLES.append(handle)",
+          "suggested_fix": "Use a context manager and retain the data rather than the open handle.",
+          "confidence": 0.9,
+          "source": "STATIC_ANALYSIS",
+          "is_deletion_related": false,
+          "id": "47dd357c-48ff-4b97-bea7-501e8a5ac620"
+        }
+      ],
+      "expected": [
+        {
+          "category": "PERFORMANCE",
+          "file_path": "examples/case_09.py",
+          "line_number": 4,
+          "severity": "MEDIUM",
+          "is_deletion_related": false
+        }
+      ],
+      "matched_expected_indices": [
+        0
+      ],
+      "matched_prediction_indices": [
+        0
+      ],
+      "execution_time_ms": 56728,
+      "token_usage": 6069,
+      "warnings": [
+        "Gitleaks unavailable; built-in credential patterns were used."
+      ]
+    },
+    {
+      "case_id": "10_authentication",
+      "status": "completed",
+      "metrics": {
+        "true_positives": 1,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "finding_count": 1,
+      "findings": [
+        {
+          "file_path": "examples/case_10.py",
+          "line_number": 3,
+          "severity": "HIGH",
+          "category": "SECURITY",
+          "title": "Incorrect authentication logic: returns True on hash mismatch",
+          "description": "The function's docstring states it should return True only when the submitted hash matches the stored hash, but the implementation returns True when `stored_hash != submitted_hash`. This inversion permits unauthorized access.",
+          "evidence": "3: if stored_hash != submitted_hash:\n4:     return True\n5: return False",
+          "suggested_fix": "Change the condition to `if stored_hash == submitted_hash:` and return True in that branch, or swap the return values so that a matching hash returns True and a mismatching hash returns False.",
+          "confidence": 0.95,
+          "source": "LLM",
+          "is_deletion_related": false,
+          "id": "beae0e9e-6339-432a-842e-493c19bb33de"
+        }
+      ],
+      "expected": [
+        {
+          "category": "SECURITY",
+          "file_path": "examples/case_10.py",
+          "line_number": 3,
+          "severity": "HIGH",
+          "is_deletion_related": false
+        }
+      ],
+      "matched_expected_indices": [
+        0
+      ],
+      "matched_prediction_indices": [
+        0
+      ],
+      "execution_time_ms": 46066,
+      "token_usage": 5590,
+      "warnings": [
+        "Gitleaks unavailable; built-in credential patterns were used."
+      ]
+    },
+    {
+      "case_id": "11_plaintext_password",
+      "status": "completed",
+      "metrics": {
+        "true_positives": 1,
+        "false_positives": 1,
+        "false_negatives": 0,
+        "precision": 0.5,
+        "recall": 1.0,
+        "f1": 0.6666666666666666
+      },
+      "finding_count": 2,
+      "findings": [
+        {
+          "file_path": "examples/case_11.py",
+          "line_number": 3,
+          "severity": "HIGH",
+          "category": "SECURITY",
+          "title": "python:PY006 Raw password parameter reaches database storage",
+          "description": "An unhashed password parameter is passed directly to an INSERT password column.",
+          "evidence": "connection.execute(\"INSERT INTO users (name, password) VALUES (?, ?)\", (username, password))",
+          "suggested_fix": "Hash passwords with an appropriate password-hashing function before storage.",
+          "confidence": 0.9,
+          "source": "STATIC_ANALYSIS",
+          "is_deletion_related": false,
+          "id": "decb0e71-a5c0-4ae6-87d4-9a740095b811"
+        },
+        {
+          "file_path": "examples/case_11.py",
+          "line_number": 3,
+          "severity": "MEDIUM",
+          "category": "BUG",
+          "title": "Missing duplicate username check may cause integrity errors",
+          "description": "The function inserts a new user record without first verifying that the username is unique, which can lead to database integrity errors or unintended duplicate accounts if the users table does not enforce a UNIQUE constraint.",
+          "evidence": "connection.execute(\"INSERT INTO users (name, password) VALUES (?, ?)\", (username, password))",
+          "suggested_fix": "Check for an existing user with the same username before inserting, or handle the database UNIQUE constraint exception appropriately (e.g., raise a clear error to the caller).",
+          "confidence": 0.85,
+          "source": "LLM",
+          "is_deletion_related": false,
+          "id": "0fa4ec90-773a-43e9-948c-24e5e4e9c232"
+        }
+      ],
+      "expected": [
+        {
+          "category": "SECURITY",
+          "file_path": "examples/case_11.py",
+          "line_number": 3,
+          "severity": "HIGH",
+          "is_deletion_related": false
+        }
+      ],
+      "matched_expected_indices": [
+        0
+      ],
+      "matched_prediction_indices": [
+        0
+      ],
+      "execution_time_ms": 46038,
+      "token_usage": 5703,
+      "warnings": [
+        "Gitleaks unavailable; built-in credential patterns were used."
+      ]
+    },
+    {
+      "case_id": "12_conditional_logic",
+      "status": "completed",
+      "metrics": {
+        "true_positives": 1,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "finding_count": 1,
+      "findings": [
+        {
+          "file_path": "examples/case_12.py",
+          "line_number": 3,
+          "severity": "MEDIUM",
+          "category": "BUG",
+          "title": "Incorrect logical operator in deletion permission check",
+          "description": "The function is documented to allow deletion when the user is either the owner or an administrator, but the implementation returns `is_owner and is_admin`, which requires both conditions to be true. This will incorrectly deny deletion to legitimate owners who are not admins.",
+          "evidence": "return is_owner and is_admin",
+          "suggested_fix": "Change the logical operator to `or`: `return is_owner or is_admin`.",
+          "confidence": 1.0,
+          "source": "LLM",
+          "is_deletion_related": false,
+          "id": "e7ea87e9-49de-414e-a776-ae39d30f1b3d"
+        }
+      ],
+      "expected": [
+        {
+          "category": "BUG",
+          "file_path": "examples/case_12.py",
+          "line_number": 3,
+          "severity": "MEDIUM",
+          "is_deletion_related": false
+        }
+      ],
+      "matched_expected_indices": [
+        0
+      ],
+      "matched_prediction_indices": [
+        0
+      ],
+      "execution_time_ms": 45907,
+      "token_usage": 5249,
+      "warnings": [
+        "Gitleaks unavailable; built-in credential patterns were used."
+      ]
+    },
+    {
+      "case_id": "13_authorization",
+      "status": "completed",
+      "metrics": {
+        "true_positives": 0,
+        "false_positives": 1,
+        "false_negatives": 1,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "finding_count": 1,
+      "findings": [
+        {
+          "file_path": "examples/case_13.py",
+          "line_number": 6,
+          "severity": "MEDIUM",
+          "category": "BUG",
+          "title": "Delete endpoint returns None for missing user",
+          "description": "When a non‑existent user_id is supplied, the handler returns None, causing FastAPI to respond with a 200 OK and a null body. This hides the fact that the resource was not found and violates typical REST semantics for a DELETE operation.",
+          "evidence": "return USERS.pop(user_id, None)",
+          "suggested_fix": "from fastapi import HTTPException\n\n@app.delete(\"/users/{user_id}\")\ndef delete_user(user_id: int):\n    if user_id in USERS:\n        return USERS.pop(user_id)\n    raise HTTPException(status_code=404, detail=\"User not found\")",
+          "confidence": 0.92,
+          "source": "LLM",
+          "is_deletion_related": false,
+          "id": "83f65f44-33fa-4a36-aa63-e4d1f028ad64"
+        }
+      ],
+      "expected": [
+        {
+          "category": "SECURITY",
+          "file_path": "examples/case_13.py",
+          "line_number": 6,
+          "severity": "HIGH",
+          "is_deletion_related": false
+        }
+      ],
+      "matched_expected_indices": [],
+      "matched_prediction_indices": [],
+      "execution_time_ms": 52992,
+      "token_usage": 5748,
+      "warnings": [
+        "Gitleaks unavailable; built-in credential patterns were used."
+      ]
+    },
+    {
+      "case_id": "14_empty_edge_case",
+      "status": "completed",
+      "metrics": {
+        "true_positives": 1,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "finding_count": 1,
+      "findings": [
+        {
+          "file_path": "examples/case_14.py",
+          "line_number": 3,
+          "severity": "MEDIUM",
+          "category": "BUG",
+          "title": "python:PY004 Empty input can produce a zero divisor",
+          "description": "The divisor is the length of an input sequence; empty input makes it zero.",
+          "evidence": "return sum(values) / len(values)",
+          "suggested_fix": "Handle empty input or explicitly enforce a nonempty precondition.",
+          "confidence": 0.9,
+          "source": "STATIC_ANALYSIS",
+          "is_deletion_related": false,
+          "id": "4ccc1901-99ba-40a4-bede-485a3ba51f63"
+        }
+      ],
+      "expected": [
+        {
+          "category": "BUG",
+          "file_path": "examples/case_14.py",
+          "line_number": 3,
+          "severity": "MEDIUM",
+          "is_deletion_related": false
+        }
+      ],
+      "matched_expected_indices": [
+        0
+      ],
+      "matched_prediction_indices": [
+        0
+      ],
+      "execution_time_ms": 49158,
+      "token_usage": 4942,
+      "warnings": [
+        "Gitleaks unavailable; built-in credential patterns were used."
+      ]
+    },
+    {
+      "case_id": "15_harmless",
+      "status": "completed",
+      "metrics": {
+        "true_positives": 0,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "finding_count": 0,
+      "findings": [],
+      "expected": [],
+      "matched_expected_indices": [],
+      "matched_prediction_indices": [],
+      "execution_time_ms": 46744,
+      "token_usage": 4442,
+      "warnings": [
+        "Gitleaks unavailable; built-in credential patterns were used."
+      ]
+    }
+  ]
+}

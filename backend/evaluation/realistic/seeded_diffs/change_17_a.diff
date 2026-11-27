@@ -1,0 +1,11 @@
+diff --git a/app/service.py b/app/service.py
+--- a/app/service.py
++++ b/app/service.py
+@@ -1,6 +1,4 @@
+-def collect(event, events=None):
++def collect(event, events=[]):
+     """Start a separate event list for every call unless one is supplied."""
+-    if events is None:
+-        events = []
+     events.append(event)
+     return events

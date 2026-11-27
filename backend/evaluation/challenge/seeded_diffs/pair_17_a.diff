@@ -1,0 +1,7 @@
+diff --git a/src/module_17.py b/src/module_17.py
+new file mode 100644
+--- /dev/null
++++ b/src/module_17.py
+@@ -0,0 +1,2 @@
++def fetch(cursor, selector):
++    cursor.execute(f"DELETE FROM records WHERE id={selector}")

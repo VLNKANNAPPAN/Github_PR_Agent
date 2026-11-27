@@ -1,0 +1,8 @@
+diff --git a/demo.py b/demo.py
+new file mode 100644
+--- /dev/null
++++ b/demo.py
+@@ -0,0 +1,3 @@
++import pickle
++def load_record(raw):
++    return pickle.loads(raw)

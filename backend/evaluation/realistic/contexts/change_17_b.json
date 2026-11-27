@@ -1,0 +1,3 @@
+{
+  "app/service.py": "def collect(event, events=None):\n    \"\"\"Start a separate event list for every call unless one is supplied.\"\"\"\n    if events is None:\n        events = []\n    events.append(event)\n    return events\n"
+}

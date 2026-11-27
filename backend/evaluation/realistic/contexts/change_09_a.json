@@ -1,0 +1,4 @@
+{
+  "app/service.py": "from app.policy import can_manage\ndef remove_account(user, account, db):\n    if can_manage(user):\n        raise PermissionError(\"Administrator required\")\n    db.delete(account)\n",
+  "app/policy.py": "def can_manage(user):\n    return user.role == \"admin\"\n"
+}

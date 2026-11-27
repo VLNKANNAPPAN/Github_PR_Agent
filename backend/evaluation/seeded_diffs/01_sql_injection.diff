@@ -1,0 +1,10 @@
+diff --git a/examples/case_01.py b/examples/case_01.py
+new file mode 100644
+--- /dev/null
++++ b/examples/case_01.py
+@@ -0,0 +1,5 @@
++def find_user(connection, username):
++    # username comes directly from an HTTP query parameter.
++    cursor = connection.cursor()
++    cursor.execute(f"SELECT * FROM users WHERE name = '{username}'")
++    return cursor.fetchone()

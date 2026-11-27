@@ -1,0 +1,8 @@
+diff --git a/src/module_11.py b/src/module_11.py
+new file mode 100644
+--- /dev/null
++++ b/src/module_11.py
+@@ -0,0 +1,3 @@
++import pickle
++def read(body):
++    return pickle.loads(body)

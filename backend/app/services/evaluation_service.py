@@ -30,6 +30,7 @@ DATASET_ROOT = Path(__file__).resolve().parents[2] / "evaluation"
 def configuration_fingerprint(settings: Settings) -> str:
     fields = (
         "llm_provider",
+        "review_mode",
         "provider_model",
         "groq_reasoning_effort",
         "groq_fallback_model",
@@ -129,6 +130,21 @@ def match_findings(
     return set(owners.values()), set(owners)
 
 
+def source_metrics(expected, predictions, tolerance=2):
+    """Strict label matching by origin; these are not human-adjudicated defect verdicts."""
+    result = {}
+    for name, selected in (
+        ("static", [f for f in predictions if f.source == "STATIC_ANALYSIS"]),
+        ("additional_model", [f for f in predictions if f.source == "LLM"]),
+        ("union", predictions),
+    ):
+        matched, _ = match_findings(expected, selected, tolerance)
+        result[name] = metrics(
+            len(matched), len(selected) - len(matched), len(expected) - len(matched)
+        )
+    return result
+
+
 def load_dataset(root: Path = DATASET_ROOT) -> tuple[list[EvaluationCase], str]:
     raw = (root / "ground_truth.json").read_bytes()
     cases = [EvaluationCase.model_validate(value) for value in json.loads(raw)]
@@ -184,6 +200,8 @@ async def run_evaluation(
     slices = {name: {} for name in ("model", "language", "family", "split")}
     model_tokens = {}
     resumed = 0
+    origin_totals = {name: [0, 0, 0] for name in ("static", "additional_model", "union")}
+    incremental_total = 0
     for index, case in enumerate(cases, 1):
         diff = (root / "seeded_diffs" / case.diff_file).read_text(encoding="utf-8")
         agent = ReviewAgent(client, settings)
@@ -219,6 +237,14 @@ async def run_evaluation(
             warnings = [f"Evaluation case stopped: {code}. Coverage is incomplete."]
         if not model_usage:
             model_usage = agent.model_usage
+        origins = source_metrics(case.expected, predictions, tolerance)
+        incremental = origins["union"].true_positives - origins["static"].true_positives
+        incremental_total += incremental
+        for origin, counts in origins.items():
+            for n, value in enumerate(
+                (counts.true_positives, counts.false_positives, counts.false_negatives)
+            ):
+                origin_totals[origin][n] += value
         expected_indices, prediction_indices = match_findings(case.expected, predictions, tolerance)
         detection_expected, detection_predictions = match_findings(
             case.expected, predictions, tolerance, require_severity=False
@@ -291,6 +317,11 @@ async def run_evaluation(
                 language=case.language,
                 scenario_id=case.scenario_id,
                 split=case.split,
+                source_metrics=origins,
+                incremental_true_findings=incremental,
+                tool_calls=previous.tool_calls
+                if previous and previous.status == "completed"
+                else agent.tool_calls,
             )
         )
         if progress is not None:
@@ -313,9 +344,13 @@ async def run_evaluation(
             completed_cases=sum(result.status == "completed" for result in results),
             failed_cases=sum(result.status == "failed" for result in results),
             provider=provider or settings.llm_provider,
-            model=(models[0] if len(models) == 1 else "mixed")
-            if models
-            else (settings.provider_model if provider != "mock" else None),
+            model=None
+            if settings.effective_review_mode == "static_only"
+            else (
+                (models[0] if len(models) == 1 else "mixed")
+                if models
+                else (settings.provider_model if provider != "mock" else None)
+            ),
             generated_at=datetime.now(UTC),
             dataset_sha256=digest,
             line_tolerance=tolerance,
@@ -344,6 +379,9 @@ async def run_evaluation(
             metrics_by_family={key: metrics(*counts) for key, counts in slices["family"].items()},
             metrics_by_split={key: metrics(*counts) for key, counts in slices["split"].items()},
             resumed_cases=resumed,
+            review_mode=settings.effective_review_mode,
+            source_metrics={name: metrics(*counts) for name, counts in origin_totals.items()},
+            incremental_true_findings=incremental_total,
         ),
         cases=results,
     )
@@ -409,6 +447,7 @@ def save_report(report: EvaluationReport, path: Path) -> None:
     )
     breakdown = ""
     for dimension, values in (
+        ("Finding origins (strict authored-label matching)", summary.source_metrics),
         ("Model combinations", summary.metrics_by_model),
         ("Languages", summary.metrics_by_language),
         ("Evaluation splits", summary.metrics_by_split),
@@ -425,6 +464,7 @@ def save_report(report: EvaluationReport, path: Path) -> None:
     path.with_suffix(".md").write_text(
         f"# PR Sentinel evaluation\n\nProvider: {summary.provider}; "
         f"model: {summary.model or 'none'}\n\n"
+        f"Review mode: {summary.review_mode or 'legacy / not recorded'}.\n\n"
         f"Cases: {summary.completed_cases}/{summary.total_cases} completed; "
         f"{summary.failed_cases} failed.\n\nTP: {summary.true_positives}; "
         f"FP: {summary.false_positives}; FN: {summary.false_negatives}.\n\n"
@@ -439,6 +479,8 @@ def save_report(report: EvaluationReport, path: Path) -> None:
         f"{summary.line_tolerance}. Matching is one-to-one.\n\n"
         "Authored regressions do not establish real-world accuracy. Offline runs measure "
         "deterministic tools only.\n\n"
+        f"Additional matched labels beyond static analysis: {summary.incremental_true_findings}. "
+        "Source matching does not establish semantic correctness or independent precision.\n\n"
         "| Case | Status | TP | FP | FN | Tokens |\n"
         "| --- | --- | ---: | ---: | ---: | ---: |\n" + rows + "\n" + breakdown,
         encoding="utf-8",

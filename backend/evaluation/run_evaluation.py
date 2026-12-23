@@ -22,6 +22,11 @@ def main() -> int:
     parser.add_argument("--dataset", type=Path, default=DATASET_ROOT / "extended")
     parser.add_argument("--output", type=Path)
     parser.add_argument(
+        "--mode",
+        choices=["static_only", "single_pass", "agent", "agent_with_verifier"],
+        help="Explicit comparison mode; offline defaults to static_only",
+    )
+    parser.add_argument(
         "--resume", action="store_true", help="Reuse all completed cases from a matching checkpoint"
     )
     parser.add_argument("--groq-model")
@@ -30,6 +35,10 @@ def main() -> int:
     args = parser.parse_args()
     try:
         overrides = {"llm_provider": args.provider}
+        if args.mode is not None:
+            overrides["review_mode"] = args.mode
+        elif args.provider == "offline":
+            overrides["review_mode"] = "static_only"
         for argument, setting in (
             ("groq_model", "groq_model"),
             ("max_output_tokens", "max_output_tokens"),
@@ -39,7 +48,9 @@ def main() -> int:
                 overrides[setting] = getattr(args, argument)
         settings = Settings(**overrides)
     except ValidationError:
-        parser.error("Configure the selected provider's API key, or pass --provider offline")
+        parser.error(
+            "Check mode/provider compatibility and configure the selected provider's API key"
+        )
     client = create_llm_client(settings)
     path = args.output or Path(settings.evaluation_results_path)
     checkpoint = path.with_suffix(".checkpoint.json")
@@ -62,7 +73,8 @@ def main() -> int:
             parser.error("Checkpoint provider, dataset, code or configuration does not match")
         completed = {case.case_id: case for case in saved.cases}
     print(
-        f"Evaluating {len(cases)} cases with {args.provider}; resuming "
+        f"Evaluating {len(cases)} cases with {args.provider}/{settings.effective_review_mode}; "
+        "resuming "
         f"{sum(case.status == 'completed' for case in completed.values())} completed cases.",
         flush=True,
     )

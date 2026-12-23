@@ -5,6 +5,8 @@ validated findings, GitHub inline reviews, PostgreSQL persistence, and a React d
 
 **Version 1.2 adds credential/model fallback, per-review model provenance and a 200-case expanded benchmark.**
 Measured results and limits are recorded in [quality policy](docs/QUALITY.md) and [progress](docs/PROGRESS.md).
+Implementation of the reviewed roadmap has started with explicit comparison modes and
+baseline provenance; see the [execution log](docs/PLAN_EXECUTION.md).
 
 ![PR Sentinel dashboard](docs/screenshots/dashboard.jpg)
 

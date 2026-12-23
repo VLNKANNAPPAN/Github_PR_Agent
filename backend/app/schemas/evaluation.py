@@ -1,6 +1,7 @@
 from datetime import datetime
 from typing import Literal
 
+from app.core.config import ReviewMode
 from app.schemas.finding import Category, Finding, Severity
 from app.schemas.provider import ModelUsage
 from pydantic import BaseModel, ConfigDict, Field
@@ -64,6 +65,9 @@ class EvaluationSummary(Metrics):
     metrics_by_family: dict[str, Metrics] = Field(default_factory=dict)
     metrics_by_split: dict[str, Metrics] = Field(default_factory=dict)
     resumed_cases: int = 0
+    review_mode: ReviewMode | None = None
+    source_metrics: dict[str, Metrics] = Field(default_factory=dict)
+    incremental_true_findings: int | None = Field(default=None, ge=0)
 
 
 class CaseResult(BaseModel):
@@ -85,6 +89,9 @@ class CaseResult(BaseModel):
     language: str = ""
     scenario_id: str = ""
     split: str = ""
+    source_metrics: dict[str, Metrics] = Field(default_factory=dict)
+    incremental_true_findings: int | None = Field(default=None, ge=0)
+    tool_calls: int | None = Field(default=None, ge=0)
 
 
 class EvaluationReport(BaseModel):

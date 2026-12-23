@@ -1,0 +1,314 @@
+{
+  "schema_version": 1,
+  "generated_at": "2026-12-23T13:30:08.601534+00:00",
+  "historical_revision": "28ba56a3a55c97a443fe6a8d1c670d19e10e3a82",
+  "historical_artifacts": [
+    {
+      "path": "docs/evaluation/diagnostics/context-provider-failure.json",
+      "sha256": "9a9abc4ec1cdc526d2ef3916ca58e90b7e2cc0798ff065dfe24ddb7761f764a9",
+      "bytes": 1622
+    },
+    {
+      "path": "docs/evaluation/diagnostics/context-timeout.json",
+      "sha256": "8b316810783ac94b223115954efcdba96462f054f0c0d91e80024a7606eb3a0a",
+      "bytes": 2151
+    },
+    {
+      "path": "docs/evaluation/diagnostics/groq-quota.json",
+      "sha256": "6c137dd20b8403ba3302817d577050d3085599c8f19d836997a2d0f9a5de070d",
+      "bytes": 314
+    },
+    {
+      "path": "docs/evaluation/groq-initial.json",
+      "sha256": "ba6ee0e7080992192a5195eb0686941f1f799b1656ef5b6c275bb75056a18f61",
+      "bytes": 29360,
+      "reported_identity": {
+        "provider": "groq",
+        "model": "openai/gpt-oss-120b",
+        "total_cases": 15,
+        "completed_cases": 15,
+        "failed_cases": 0,
+        "dataset_sha256": "cfd35433c84b263f163cadb803339de8ce193d15df41ea67fd94bddb019091d0",
+        "pipeline_sha256": "e9b8e4006233df46a760d04f4f8aafa41ae0d6d52c47257462ee1341c48491f7",
+        "configuration_sha256": "4b4a44d783813fc221e89a2142f6c83b542573b48c12bf2f0b61a6fd79d1571a"
+      }
+    },
+    {
+      "path": "docs/evaluation/groq-initial.md",
+      "sha256": "964f6f6a7b631fa4fbcff3a068c7dc2225cc6860afe4be9d1c8f6f0ea65a11fc",
+      "bytes": 393
+    },
+    {
+      "path": "docs/evaluation/groq-realistic.json",
+      "sha256": "1c380eeeb1e557b58e8f573af57f13262f33ee620317574b4a1e0bad663eaf73",
+      "bytes": 34262,
+      "reported_identity": {
+        "provider": "groq",
+        "model": "openai/gpt-oss-120b",
+        "total_cases": 40,
+        "completed_cases": 0,
+        "failed_cases": 40,
+        "dataset_sha256": "f2091c6eb01898938443f6ddd00afcb9a839d4dc7e952cc05c0b1bd49953383d",
+        "pipeline_sha256": "99578364105e3ed0add9c12456ba31e53f5af707874aa6c75067918e718bce20",
+        "configuration_sha256": "4b4a44d783813fc221e89a2142f6c83b542573b48c12bf2f0b61a6fd79d1571a"
+      }
+    },
+    {
+      "path": "docs/evaluation/groq-realistic.md",
+      "sha256": "f2d6f549d3fdb61270085dd44dc4d038488dc3b7b5e801bf7423668c50bd44a1",
+      "bytes": 2381
+    },
+    {
+      "path": "docs/evaluation/groq-v1.1.json",
+      "sha256": "a4c7dc9fcd4e08ff76d6f60b263c8784b497c38a91d3ba5aac7877bf3d65b0f8",
+      "bytes": 25951,
+      "reported_identity": {
+        "provider": "groq",
+        "model": "openai/gpt-oss-120b",
+        "total_cases": 15,
+        "completed_cases": 15,
+        "failed_cases": 0,
+        "dataset_sha256": "cfd35433c84b263f163cadb803339de8ce193d15df41ea67fd94bddb019091d0",
+        "pipeline_sha256": "d64efcbf9de6668b6f6c0abde47b2b2f7f35d62792c6ef5a01cbc24f5a9c7ee0",
+        "configuration_sha256": "4b4a44d783813fc221e89a2142f6c83b542573b48c12bf2f0b61a6fd79d1571a"
+      }
+    },
+    {
+      "path": "docs/evaluation/groq-v1.1.md",
+      "sha256": "e57dd4c058b8e9798da27634533c89db50c8c56210630817df8b72d6045c75c6",
+      "bytes": 1553
+    },
+    {
+      "path": "docs/evaluation/offline-baseline.json",
+      "sha256": "9f1584dedc94af62ebe8ed5f94c4b6f56bd606f0188e86aa99869dd1380f7085",
+      "bytes": 14827,
+      "reported_identity": {
+        "provider": "offline",
+        "model": null,
+        "total_cases": 15,
+        "completed_cases": 15,
+        "failed_cases": 0,
+        "dataset_sha256": "cfd35433c84b263f163cadb803339de8ce193d15df41ea67fd94bddb019091d0",
+        "pipeline_sha256": null,
+        "configuration_sha256": null
+      }
+    },
+    {
+      "path": "docs/evaluation/offline-baseline.md",
+      "sha256": "c33d421801a7bc09f007f17b8148505571767e9433e100a3371487ee357456d7",
+      "bytes": 381
+    },
+    {
+      "path": "docs/evaluation/offline-challenge-v1.2.json",
+      "sha256": "fede963abd8b8bc3adc224335cb5866f5599033c7194db1783e7e2013b251ee5",
+      "bytes": 50583,
+      "reported_identity": {
+        "provider": "offline",
+        "model": null,
+        "total_cases": 40,
+        "completed_cases": 40,
+        "failed_cases": 0,
+        "dataset_sha256": "aff9706c89e73bc8d7b3757927d2129ce43bd057afebb7d298bfdaccfe80fb4b",
+        "pipeline_sha256": "68d6c4b6395c65d65751804d639d60c28fd20b2b0295eb0d508f7a3b046d60bd",
+        "configuration_sha256": "8d5d592c02a0eb7303af522e89aef86bde6eb4a5e4cb0790768de13cdba77f70"
+      }
+    },
+    {
+      "path": "docs/evaluation/offline-challenge-v1.2.md",
+      "sha256": "79063d5354d079a79e4eb8b98f230880d806dd78afb279aa2c167742bd1d629a",
+      "bytes": 2590
+    },
+    {
+      "path": "docs/evaluation/offline-challenge.json",
+      "sha256": "e85a786eff141a555cd0e8ac3aeefe4c488fc4ac15711d8851c337877c94c951",
+      "bytes": 42527,
+      "reported_identity": {
+        "provider": "offline",
+        "model": null,
+        "total_cases": 40,
+        "completed_cases": 40,
+        "failed_cases": 0,
+        "dataset_sha256": "aff9706c89e73bc8d7b3757927d2129ce43bd057afebb7d298bfdaccfe80fb4b",
+        "pipeline_sha256": "99578364105e3ed0add9c12456ba31e53f5af707874aa6c75067918e718bce20",
+        "configuration_sha256": "4091521a0380c8a89e23fb838f2b988ce73ddef4ce603f69fb45ff73f0d91043"
+      }
+    },
+    {
+      "path": "docs/evaluation/offline-challenge.md",
+      "sha256": "6a90cc4aa6e58ccdc5aa456bfd987df4b694f63e73dfa1480454a37e6a69bea0",
+      "bytes": 2409
+    },
+    {
+      "path": "docs/evaluation/offline-extended-v1.2.json",
+      "sha256": "80d5d4b5d2198c24eac36836f59e228f1526822c2c3a919fd1772e8231c1100d",
+      "bytes": 207866,
+      "reported_identity": {
+        "provider": "offline",
+        "model": null,
+        "total_cases": 200,
+        "completed_cases": 200,
+        "failed_cases": 0,
+        "dataset_sha256": "042e6d39098cf2f520b03b0292eaa83802b3d94765570c05013aa71d65f12958",
+        "pipeline_sha256": "68d6c4b6395c65d65751804d639d60c28fd20b2b0295eb0d508f7a3b046d60bd",
+        "configuration_sha256": "8d5d592c02a0eb7303af522e89aef86bde6eb4a5e4cb0790768de13cdba77f70"
+      }
+    },
+    {
+      "path": "docs/evaluation/offline-extended-v1.2.md",
+      "sha256": "08df63c5f53c1196f236a3429f67bbde51acd6da4d41017290afe54c5ca894ef",
+      "bytes": 12677
+    },
+    {
+      "path": "docs/evaluation/offline-original-v1.2.json",
+      "sha256": "801bb79d7285ccdaf37f8602bb2e1c4491835acb57b1f0a0560ebcd65e4985d2",
+      "bytes": 23011,
+      "reported_identity": {
+        "provider": "offline",
+        "model": null,
+        "total_cases": 15,
+        "completed_cases": 15,
+        "failed_cases": 0,
+        "dataset_sha256": "cfd35433c84b263f163cadb803339de8ce193d15df41ea67fd94bddb019091d0",
+        "pipeline_sha256": "68d6c4b6395c65d65751804d639d60c28fd20b2b0295eb0d508f7a3b046d60bd",
+        "configuration_sha256": "8d5d592c02a0eb7303af522e89aef86bde6eb4a5e4cb0790768de13cdba77f70"
+      }
+    },
+    {
+      "path": "docs/evaluation/offline-original-v1.2.md",
+      "sha256": "502f707840c16c3d63bc69f898f37f68ea715b3bdfe185b943f2f104459190dd",
+      "bytes": 1669
+    },
+    {
+      "path": "docs/evaluation/offline-realistic-v1.2.json",
+      "sha256": "9e05378fe7a541be229c05b44ea930ea329f4cdff8c188c972e916a56a0158d8",
+      "bytes": 41347,
+      "reported_identity": {
+        "provider": "offline",
+        "model": null,
+        "total_cases": 40,
+        "completed_cases": 40,
+        "failed_cases": 0,
+        "dataset_sha256": "f2091c6eb01898938443f6ddd00afcb9a839d4dc7e952cc05c0b1bd49953383d",
+        "pipeline_sha256": "68d6c4b6395c65d65751804d639d60c28fd20b2b0295eb0d508f7a3b046d60bd",
+        "configuration_sha256": "8d5d592c02a0eb7303af522e89aef86bde6eb4a5e4cb0790768de13cdba77f70"
+      }
+    },
+    {
+      "path": "docs/evaluation/offline-realistic-v1.2.md",
+      "sha256": "4465dbe24fe83800df69a53ae6f3203c1bb4342761e7ddf68ca4028d022f3aef",
+      "bytes": 2670
+    },
+    {
+      "path": "docs/evaluation/offline-realistic.json",
+      "sha256": "753201aa838bd8e320dc42dd725ecb1e404285db372601e828358368351f5277",
+      "bytes": 33258,
+      "reported_identity": {
+        "provider": "offline",
+        "model": null,
+        "total_cases": 40,
+        "completed_cases": 40,
+        "failed_cases": 0,
+        "dataset_sha256": "f2091c6eb01898938443f6ddd00afcb9a839d4dc7e952cc05c0b1bd49953383d",
+        "pipeline_sha256": "99578364105e3ed0add9c12456ba31e53f5af707874aa6c75067918e718bce20",
+        "configuration_sha256": "4091521a0380c8a89e23fb838f2b988ce73ddef4ce603f69fb45ff73f0d91043"
+      }
+    },
+    {
+      "path": "docs/evaluation/offline-realistic.md",
+      "sha256": "45b55a8db532482c811dc9717d273ce4e4dc1cd4cfc146b08dbf682901be5422",
+      "bytes": 2489
+    },
+    {
+      "path": "docs/evaluation/offline-v1.1.json",
+      "sha256": "10432205d4cc272191963f8049754318dd4e7d1d1aba83fe0791bc699be42924",
+      "bytes": 19708,
+      "reported_identity": {
+        "provider": "offline",
+        "model": null,
+        "total_cases": 15,
+        "completed_cases": 15,
+        "failed_cases": 0,
+        "dataset_sha256": "cfd35433c84b263f163cadb803339de8ce193d15df41ea67fd94bddb019091d0",
+        "pipeline_sha256": "99578364105e3ed0add9c12456ba31e53f5af707874aa6c75067918e718bce20",
+        "configuration_sha256": "4091521a0380c8a89e23fb838f2b988ce73ddef4ce603f69fb45ff73f0d91043"
+      }
+    },
+    {
+      "path": "docs/evaluation/offline-v1.1.md",
+      "sha256": "6f57ee451c32b254d845ad9f2d14f40aa006b045d71809e16305f4bf833a5ace",
+      "bytes": 1489
+    },
+    {
+      "path": "docs/evaluation/release-gate.json",
+      "sha256": "fe90bf00466ea474a50fdad4ee08d98b1be9449e02d2dd9c54c9e3d46d2a0b2a",
+      "bytes": 311
+    }
+  ],
+  "current_pipeline_sha256": "cff79c8d9efca1f35e64535588b3e6b7a9253a6a923d19169e9c427849a4e14c",
+  "current_datasets": [
+    {
+      "name": "original",
+      "sha256": "cfd35433c84b263f163cadb803339de8ce193d15df41ea67fd94bddb019091d0",
+      "cases": 15,
+      "positive_cases": 14,
+      "negative_cases": 1,
+      "splits": {
+        "": 15
+      }
+    },
+    {
+      "name": "challenge",
+      "sha256": "aff9706c89e73bc8d7b3757927d2129ce43bd057afebb7d298bfdaccfe80fb4b",
+      "cases": 40,
+      "positive_cases": 20,
+      "negative_cases": 20,
+      "splits": {
+        "": 40
+      }
+    },
+    {
+      "name": "realistic",
+      "sha256": "f2091c6eb01898938443f6ddd00afcb9a839d4dc7e952cc05c0b1bd49953383d",
+      "cases": 40,
+      "positive_cases": 20,
+      "negative_cases": 20,
+      "splits": {
+        "": 40
+      }
+    },
+    {
+      "name": "extended",
+      "sha256": "042e6d39098cf2f520b03b0292eaa83802b3d94765570c05013aa71d65f12958",
+      "cases": 200,
+      "positive_cases": 100,
+      "negative_cases": 100,
+      "splits": {
+        "development": 118,
+        "holdout": 54,
+        "validation": 28
+      }
+    }
+  ],
+  "environment": {
+    "python": "3.13.1",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "packages": {
+      "pytest": "9.2.0",
+      "pytest-asyncio": "1.5.0",
+      "ruff": "0.17.6",
+      "bandit": "1.9.4",
+      "pydantic": "2.14.4",
+      "fastapi": "0.165.0"
+    },
+    "lockfiles": {
+      "backend/requirements.lock.txt": "8f2aa78451b0b2f159b2d53cd8c280e353bb9cd87bef10a7f5c437eaf3a83a57",
+      "backend/requirements-dev.lock.txt": "639a132d4f02d75d786b86ac3c46be95a9bc4864846071b11fc361ab19ce74ae"
+    }
+  },
+  "limitations": [
+    "Historical hashes identify committed artifacts, not newly reproduced live runs.",
+    "Offline runs use real analyzers; mocks do not prove live integration.",
+    "Current pipeline identity may include uncommitted implementation changes.",
+    "No provider calls or GitHub review publication are performed by this command."
+  ]
+}

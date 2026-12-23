@@ -37,6 +37,7 @@ class ReviewAgent:
         self.pending: list[FindingDraft] = []
         self.reviewed_batches = 0
         self.model_usage: list[ModelUsage] = []
+        self.tool_calls = 0
 
     async def run(
         self,
@@ -55,9 +56,27 @@ class ReviewAgent:
         registry = registry or ToolRegistry(files, self.settings, redactor)
         try:
             async with asyncio.timeout(self.settings.review_timeout_seconds):
-                if self.settings.deterministic_preflight:
+                if self.settings.deterministic_preflight or self.settings.review_mode is not None:
                     for tool in ("run_python_analysis", "run_ruff", "run_bandit", "scan_secrets"):
                         await registry.execute(tool, "{}")
+                if self.settings.review_mode == "static_only":
+                    findings = validate_findings(
+                        AgentOutput(summary="Static review", findings=[]),
+                        files,
+                        redactor,
+                        registry.observed_findings,
+                    )
+                    return AgentResult(
+                        "Static analysis finished. No LLM analysis was performed.",
+                        findings,
+                        sorted(registry.warnings),
+                        0,
+                        complete=not any(r.status == "error" for r in registry.cache.values()),
+                    )
+                if self.settings.review_mode == "agent_with_verifier" and not hasattr(
+                    self.client, "verify"
+                ):
+                    raise AgentError("The selected client does not support verification")
                 return await self._review_batches(files, metadata, redactor, registry)
         except (TimeoutError, ProviderError, ValueError, AgentError) as exc:
             reason = (
@@ -88,6 +107,8 @@ class ReviewAgent:
                     complete=False,
                 )
             raise AgentError("Review stopped due to provider, validation or budget limits") from exc
+        finally:
+            self.tool_calls = registry.calls
 
     @staticmethod
     def _observed(files, registry):
@@ -264,10 +285,25 @@ class ReviewAgent:
                     ),
                 }
             )
-        definitions = registry.definitions()
+        single_pass = self.settings.review_mode == "single_pass"
+        if single_pass:
+            messages.append(
+                {
+                    "role": "user",
+                    "content": (
+                        "Review the deterministic context bundle in one structured output. "
+                        "No tools are available. State limitations when context is missing."
+                    ),
+                }
+            )
+            if not context_complete:
+                registry.warnings.add(
+                    "Single-pass context is incomplete or exceeds the bundle budget."
+                )
+        definitions = [] if single_pass else registry.definitions()
         charged_tokens = self.token_usage
         call_ids: set[str] = set()
-        for _ in range(self.settings.max_tool_iterations):
+        for _ in range(1 if single_pass else self.settings.max_tool_iterations):
             # UTF-8 byte length is a deliberately conservative token estimate, with framing reserve.
             metered = getattr(self.client, "uses_provider_tokens", True)
             estimated_input = (
@@ -276,14 +312,22 @@ class ReviewAgent:
             remaining = self.settings.max_token_budget - charged_tokens - estimated_input
             if remaining < 256:
                 raise AgentError("Token budget exhausted")
-            response = await self.client.complete(
-                messages, definitions, min(self.settings.max_output_tokens, remaining)
-            )
+            direct_output = single_pass and hasattr(self.client, "finalize")
+            if direct_output:
+                response = await self.client.finalize(
+                    messages, min(self.settings.max_output_tokens, remaining)
+                )
+            else:
+                response = await self.client.complete(
+                    messages, definitions, min(self.settings.max_output_tokens, remaining)
+                )
             self.token_usage += response.token_usage
             charged_tokens += response.token_usage or estimated_input
             if self.token_usage > self.settings.max_token_budget:
                 raise AgentError("Provider exceeded token budget")
             if response.tool_calls:
+                if single_pass:
+                    raise AgentError("Single-pass output requested tools")
                 if len(response.tool_calls) + registry.calls > self.settings.max_tool_calls:
                     raise AgentError("Tool call budget exhausted")
                 messages.append(
@@ -319,7 +363,7 @@ class ReviewAgent:
                 # context and a READY-only turn would consume provider quota without new evidence.
                 if not (hasattr(self.client, "finalize") and context_complete):
                     continue
-            if hasattr(self.client, "finalize"):
+            if hasattr(self.client, "finalize") and not direct_output:
                 estimated_input = len(json.dumps([messages, definitions]).encode()) + 1024
                 remaining = self.settings.max_token_budget - charged_tokens - estimated_input
                 if remaining < 256:
@@ -336,7 +380,12 @@ class ReviewAgent:
                     response.content or "", files, redactor, self._observed(files, registry)
                 )
                 self.pending = list(output.findings)
-                if self.settings.verification_pass and hasattr(self.client, "verify"):
+                verify = (
+                    self.settings.review_mode == "agent_with_verifier"
+                    if self.settings.review_mode is not None
+                    else self.settings.verification_pass
+                )
+                if verify and hasattr(self.client, "verify"):
                     estimated_input = (
                         len(json.dumps([messages, output.model_dump(mode="json")]).encode()) + 1024
                     )

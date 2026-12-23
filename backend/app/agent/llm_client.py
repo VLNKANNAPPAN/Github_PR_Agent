@@ -438,6 +438,8 @@ class GroqRoutingClient(GroqClient):
 
 
 def create_llm_client(settings: Settings) -> LLMClient:
+    if settings.review_mode == "static_only":
+        return OfflineClient()
     if settings.llm_provider == "groq":
         return GroqRoutingClient(settings)
     return OfflineClient() if settings.llm_provider == "offline" else OpenAIClient(settings)

@@ -92,6 +92,7 @@ class CaseResult(BaseModel):
     source_metrics: dict[str, Metrics] = Field(default_factory=dict)
     incremental_true_findings: int | None = Field(default=None, ge=0)
     tool_calls: int | None = Field(default=None, ge=0)
+    evidence_ledger: dict = Field(default_factory=dict)
 
 
 class EvaluationReport(BaseModel):

@@ -44,6 +44,7 @@ def configuration_fingerprint(settings: Settings) -> str:
         "model_batch_bytes",
         "max_file_bytes",
         "max_context_bytes",
+        "max_evidence_bytes",
         "review_timeout_seconds",
         "provider_timeout_seconds",
         "tool_timeout_seconds",
@@ -68,6 +69,7 @@ def pipeline_fingerprint() -> str:
         root / "schemas/evaluation.py",
         root / "services/evaluation_service.py",
         root / "core/quality.py",
+        root / "core/report_io.py",
     ]
     for path in sorted(paths):
         digest.update(path.relative_to(root).as_posix().encode())
@@ -322,6 +324,9 @@ async def run_evaluation(
                 tool_calls=previous.tool_calls
                 if previous and previous.status == "completed"
                 else agent.tool_calls,
+                evidence_ledger=previous.evidence_ledger
+                if previous and previous.status == "completed"
+                else agent.evidence_ledger,
             )
         )
         if progress is not None:

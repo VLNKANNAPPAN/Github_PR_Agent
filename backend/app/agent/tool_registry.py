@@ -2,6 +2,7 @@ import asyncio
 import logging
 from time import perf_counter
 
+from app.agent.evidence import EvidenceLedger
 from app.agent.tools.context_retriever import ContextRequest, ContextRetriever
 from app.agent.tools.diff_parser import ChangedFile
 from app.agent.tools.security_scanner import SecretScanner
@@ -39,6 +40,8 @@ class ToolRegistry:
         self.files = files
         self.settings = settings
         self.redactor = redactor
+        self.ledger = EvidenceLedger(redactor, settings.max_evidence_bytes)
+        self.ledger.add_diff(files)
         self.context = context or ContextRetriever(
             files, redactor, max_file_bytes=settings.max_file_bytes
         )
@@ -98,6 +101,57 @@ class ToolRegistry:
         ]
 
     async def execute(self, name: str, arguments: str) -> ToolResult:
+        started = perf_counter()
+        parsed = None
+        if name in self.inputs:
+            try:
+                parsed = self.inputs[name][0].model_validate_json(arguments).model_dump()
+            except ValueError:
+                pass
+        cached = name in self.cache
+        try:
+            result = await self._execute(name, arguments)
+        except BaseException:
+            self.ledger.record(
+                "tool_call",
+                tool=name[:100],
+                arguments=parsed,
+                status="interrupted_or_budget_exhausted",
+            )
+            raise
+        artifact_id = f"tool:{self.calls}"
+        if name in {"retrieve_file_context", "analyze_code_context"} and result.status == "ok":
+            retained = self.ledger.add_context(
+                result.data["file_path"],
+                result.data["lines"],
+                artifact_id=artifact_id,
+                complete=False,
+                reason="requested_context_excerpt",
+            )
+        else:
+            retained = self.ledger.add(
+                artifact_id,
+                kind="tool_result",
+                payload=result.model_dump(mode="json"),
+                reason="cached_result" if cached else "tool_execution",
+                locator=name[:100],
+            )
+        self.ledger.record(
+            "tool_call",
+            tool=name[:100],
+            arguments=parsed,
+            status=result.status,
+            artifact_id=retained,
+            cached=cached,
+            duration_ms=int((perf_counter() - started) * 1000),
+        )
+        if retained:
+            result.data["evidence_artifact_id"] = retained
+        if self.ledger.truncated:
+            self.warnings.add("Evidence ledger budget exhausted; missing evidence cannot be cited.")
+        return result
+
+    async def _execute(self, name: str, arguments: str) -> ToolResult:
         if self.calls >= self.settings.max_tool_calls:
             raise ValueError("Tool call budget exhausted")
         self.calls += 1
@@ -141,6 +195,19 @@ class ToolRegistry:
             result = ToolResult.model_validate(
                 redact_tree(result.model_dump(mode="json"), self.redactor)
             )
+            if name in {"run_ruff", "run_bandit", "run_python_analysis", "scan_secrets"}:
+                identity = self.ledger.add(
+                    f"analyzer:{name}",
+                    kind="analyzer",
+                    payload=result.model_dump(mode="json"),
+                    reason="observed_diagnostic_not_confirmed_defect",
+                    locator=name,
+                )
+                if identity:
+                    for finding in result.findings:
+                        self.ledger.observations.setdefault(finding.model_dump_json(), []).append(
+                            identity
+                        )
             if name == "run_bandit" and "run_python_analysis" in self.cache:
                 proofs = self.cache["run_python_analysis"].data.get("sql_proofs", [])
                 result.findings = [

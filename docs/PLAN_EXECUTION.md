@@ -67,8 +67,9 @@ The local 28-case interim Groq report/progress edits predate this work and are p
 outside this commit; they are not a completed 200-case comparison or a passing release gate.
 No resume percentages were added.
 
-Next is P-02: typed contract/trigger/impact/introduction fields, evidence ledger and migration.
-Then P-03/P-04 add pinned revision context and typed investigation tools. The constrained
+P-02 is now implemented: typed contract/trigger/impact/introduction fields, an evidence
+ledger, migration and inspectable dashboard assessments. See the [evidence contract](EVIDENCE_CONTRACT.md).
+Next, P-03/P-04 add pinned revision context and typed investigation tools. The constrained
 witness runner, durable workers, publication changes and hosted advisory demonstration
 remain later work. Production release thresholds are unchanged.
 
@@ -93,3 +94,16 @@ their prior strict TP/FP/FN counts.
 Each Markdown report has a matching JSON artifact containing per-case findings and identity
 hashes. The Extended static baseline still misses 94/100 labelled defects and does not meet
 the production release policy. Passing execution checks does not change that outcome.
+
+## P-02 verification
+
+P-02 adds structured hypotheses, acquired-source citations, a redacted bounded ledger,
+server-assigned assessment labels, migration `0005`, cause-based consolidation and an
+inspectable dashboard. [Implementation and evidence](EVIDENCE_CONTRACT.md) distinguish
+schema/source checks from semantic correctness and reproduction.
+
+The final local run passed 200 backend tests (one Windows skip), 11 frontend tests, builds,
+lint, formatting, dependency checks and SQLite migration/reversibility checks. All 295
+offline cases completed with identical static findings and zero provider tokens. The
+initial run and final verification are recorded separately; no historical report was
+overwritten. No new live model evaluation or GitHub review publication was performed.

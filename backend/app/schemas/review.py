@@ -56,6 +56,7 @@ class Review(BaseModel):
     findings: list[Finding]
     warnings: list[str]
     model_usage: list[ModelUsage] = Field(default_factory=list)
+    evidence_ledger: dict = Field(default_factory=dict)
     execution_time_ms: int
     token_usage: int
     created_at: datetime

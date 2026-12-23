@@ -14,7 +14,7 @@ from app.services.review_service import ReviewFailed, ReviewService, serialize_r
 from fastapi import APIRouter, Depends, HTTPException, Query, Request
 from fastapi.responses import JSONResponse
 from sqlalchemy import func, select
-from sqlalchemy.orm import Session
+from sqlalchemy.orm import Session, defer
 
 router = APIRouter(prefix="/reviews", tags=["reviews"], dependencies=[Depends(require_api_key)])
 DB = Annotated[Session, Depends(get_session)]
@@ -101,7 +101,7 @@ def list_reviews(
 ):
     if since and until and since.timestamp() > until.timestamp():
         raise HTTPException(status_code=422, detail="since must precede until")
-    query = select(ReviewRecord)
+    query = select(ReviewRecord).options(defer(ReviewRecord.evidence_ledger))
     if repository:
         query = query.where(ReviewRecord.repository == repository)
     if severity:
@@ -117,7 +117,7 @@ def list_reviews(
         .limit(page_size)
     ).all()
     return ReviewPage(
-        items=[serialize_review(record) for record in records],
+        items=[serialize_review(record, include_evidence=False) for record in records],
         total=total,
         page=page,
         page_size=page_size,

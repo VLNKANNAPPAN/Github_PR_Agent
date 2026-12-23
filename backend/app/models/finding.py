@@ -1,4 +1,4 @@
-from sqlalchemy import Boolean, Float, ForeignKey, Integer, String, Text
+from sqlalchemy import JSON, Boolean, Float, ForeignKey, Integer, String, Text, text
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
 from app.core.database import Base
@@ -22,4 +22,12 @@ class FindingRecord(Base):
     is_deletion_related: Mapped[bool] = mapped_column(
         Boolean, default=False, server_default="false"
     )
+    hypothesis: Mapped[dict | None] = mapped_column(JSON, nullable=True)
+    verification_label: Mapped[str] = mapped_column(
+        String(30), default="unverified", server_default="unverified"
+    )
+    structural_validated: Mapped[bool] = mapped_column(
+        Boolean, default=False, server_default="false"
+    )
+    observation_ids: Mapped[list] = mapped_column(JSON, default=list, server_default=text("'[]'"))
     review: Mapped["ReviewRecord"] = relationship(back_populates="findings")  # noqa: F821

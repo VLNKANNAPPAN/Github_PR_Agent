@@ -141,8 +141,95 @@ describe("API-connected dashboard pages", () => {
     );
     expect(await screen.findByText("Unsafe input")).toBeInTheDocument();
     expect(screen.getByText("eval(input)")).toBeInTheDocument();
-    expect(screen.getByText("90% confidence")).toBeInTheDocument();
+    expect(screen.getByText("90% analyzer confidence")).toBeInTheDocument();
     expect(screen.getByText("Partial context")).toBeInTheDocument();
+  });
+  it("labels a false division probe as structural evidence without semantic or reproduction proof", async () => {
+    vi.mocked(api.review).mockResolvedValue({
+      ...review,
+      findings: [
+        {
+          ...review.findings[0],
+          title: "Division by zero probe",
+          evidence: "value = 3 / 1",
+          source: "LLM",
+          structural_validated: true,
+          verification_label: "unverified",
+          hypothesis: null,
+        },
+      ],
+    } as never);
+    render(
+      <MemoryRouter initialEntries={["/reviews/review-1"]}>
+        <Routes>
+          <Route path="/reviews/:id" element={<ReviewDetails />} />
+        </Routes>
+      </MemoryRouter>,
+    );
+    expect(
+      await screen.findByText("Division by zero probe"),
+    ).toBeInTheDocument();
+    expect(
+      screen.getByText(/Unverified finding · Structural checks passed/),
+    ).toHaveTextContent("Semantic correctness unverified · Not reproduced");
+    expect(screen.getByText("90% model self-assessment")).toBeInTheDocument();
+  });
+  it("exposes source citations and the investigation ledger without claiming reproduction", async () => {
+    const ref = {
+      artifact_id: "diff:auth.py",
+      side: "head",
+      start_line: 3,
+      end_line: 3,
+      quote: "eval(input)",
+    };
+    vi.mocked(api.review).mockResolvedValue({
+      ...review,
+      findings: [
+        {
+          ...review.findings[0],
+          source: "LLM",
+          structural_validated: true,
+          verification_label: "source_backed",
+          hypothesis: {
+            contract: "Keep input as data",
+            contract_provenance: [ref],
+            trigger: "External expression",
+            impact: "May execute",
+            introduced_by_change: "Added eval",
+            changed_statement: ref,
+            supporting_evidence: [],
+            symbol: "module",
+            causal_mechanism: "Input reaches eval",
+            alternatives_considered: ["No sanitizer supplied"],
+          },
+        },
+      ],
+      evidence_ledger: {
+        schema_version: 1,
+        artifacts: [],
+        events: [{ kind: "tool_call" }],
+        head_revision: "a".repeat(40),
+        base_revision: null,
+        truncated: false,
+        limitations: [],
+      },
+    } as never);
+    render(
+      <MemoryRouter initialEntries={["/reviews/review-1"]}>
+        <Routes>
+          <Route path="/reviews/:id" element={<ReviewDetails />} />
+        </Routes>
+      </MemoryRouter>,
+    );
+    expect(
+      await screen.findByText(/Source-backed hypothesis/),
+    ).toHaveTextContent("Not reproduced");
+    expect(
+      screen.getByText("Inspect hypothesis and source citations"),
+    ).toBeInTheDocument();
+    expect(screen.getAllByText(/diff:auth.py/).length).toBeGreaterThan(0);
+    expect(screen.getByText("Evidence ledger")).toBeInTheDocument();
+    expect(screen.getByText(/"tool_call"/)).toBeInTheDocument();
   });
   it("submits a diff and navigates to its persisted review", async () => {
     vi.mocked(api.analyze).mockResolvedValue(review as never);

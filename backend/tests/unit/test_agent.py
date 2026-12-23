@@ -44,6 +44,26 @@ def draft(**updates):
         source="LLM",
     )
     data.update(updates)
+    if "hypothesis" not in updates:
+        ref = dict(
+            artifact_id=f"diff:{data['file_path']}",
+            side="head",
+            start_line=data["line_number"],
+            end_line=data["line_number"],
+            quote=data["evidence"],
+        )
+        data["hypothesis"] = dict(
+            contract="External input must remain data (scripted structural fixture).",
+            contract_provenance=[ref],
+            trigger="An external expression reaches this statement.",
+            impact="It may execute with process privileges.",
+            introduced_by_change="The added statement evaluates the external expression.",
+            changed_statement=ref,
+            supporting_evidence=[],
+            symbol="module",
+            causal_mechanism="External data reaches eval",
+            alternatives_considered=[],
+        )
     return data
 
 

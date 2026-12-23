@@ -38,6 +38,7 @@ class ReviewAgent:
         self.reviewed_batches = 0
         self.model_usage: list[ModelUsage] = []
         self.tool_calls = 0
+        self.evidence_ledger = {}
 
     async def run(
         self,
@@ -47,9 +48,34 @@ class ReviewAgent:
         registry: ToolRegistry | None = None,
     ) -> AgentResult:
         token = MODEL_USAGE.set(self.model_usage)
+        registry = registry or ToolRegistry(files, self.settings, redactor)
+        registry.ledger.head_revision = metadata.get("commit_sha")
+        registry.ledger.base_revision = metadata.get("comparison_base_sha")
         try:
-            return await self._run(files, metadata, redactor, registry)
+            result = await self._run(files, metadata, redactor, registry)
+            registry.ledger.record(
+                "final_assessment",
+                findings=[
+                    {
+                        "id": str(f.id),
+                        "verification_label": f.verification_label,
+                        "structural_validated": f.structural_validated,
+                        "observation_ids": f.observation_ids,
+                    }
+                    for f in result.findings
+                ],
+                semantic_correctness="not_established",
+                reproduction="not_performed",
+            )
+            if registry.ledger.truncated:
+                result.complete = False
+                result.warnings = sorted(
+                    set(result.warnings)
+                    | {"Evidence ledger budget exhausted; inspectable coverage is incomplete."}
+                )
+            return result
         finally:
+            self.evidence_ledger = registry.ledger.snapshot()
             MODEL_USAGE.reset(token)
 
     async def _run(self, files, metadata, redactor, registry) -> AgentResult:
@@ -65,6 +91,7 @@ class ReviewAgent:
                         files,
                         redactor,
                         registry.observed_findings,
+                        registry.ledger,
                     )
                     return AgentResult(
                         "Static analysis finished. No LLM analysis was performed.",
@@ -90,6 +117,7 @@ class ReviewAgent:
                     files,
                     redactor,
                     registry.observed_findings,
+                    registry.ledger,
                 )
                 return AgentResult(
                     "Partial review: AI analysis did not complete. Validated findings "
@@ -160,7 +188,9 @@ class ReviewAgent:
             )
             self.pending = []
             self.retained.extend(
-                FindingDraft.model_validate(finding.model_dump(exclude={"id"}))
+                FindingDraft.model_validate(
+                    finding.model_dump(include=set(FindingDraft.model_fields))
+                )
                 for finding in result.findings
                 if finding.source == "LLM"
             )
@@ -177,6 +207,7 @@ class ReviewAgent:
             files,
             redactor,
             registry.observed_findings,
+            registry.ledger,
         )
         return AgentResult(summary, findings, sorted(registry.warnings), self.token_usage, complete)
 
@@ -237,6 +268,14 @@ class ReviewAgent:
             if path in batch_paths:
                 covered.add(path)
         context_complete = batch_paths <= covered and set(eligible) <= (set(bundle) | covered)
+        for path, source in bundle.items():
+            registry.ledger.add_context(
+                path,
+                [{"number": n, "content": text} for n, text in enumerate(source.splitlines(), 1)],
+                complete=True,
+            )
+        for path in set(eligible) - (set(bundle) | covered):
+            registry.ledger.record("exclusion", path=path, reason="context_bundle_budget")
         messages = [
             {"role": "system", "content": SYSTEM_PROMPT},
             {
@@ -301,6 +340,17 @@ class ReviewAgent:
                     "Single-pass context is incomplete or exceeds the bundle budget."
                 )
         definitions = [] if single_pass else registry.definitions()
+        messages.append(
+            {
+                "role": "user",
+                "content": json.dumps(
+                    {
+                        "acquired_evidence": registry.ledger.manifest(),
+                        "instruction": "Cite acquired artifact IDs with exact source ranges.",
+                    }
+                ),
+            }
+        )
         charged_tokens = self.token_usage
         call_ids: set[str] = set()
         for _ in range(1 if single_pass else self.settings.max_tool_iterations):
@@ -377,7 +427,11 @@ class ReviewAgent:
                     raise AgentError("Provider exceeded token budget")
             try:
                 output, rejected = parse_findings_independently(
-                    response.content or "", files, redactor, self._observed(files, registry)
+                    response.content or "",
+                    files,
+                    redactor,
+                    self._observed(files, registry),
+                    registry.ledger,
                 )
                 self.pending = list(output.findings)
                 verify = (
@@ -399,13 +453,22 @@ class ReviewAgent:
                     charged_tokens += response.token_usage or estimated_input
                     if self.token_usage > self.settings.max_token_budget:
                         raise AgentError("Provider exceeded token budget")
-                    output, rejected = parse_findings_independently(
-                        response.content or "", files, redactor, self._observed(files, registry)
+                    output, verifier_rejected = parse_findings_independently(
+                        response.content or "",
+                        files,
+                        redactor,
+                        self._observed(files, registry),
+                        registry.ledger,
+                        phase="model_verifier",
                     )
+                    rejected += verifier_rejected
                 findings = validate_findings(
-                    output, files, redactor, self._observed(files, registry)
+                    output, files, redactor, self._observed(files, registry), registry.ledger
                 )
             except (ValueError, ValidationError):
+                registry.ledger.record(
+                    "validation", outcome="retry", reason="invalid_final_envelope_or_validation"
+                )
                 # Do not echo malformed model text or exception inputs back to the provider/logs.
                 messages.append(
                     {

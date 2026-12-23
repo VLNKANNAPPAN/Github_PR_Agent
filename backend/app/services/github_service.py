@@ -310,7 +310,11 @@ def review_payload(review: Review, files: list[ChangedFile], metadata: list[dict
             f"**{finding.severity} · {finding.title}**\n\n{finding.description}\n\n"
             f"Evidence:\n```text\n{finding.evidence}\n```\n\n"
             f"Suggested fix: {finding.suggested_fix}\n\n"
-            f"Confidence: {finding.confidence:.0%} · {finding.source}"
+            f"{finding.verification_label} · Structural checks: "
+            f"{'passed' if finding.structural_validated else 'not recorded'}. "
+            "Semantic correctness unverified; not reproduced.\n\n"
+            f"{'Model self-assessment' if finding.source == 'LLM' else 'Analyzer confidence'}: "
+            f"{finding.confidence:.0%} · {finding.source}"
         )
         if (
             not finding.is_deletion_related

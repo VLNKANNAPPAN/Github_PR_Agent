@@ -65,6 +65,16 @@ def strict_schema(value):
     return result
 
 
+def review_output_schema():
+    # Stored historical findings may lack a hypothesis; new provider outputs may not.
+    schema = strict_schema(AgentOutput.model_json_schema())
+    schema["$defs"]["Source"]["enum"] = ["LLM"]
+    schema["$defs"]["FindingDraft"]["properties"]["hypothesis"] = {
+        "$ref": "#/$defs/RegressionHypothesis"
+    }
+    return schema
+
+
 def duration_seconds(value: str) -> float:
     return sum(
         float(number) * {"ms": 0.001, "s": 1, "m": 60, "h": 3600}[unit]
@@ -357,10 +367,9 @@ class GroqClient:
             "json_schema": {
                 "name": "review_output",
                 "strict": True,
-                "schema": strict_schema(AgentOutput.model_json_schema()),
+                "schema": review_output_schema(),
             },
         }
-        payload["response_format"]["json_schema"]["schema"]["$defs"]["Source"]["enum"] = ["LLM"]
         return await self._request(payload)
 
     async def verify(
@@ -472,7 +481,7 @@ class OpenAIClient:
                 "json_schema": {
                     "name": "review_output",
                     "strict": True,
-                    "schema": strict_schema(AgentOutput.model_json_schema()),
+                    "schema": review_output_schema(),
                 },
             },
         }

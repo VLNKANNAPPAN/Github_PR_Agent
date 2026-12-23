@@ -22,7 +22,7 @@ class ReviewFailed(RuntimeError):
         self.review_id = review_id
 
 
-def serialize_review(record: ReviewRecord) -> Review:
+def serialize_review(record: ReviewRecord, *, include_evidence: bool = True) -> Review:
     findings = [
         Finding(**{name: getattr(finding, name) for name in Finding.model_fields})
         for finding in record.findings
@@ -39,6 +39,7 @@ def serialize_review(record: ReviewRecord) -> Review:
         findings=findings,
         warnings=record.warnings,
         model_usage=record.model_usage or [],
+        evidence_ledger=(record.evidence_ledger or {}) if include_evidence else {},
         execution_time_ms=record.execution_time_ms,
         token_usage=record.token_usage,
         created_at=record.created_at.replace(tzinfo=UTC)
@@ -121,6 +122,7 @@ class ReviewService:
         record.execution_time_ms = int((perf_counter() - start) * 1000)
         record.token_usage = agent.token_usage
         record.model_usage = [event.model_dump(mode="json") for event in agent.model_usage]
+        record.evidence_ledger = agent.evidence_ledger
         self.session.add(record)
         self.session.commit()
         logger.info(

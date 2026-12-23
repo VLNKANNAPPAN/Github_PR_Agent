@@ -9,11 +9,12 @@ from app.agent.tools.static_analyzer import StaticAnalyzer
 from app.schemas.finding import FindingDraft
 from app.utils.redaction import Redactor
 
+from backend.tests.unit.test_agent import draft
 from backend.tests.unit.test_tools import new_file
 
 
 def finding(path="a.py", line=1):
-    return dict(
+    return draft(
         file_path=path,
         line_number=line,
         severity="HIGH",

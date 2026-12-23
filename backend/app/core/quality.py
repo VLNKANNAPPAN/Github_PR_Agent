@@ -2,6 +2,7 @@ from datetime import UTC, datetime, timedelta
 from pathlib import Path
 
 from app.core.config import Settings
+from app.core.report_io import read_report_bytes
 from app.schemas.evaluation import EvaluationReport
 from app.services.evaluation_service import (
     DATASET_ROOT,
@@ -123,9 +124,7 @@ def assert_production_quality(settings: Settings) -> None:
         return
     try:
         path = Path(settings.production_evaluation_report)
-        if path.stat().st_size > 2_000_000:
-            raise ValueError("Oversized report")
-        report = EvaluationReport.model_validate_json(path.read_text(encoding="utf-8"))
+        report = EvaluationReport.model_validate_json(read_report_bytes(path))
         errors = release_errors(report, settings)
     except (OSError, ValueError):
         raise RuntimeError("Production requires a valid live evaluation report") from None

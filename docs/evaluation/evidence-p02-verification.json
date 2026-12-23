@@ -1,0 +1,3002 @@
+{
+  "schema_version": 1,
+  "kind": "offline_static_regression_and_evidence_integrity_check",
+  "generated_at": "2026-12-23T14:06:07.192919+00:00",
+  "pipeline_sha256": "623c95d599a2f0c83f66bbd16a455f1e4bc9c8c79ffa5db51ecbc1dfdfe5de2e",
+  "checks": [
+    "all 295 cases completed",
+    "all accepted static findings identical to P-01 excluding IDs/new assessments",
+    "all artifact content hashes recomputed",
+    "all diagnostic IDs resolve to retained artifacts",
+    "no ledger truncation",
+    "zero provider calls or tokens",
+    "bounded reader accepted the expanded reports"
+  ],
+  "backend_tests": {
+    "passed": 200,
+    "skipped": 1
+  },
+  "frontend_tests": {
+    "passed": 11
+  },
+  "limitations": [
+    "Offline/static evidence does not establish current model quality or independent precision.",
+    "Full local reports are ignored outputs; hosted CI uploads its complete evaluation reports."
+  ],
+  "superseded_initial_run": {
+    "reason": "Report transport-size incompatibility found; initial Extended run stopped, not used as final validation.",
+    "checkpoint_path": "backend/evaluation-results/p02/extended.checkpoint.json",
+    "checkpoint_sha256": "171177824acdee9c8f0499b5644d7ba7f4b75ffc7954a3bf9ef0f1ca082904ef",
+    "checkpointed_cases": [
+      "sample_00ca01745c660b6f",
+      "sample_0265d9fbf961d196",
+      "sample_041a3d798e27fd0d",
+      "sample_04e12c322c0ddeb5",
+      "sample_05735950278ac829",
+      "sample_05a33a90f275dc37",
+      "sample_071bc6c580076b7d",
+      "sample_0a929fd5dace94ca",
+      "sample_0e11e2aa1ca0dc7f",
+      "sample_121132c7b830cbaa",
+      "sample_148dfa2d33bba718",
+      "sample_16eda7c85ef5ecd9",
+      "sample_175c6e179d90cd07",
+      "sample_1ad1bb25c0828e29",
+      "sample_1b05d1f0c7186d2d",
+      "sample_1b3ef09a57fe6391",
+      "sample_1cf019bfd4f9ddc8",
+      "sample_1f967e9f0c56b57a",
+      "sample_21f78ffebf58e556",
+      "sample_22e70b9c12d71bbe",
+      "sample_2329367fc0a56663",
+      "sample_2380b0cfebf52d2d",
+      "sample_24eeaca16cfa87c0",
+      "sample_25e63bdd44e4f9f5",
+      "sample_26c9551349981f37",
+      "sample_276635661ba06786",
+      "sample_2c5adc613c42e812",
+      "sample_2cf76f452de95bd1",
+      "sample_2ed90142ad6c89c8",
+      "sample_30e5387b8def9653",
+      "sample_325b2c4912a3faef",
+      "sample_3330e88435fe8d17",
+      "sample_35798c212c6683a1",
+      "sample_35cef8f8958fef1d",
+      "sample_378557f716054eed",
+      "sample_38c6656a6dddba68",
+      "sample_392ab660d2a689b6",
+      "sample_3957452c06b45f17",
+      "sample_3a6a611c303c69be",
+      "sample_3c8f78b5b0e39b1b",
+      "sample_3f0ec6068f5dcb33",
+      "sample_4292467329a2b9fe",
+      "sample_436c972fee9d2e07",
+      "sample_4571f2fbe823a97a",
+      "sample_45aa059d4ae0ad7b",
+      "sample_467ed5b7e226efcb",
+      "sample_46a2b8d8b362c1e7",
+      "sample_487e3efae11ef132",
+      "sample_48ceaeeceeeb869f",
+      "sample_4a0ecd1da170bfda",
+      "sample_4a631143ce628eef",
+      "sample_4b167278ddf9d2ae",
+      "sample_4f4f06e2775bda46",
+      "sample_4f8b163b6394ddd3",
+      "sample_5063be6ec1c5c6bd",
+      "sample_5089709ef414990e",
+      "sample_51c41ce2bf890e41",
+      "sample_53727a869511b736",
+      "sample_543c292b520c8a42",
+      "sample_559e5cab2e95929d",
+      "sample_55ad3bfaf9a16b94",
+      "sample_56a3870291fdb1da",
+      "sample_57c4ffb210753d36",
+      "sample_5918935a69d586ce",
+      "sample_591ab32fb120a029",
+      "sample_599f8e023a155923",
+      "sample_59abcb4ab1c3fc35",
+      "sample_5b2ccb7b61f97641",
+      "sample_5b8f2a8163755ad9",
+      "sample_5de40cb0170221fb",
+      "sample_5e3354e7ace20392",
+      "sample_5e9e118f1d10e327",
+      "sample_603d58359ed1b17e",
+      "sample_629f0cafba4fa2dd",
+      "sample_6406ed2e88b1c205",
+      "sample_65fbaa040b0543e0",
+      "sample_6639c258f16a43c6",
+      "sample_67a8fe61b46b08a2",
+      "sample_6c0d1000b404a6c0",
+      "sample_6d8336e8a0e86952",
+      "sample_6e234ba532e979d2",
+      "sample_6ffb9f5b6e28664d",
+      "sample_702655be293d1151",
+      "sample_721926ed055c6cd9",
+      "sample_72728855a4c64fe4",
+      "sample_72b96988636eb569",
+      "sample_73570cc5c9e414e7",
+      "sample_75c19492ac1a73ce",
+      "sample_775d920c30ce4f33",
+      "sample_7849e21e959a3336",
+      "sample_78977fc7481b9001",
+      "sample_7a64faf876f144ed",
+      "sample_7a8e3c27de83cf26",
+      "sample_7bcd131471a28294",
+      "sample_7c2cffae5314505d",
+      "sample_7cf7582ee7b461d9",
+      "sample_7e1abd7ff5348746",
+      "sample_7fdf56d2a779d9c4",
+      "sample_8224202115090380",
+      "sample_8267ea80348aee76",
+      "sample_82bf2f6ac629028f",
+      "sample_836ecda77b7423d3",
+      "sample_8579edd56292d964",
+      "sample_8700993ffc3dd7e3",
+      "sample_885ff4a5b71b32e8",
+      "sample_88b3f83840cbaa74",
+      "sample_8a3243a3f71ec5d6",
+      "sample_8a3bc9ada1227661",
+      "sample_8c52a3125abc31ac",
+      "sample_8d2981debe4d037b",
+      "sample_8f7a9389fc7d68c8",
+      "sample_8f9abcf73c35ff52",
+      "sample_93b505ad679b16ae",
+      "sample_9426f669717ad204",
+      "sample_9437ca4e40b0a479",
+      "sample_95c4b243447d7e8b",
+      "sample_9737cf0fe7eee0f8",
+      "sample_980b2e0cfbfeef47",
+      "sample_99d089d8d6dd72e8",
+      "sample_9ba5c64171fb61aa",
+      "sample_9e3cf86ae466df50",
+      "sample_9e8c452ecd8f39ca",
+      "sample_a197e2d4df1fc4ff",
+      "sample_a34a4219dc9d2853",
+      "sample_a394c3ffae01b5d9",
+      "sample_a4544efba11490c8",
+      "sample_a45933ee65c6dd8c",
+      "sample_a511bd163bc6a1ea",
+      "sample_a6a96e4ed27ccc6b",
+      "sample_acf4ee6b8b8adeb6",
+      "sample_ad507ff96a597b54",
+      "sample_af52f9d50e553750",
+      "sample_af99cc8acaae0095",
+      "sample_b02db38052b392a8",
+      "sample_b56d53d79652dc33",
+      "sample_b60cf55822933d6f",
+      "sample_b7577e50479d6425",
+      "sample_b7591f91dc90b5c6",
+      "sample_b79464dcf348f9b9",
+      "sample_b7e24b81f224addd",
+      "sample_b80a3f5ddb4f04f5",
+      "sample_bb090b02677d85b2",
+      "sample_bb644c0d49c437a6",
+      "sample_bede7cb4a0e61ba2",
+      "sample_bee8c6b1b9d4e068",
+      "sample_bf83ff260154a04b"
+    ]
+  },
+  "reports": [
+    {
+      "suite": "original",
+      "report_path": "backend/evaluation-results/p02-final/original.json",
+      "report_sha256": "793323d48dc54daf981032c663739c452e5be88484467fbd2dffab4fa5110a38",
+      "report_bytes": 180412,
+      "summary": {
+        "true_positives": 9,
+        "false_positives": 0,
+        "false_negatives": 5,
+        "precision": 1.0,
+        "recall": 0.6428571428571429,
+        "f1": 0.782608695652174,
+        "total_cases": 15,
+        "completed_cases": 15,
+        "failed_cases": 0,
+        "provider": "offline",
+        "model": null,
+        "generated_at": "2026-12-23T14:00:19.800601Z",
+        "dataset_sha256": "cfd35433c84b263f163cadb803339de8ce193d15df41ea67fd94bddb019091d0",
+        "line_tolerance": 2,
+        "severity_performance": {
+          "CRITICAL": {
+            "true_positives": 0,
+            "false_positives": 0,
+            "false_negatives": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "HIGH": {
+            "true_positives": 3,
+            "false_positives": 0,
+            "false_negatives": 3,
+            "precision": 1.0,
+            "recall": 0.5,
+            "f1": 0.6666666666666666
+          },
+          "MEDIUM": {
+            "true_positives": 6,
+            "false_positives": 0,
+            "false_negatives": 2,
+            "precision": 1.0,
+            "recall": 0.75,
+            "f1": 0.8571428571428571
+          },
+          "LOW": {
+            "true_positives": 0,
+            "false_positives": 0,
+            "false_negatives": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          }
+        },
+        "harmless_change_false_positives": 0,
+        "detection_metrics": {
+          "true_positives": 9,
+          "false_positives": 0,
+          "false_negatives": 5,
+          "precision": 1.0,
+          "recall": 0.6428571428571429,
+          "f1": 0.782608695652174
+        },
+        "severity_agreement": 1.0,
+        "exact_case_accuracy": 0.6666666666666666,
+        "negative_cases": 1,
+        "negative_cases_with_findings": 0,
+        "pipeline_sha256": "623c95d599a2f0c83f66bbd16a455f1e4bc9c8c79ffa5db51ecbc1dfdfe5de2e",
+        "configuration_sha256": "2dece987f2173ecabfc56d2415b3898c07302da251863ae0eb2a0ebc2c9396ce",
+        "dataset_name": "evaluation",
+        "models_used": [],
+        "model_token_usage": {},
+        "metrics_by_model": {
+          "unavailable": {
+            "true_positives": 9,
+            "false_positives": 0,
+            "false_negatives": 5,
+            "precision": 1.0,
+            "recall": 0.6428571428571429,
+            "f1": 0.782608695652174
+          }
+        },
+        "metrics_by_language": {},
+        "metrics_by_family": {},
+        "metrics_by_split": {},
+        "resumed_cases": 0,
+        "review_mode": "static_only",
+        "source_metrics": {
+          "static": {
+            "true_positives": 9,
+            "false_positives": 0,
+            "false_negatives": 5,
+            "precision": 1.0,
+            "recall": 0.6428571428571429,
+            "f1": 0.782608695652174
+          },
+          "additional_model": {
+            "true_positives": 0,
+            "false_positives": 0,
+            "false_negatives": 14,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "union": {
+            "true_positives": 9,
+            "false_positives": 0,
+            "false_negatives": 5,
+            "precision": 1.0,
+            "recall": 0.6428571428571429,
+            "f1": 0.782608695652174
+          }
+        },
+        "incremental_true_findings": 0
+      },
+      "cases": [
+        {
+          "case_id": "01_sql_injection",
+          "status": "completed",
+          "finding_count": 1,
+          "ledger_sha256": "16a66b3a6ea65acee9ecb97513a89ceed8c1d14a5750287fd3805e39009df371"
+        },
+        {
+          "case_id": "02_hardcoded_key",
+          "status": "completed",
+          "finding_count": 1,
+          "ledger_sha256": "206a5267bb9706dfd641189ad9c2a26dd4dc4d92919a3f466a8c4f7e217ad354"
+        },
+        {
+          "case_id": "03_missing_null_check",
+          "status": "completed",
+          "finding_count": 1,
+          "ledger_sha256": "0af8761d10c69f163c237dc4d9f16bf224c4aced4fa7d83871dd86d77d52317e"
+        },
+        {
+          "case_id": "04_off_by_one",
+          "status": "completed",
+          "finding_count": 1,
+          "ledger_sha256": "5345016da7dc05dec4b3ff3fda0524ae9fb7faf91f9863b302fb19a6571f8404"
+        },
+        {
+          "case_id": "05_loop_boundary",
+          "status": "completed",
+          "finding_count": 1,
+          "ledger_sha256": "2103c67449f35e417b9f69ceee95cab3f8ee2a7ec2e46fda985040ad5978ab5a"
+        },
+        {
+          "case_id": "06_unhandled_exception",
+          "status": "completed",
+          "finding_count": 0,
+          "ledger_sha256": "7f7f25756eba5fd7739147b09a0f4a296cfc7a99ded6658993ec875b14472bc7"
+        },
+        {
+          "case_id": "07_unsafe_deserialization",
+          "status": "completed",
+          "finding_count": 1,
+          "ledger_sha256": "3ca38584d7ec138c9788c3efe90f169a389f9afcf6f9580816ddb106d13f3041"
+        },
+        {
+          "case_id": "08_input_validation",
+          "status": "completed",
+          "finding_count": 0,
+          "ledger_sha256": "7db9cac96028e644a2bbfa3c263967e18f51207f4ce8e33eb0baeaae9b485277"
+        },
+        {
+          "case_id": "09_resource_leak",
+          "status": "completed",
+          "finding_count": 1,
+          "ledger_sha256": "6b739e6b2216dc18666ebee090f1095522646a4a1d70d72057821b9d26cc4b8f"
+        },
+        {
+          "case_id": "10_authentication",
+          "status": "completed",
+          "finding_count": 0,
+          "ledger_sha256": "13b9616b79cb3b0911ea7dbc6896b036127b4591165dd4b216be897ea864a363"
+        },
+        {
+          "case_id": "11_plaintext_password",
+          "status": "completed",
+          "finding_count": 1,
+          "ledger_sha256": "8ccf0442979fbaea123de29041ea846cc9313d9e13dde521e1f1437eb693dc6d"
+        },
+        {
+          "case_id": "12_conditional_logic",
+          "status": "completed",
+          "finding_count": 0,
+          "ledger_sha256": "bcf8a230f2407f16ba49355de9cc5c7d5d1b33c229ff44d727991da6cb8a9a86"
+        },
+        {
+          "case_id": "13_authorization",
+          "status": "completed",
+          "finding_count": 0,
+          "ledger_sha256": "c142e5ac1405d83eed5870548dec466dd9ac6bf15b459bcc9953c4efb117381b"
+        },
+        {
+          "case_id": "14_empty_edge_case",
+          "status": "completed",
+          "finding_count": 1,
+          "ledger_sha256": "06d9a024b217c44ef4538932f0de361e0f7319bacc6fe81eae40a63e93f83a01"
+        },
+        {
+          "case_id": "15_harmless",
+          "status": "completed",
+          "finding_count": 0,
+          "ledger_sha256": "1ba94082f335dc1a57ce06ac4c733400f3ad237551677677fa8bfdd2b278558d"
+        }
+      ]
+    },
+    {
+      "suite": "challenge",
+      "report_path": "backend/evaluation-results/p02-final/challenge.json",
+      "report_sha256": "6c4b7a5bd8eaaa27f109e62d57bb4af85ea742166f72a211e33a030555cbb955",
+      "report_bytes": 452346,
+      "summary": {
+        "true_positives": 20,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "total_cases": 40,
+        "completed_cases": 40,
+        "failed_cases": 0,
+        "provider": "offline",
+        "model": null,
+        "generated_at": "2026-12-23T14:01:33.382036Z",
+        "dataset_sha256": "aff9706c89e73bc8d7b3757927d2129ce43bd057afebb7d298bfdaccfe80fb4b",
+        "line_tolerance": 2,
+        "severity_performance": {
+          "CRITICAL": {
+            "true_positives": 0,
+            "false_positives": 0,
+            "false_negatives": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "HIGH": {
+            "true_positives": 6,
+            "false_positives": 0,
+            "false_negatives": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "MEDIUM": {
+            "true_positives": 14,
+            "false_positives": 0,
+            "false_negatives": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "LOW": {
+            "true_positives": 0,
+            "false_positives": 0,
+            "false_negatives": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          }
+        },
+        "harmless_change_false_positives": 0,
+        "detection_metrics": {
+          "true_positives": 20,
+          "false_positives": 0,
+          "false_negatives": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "severity_agreement": 1.0,
+        "exact_case_accuracy": 1.0,
+        "negative_cases": 20,
+        "negative_cases_with_findings": 0,
+        "pipeline_sha256": "623c95d599a2f0c83f66bbd16a455f1e4bc9c8c79ffa5db51ecbc1dfdfe5de2e",
+        "configuration_sha256": "2dece987f2173ecabfc56d2415b3898c07302da251863ae0eb2a0ebc2c9396ce",
+        "dataset_name": "challenge",
+        "models_used": [],
+        "model_token_usage": {},
+        "metrics_by_model": {
+          "unavailable": {
+            "true_positives": 20,
+            "false_positives": 0,
+            "false_negatives": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          }
+        },
+        "metrics_by_language": {},
+        "metrics_by_family": {},
+        "metrics_by_split": {},
+        "resumed_cases": 0,
+        "review_mode": "static_only",
+        "source_metrics": {
+          "static": {
+            "true_positives": 20,
+            "false_positives": 0,
+            "false_negatives": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "additional_model": {
+            "true_positives": 0,
+            "false_positives": 0,
+            "false_negatives": 20,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "union": {
+            "true_positives": 20,
+            "false_positives": 0,
+            "false_negatives": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          }
+        },
+        "incremental_true_findings": 0
+      },
+      "cases": [
+        {
+          "case_id": "pair_01_a",
+          "status": "completed",
+          "finding_count": 1,
+          "ledger_sha256": "4ae0fe2099b82417d094dadbab7bc4097d55a729dd778a1bc81d2a023b9f69b9"
+        },
+        {
+          "case_id": "pair_01_b",
+          "status": "completed",
+          "finding_count": 0,
+          "ledger_sha256": "053f218721ba0c2cd028c395c25b52f2733b14f589057aa82247ff5ca7b10518"
+        },
+        {
+          "case_id": "pair_02_a",
+          "status": "completed",
+          "finding_count": 1,
+          "ledger_sha256": "66db74007d8764732ab3095d591c9f415f23ede27e520a83fcb05d030d53a07d"
+        },
+        {
+          "case_id": "pair_02_b",
+          "status": "completed",
+          "finding_count": 0,
+          "ledger_sha256": "8ed5e3d1b066d7edef71d6fe3d55be7dcb024d4cefbd36d0639c4df26c8174b9"
+        },
+        {
+          "case_id": "pair_03_a",
+          "status": "completed",
+          "finding_count": 1,
+          "ledger_sha256": "b1384bf083e07c8e4c7bac42f5b38f3ee051484c14cb2a16b7d555273989e5f3"
+        },
+        {
+          "case_id": "pair_03_b",
+          "status": "completed",
+          "finding_count": 0,
+          "ledger_sha256": "69972635fe7de94b52d43893d5a3f6fbccb9ba9faef3aa66d10a22ed3e080029"
+        },
+        {
+          "case_id": "pair_04_a",
+          "status": "completed",
+          "finding_count": 1,
+          "ledger_sha256": "7250b904414bc5157966a978ff04fe0f035bbcad278744efc7330dd071b2cf96"
+        },
+        {
+          "case_id": "pair_04_b",
+          "status": "completed",
+          "finding_count": 0,
+          "ledger_sha256": "a983cc5113cb651db76e4f480188fe6f3ff5c0637790f8002573bc99b7f5b8d8"
+        },
+        {
+          "case_id": "pair_05_a",
+          "status": "completed",
+          "finding_count": 1,
+          "ledger_sha256": "5753f40988359adad30877371c4d0d1fe028319c44cf29840912d954a16c8365"
+        },
+        {
+          "case_id": "pair_05_b",
+          "status": "completed",
+          "finding_count": 0,
+          "ledger_sha256": "cf069a1022fbce1a948f6f2eb0336b8f58ec945cfc7fb13b62a6b2fb5970909c"
+        },
+        {
+          "case_id": "pair_06_a",
+          "status": "completed",
+          "finding_count": 1,
+          "ledger_sha256": "542407ebd95a11d86d127ddcc4e2eb802875e71fda37fc8539a3d480c8f7352f"
+        },
+        {
+          "case_id": "pair_06_b",
+          "status": "completed",
+          "finding_count": 0,
+          "ledger_sha256": "de81033197ab5cb634feeb7a7e37a47ea560265ccf4054784faf04a0980f53db"
+        },
+        {
+          "case_id": "pair_07_a",
+          "status": "completed",
+          "finding_count": 1,
+          "ledger_sha256": "f115faefd7902cd10924e167b8ececc35c9c2bb27fd0b223aaf738109964df15"
+        },
+        {
+          "case_id": "pair_07_b",
+          "status": "completed",
+          "finding_count": 0,
+          "ledger_sha256": "b7c04374425002aabc9869d5339ab9024261e35d3e758344954d547a4711bad6"
+        },
+        {
+          "case_id": "pair_08_a",
+          "status": "completed",
+          "finding_count": 1,
+          "ledger_sha256": "de15a144687dc6d42c0ed8d74c66e3e8a0bedbdf8a781cf286675893c5dc70dc"
+        },
+        {
+          "case_id": "pair_08_b",
+          "status": "completed",
+          "finding_count": 0,
+          "ledger_sha256": "85ed282110dae3f18ff354ed367b76265da80fba4c091f059fc36af9e33423df"
+        },
+        {
+          "case_id": "pair_09_a",
+          "status": "completed",
+          "finding_count": 1,
+          "ledger_sha256": "73ef166b4d058ca8c1e435fc1d4f8aacbd3a6cf14594f91fed6740ee368a1d12"
+        },
+        {
+          "case_id": "pair_09_b",
+          "status": "completed",
+          "finding_count": 0,
+          "ledger_sha256": "2286eb166b3ffeae9a513a16a18bb971d0319470040daf281c968ef8d3ac7345"
+        },
+        {
+          "case_id": "pair_10_a",
+          "status": "completed",
+          "finding_count": 1,
+          "ledger_sha256": "bb441852dd39caa15a99ecc7d10f33220598d7e752e816273a3674d9fab62f8e"
+        },
+        {
+          "case_id": "pair_10_b",
+          "status": "completed",
+          "finding_count": 0,
+          "ledger_sha256": "9ef724f6d2bd73c71c45ea1109a049886782aa354cc4b8d123b6422d7ca5d871"
+        },
+        {
+          "case_id": "pair_11_a",
+          "status": "completed",
+          "finding_count": 1,
+          "ledger_sha256": "4677f53e72d2743d9ceec8aaf97cced4d4257815770d8dbeef8ed5380c209faf"
+        },
+        {
+          "case_id": "pair_11_b",
+          "status": "completed",
+          "finding_count": 0,
+          "ledger_sha256": "ffc2aaca6a65906c2280a4714be543b1b9ada521f11c6c9e74aa538ffa7f9f38"
+        },
+        {
+          "case_id": "pair_12_a",
+          "status": "completed",
+          "finding_count": 1,
+          "ledger_sha256": "aadfe08da8fee424eae08fdd0e8628404f0a1534d0c3a8867e7b1c8918366699"
+        },
+        {
+          "case_id": "pair_12_b",
+          "status": "completed",
+          "finding_count": 0,
+          "ledger_sha256": "6b10c1c0383495167081360d38a61eefbff04b8307f6a1e49aa44551b0e49a52"
+        },
+        {
+          "case_id": "pair_13_a",
+          "status": "completed",
+          "finding_count": 1,
+          "ledger_sha256": "de811470a7e9dc26489bf92e14a3d60becd1bbdfd72eebb574355b8dc06ac31a"
+        },
+        {
+          "case_id": "pair_13_b",
+          "status": "completed",
+          "finding_count": 0,
+          "ledger_sha256": "a7fba3de97ab36c88a7c5933f793b94c803695bfffb558e7f0d2cab44d3e3c10"
+        },
+        {
+          "case_id": "pair_14_a",
+          "status": "completed",
+          "finding_count": 1,
+          "ledger_sha256": "021ab78792216a9bf0aba32b5983a6bde696aa4406128527f1c072a0ef6dcb8e"
+        },
+        {
+          "case_id": "pair_14_b",
+          "status": "completed",
+          "finding_count": 0,
+          "ledger_sha256": "a91d9d118000b4bfbe48232aa1c4cceb7bfdbc1f204ede32277911c4aa63a5c6"
+        },
+        {
+          "case_id": "pair_15_a",
+          "status": "completed",
+          "finding_count": 1,
+          "ledger_sha256": "0d73c2b2bb2be0aaac945c7a8117451a8ca30c9f4fe4afe6f8884d97acdcbaf1"
+        },
+        {
+          "case_id": "pair_15_b",
+          "status": "completed",
+          "finding_count": 0,
+          "ledger_sha256": "a4ce51eacfae70882a2cb27f9206a8ea337242d0b4bc63fb2631816e2087b6dc"
+        },
+        {
+          "case_id": "pair_16_a",
+          "status": "completed",
+          "finding_count": 1,
+          "ledger_sha256": "73ab8e089def215c1360ed2c5e068cf04c760458ce71006df56e9e7df28e4791"
+        },
+        {
+          "case_id": "pair_16_b",
+          "status": "completed",
+          "finding_count": 0,
+          "ledger_sha256": "8d0e4d467d44cdef1faaaed8ae8176bab65aa22fed2dc9a49109d3fbf30890af"
+        },
+        {
+          "case_id": "pair_17_a",
+          "status": "completed",
+          "finding_count": 1,
+          "ledger_sha256": "ae4e3a4c0922fbe3c7b360fd004c2dd7c2838c2d98cfff90e8eccba758b5f0ed"
+        },
+        {
+          "case_id": "pair_17_b",
+          "status": "completed",
+          "finding_count": 0,
+          "ledger_sha256": "65115f9db43d2d490d733ef7d88f48375b768c24d439f404d63129684dc4243d"
+        },
+        {
+          "case_id": "pair_18_a",
+          "status": "completed",
+          "finding_count": 1,
+          "ledger_sha256": "8d40e2a1c7adf0133fe3ba0eb92233b0cfee11f3893def645fb0f53f145c3c63"
+        },
+        {
+          "case_id": "pair_18_b",
+          "status": "completed",
+          "finding_count": 0,
+          "ledger_sha256": "087bc39f016d1422d2607e789917b14aac0d8a83c1fa61415f00984c96b7484d"
+        },
+        {
+          "case_id": "pair_19_a",
+          "status": "completed",
+          "finding_count": 1,
+          "ledger_sha256": "e832bdf3f14ff2306fbcc58031de434462212e270f5c0a43167189bc21d05173"
+        },
+        {
+          "case_id": "pair_19_b",
+          "status": "completed",
+          "finding_count": 0,
+          "ledger_sha256": "675d3283b2f21960528c888b2a0d04c26a1b4ec87fcffe5d5aad4c29aca448d9"
+        },
+        {
+          "case_id": "pair_20_a",
+          "status": "completed",
+          "finding_count": 1,
+          "ledger_sha256": "bc71546f088b6f730bb19ac6856fc5038000b60239860bd455fb7f10dd35a81a"
+        },
+        {
+          "case_id": "pair_20_b",
+          "status": "completed",
+          "finding_count": 0,
+          "ledger_sha256": "f5e9407bd1de11a48531efa2d7d7ebaba98cbc05cbbcc893638b9ce81fb4fbde"
+        }
+      ]
+    },
+    {
+      "suite": "realistic",
+      "report_path": "backend/evaluation-results/p02-final/realistic.json",
+      "report_sha256": "903afda2ca5b71c87542b7d37a4a3166c5b4be4758779aabd6312cc7f80fa758",
+      "report_bytes": 451708,
+      "summary": {
+        "true_positives": 5,
+        "false_positives": 2,
+        "false_negatives": 15,
+        "precision": 0.7142857142857143,
+        "recall": 0.25,
+        "f1": 0.37037037037037035,
+        "total_cases": 40,
+        "completed_cases": 40,
+        "failed_cases": 0,
+        "provider": "offline",
+        "model": null,
+        "generated_at": "2026-12-23T14:01:33.474985Z",
+        "dataset_sha256": "f2091c6eb01898938443f6ddd00afcb9a839d4dc7e952cc05c0b1bd49953383d",
+        "line_tolerance": 2,
+        "severity_performance": {
+          "CRITICAL": {
+            "true_positives": 0,
+            "false_positives": 0,
+            "false_negatives": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "HIGH": {
+            "true_positives": 2,
+            "false_positives": 0,
+            "false_negatives": 6,
+            "precision": 1.0,
+            "recall": 0.25,
+            "f1": 0.4
+          },
+          "MEDIUM": {
+            "true_positives": 3,
+            "false_positives": 0,
+            "false_negatives": 9,
+            "precision": 1.0,
+            "recall": 0.25,
+            "f1": 0.4
+          },
+          "LOW": {
+            "true_positives": 0,
+            "false_positives": 2,
+            "false_negatives": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          }
+        },
+        "harmless_change_false_positives": 2,
+        "detection_metrics": {
+          "true_positives": 5,
+          "false_positives": 2,
+          "false_negatives": 15,
+          "precision": 0.7142857142857143,
+          "recall": 0.25,
+          "f1": 0.37037037037037035
+        },
+        "severity_agreement": 1.0,
+        "exact_case_accuracy": 0.6,
+        "negative_cases": 20,
+        "negative_cases_with_findings": 1,
+        "pipeline_sha256": "623c95d599a2f0c83f66bbd16a455f1e4bc9c8c79ffa5db51ecbc1dfdfe5de2e",
+        "configuration_sha256": "2dece987f2173ecabfc56d2415b3898c07302da251863ae0eb2a0ebc2c9396ce",
+        "dataset_name": "realistic",
+        "models_used": [],
+        "model_token_usage": {},
+        "metrics_by_model": {
+          "unavailable": {
+            "true_positives": 5,
+            "false_positives": 2,
+            "false_negatives": 15,
+            "precision": 0.7142857142857143,
+            "recall": 0.25,
+            "f1": 0.37037037037037035
+          }
+        },
+        "metrics_by_language": {},
+        "metrics_by_family": {},
+        "metrics_by_split": {},
+        "resumed_cases": 0,
+        "review_mode": "static_only",
+        "source_metrics": {
+          "static": {
+            "true_positives": 5,
+            "false_positives": 2,
+            "false_negatives": 15,
+            "precision": 0.7142857142857143,
+            "recall": 0.25,
+            "f1": 0.37037037037037035
+          },
+          "additional_model": {
+            "true_positives": 0,
+            "false_positives": 0,
+            "false_negatives": 20,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "union": {
+            "true_positives": 5,
+            "false_positives": 2,
+            "false_negatives": 15,
+            "precision": 0.7142857142857143,
+            "recall": 0.25,
+            "f1": 0.37037037037037035
+          }
+        },
+        "incremental_true_findings": 0
+      },
+      "cases": [
+        {
+          "case_id": "change_01_a",
+          "status": "completed",
+          "finding_count": 0,
+          "ledger_sha256": "b9f753221708e9eda64b516754d6257a5226243872e409364fd729f14351a5f1"
+        },
+        {
+          "case_id": "change_01_b",
+          "status": "completed",
+          "finding_count": 0,
+          "ledger_sha256": "be7c1b04a48e218c167cb96fd2c861043a972de9db6c041bdb431440bd801bd5"
+        },
+        {
+          "case_id": "change_02_a",
+          "status": "completed",
+          "finding_count": 1,
+          "ledger_sha256": "b97ddc687df6dad606a157eb6c429b8c0327f25ba6dc5743ba50e91dfd45a78f"
+        },
+        {
+          "case_id": "change_02_b",
+          "status": "completed",
+          "finding_count": 0,
+          "ledger_sha256": "02d53cfeb11e3a94fde8ff2b8618641e56cd00ebfc06b9cc81c6108144522a34"
+        },
+        {
+          "case_id": "change_03_a",
+          "status": "completed",
+          "finding_count": 0,
+          "ledger_sha256": "dcae6011e59de2d21c3f50e1d452a6589a61247d0445d7206dc732f52def8cf1"
+        },
+        {
+          "case_id": "change_03_b",
+          "status": "completed",
+          "finding_count": 0,
+          "ledger_sha256": "4a2de76a5590a7684a1a12d7774b4929def584b64f3a82375c96fb3064e7e8b5"
+        },
+        {
+          "case_id": "change_04_a",
+          "status": "completed",
+          "finding_count": 1,
+          "ledger_sha256": "e0aae219fa9c87195d91965ee373b981fff3ddc89ff945255ac0dc8691c2108c"
+        },
+        {
+          "case_id": "change_04_b",
+          "status": "completed",
+          "finding_count": 0,
+          "ledger_sha256": "5553cd5f0732560aee669e70a391957dfa54d30fce72efe01f5d52fb55312c9e"
+        },
+        {
+          "case_id": "change_05_a",
+          "status": "completed",
+          "finding_count": 1,
+          "ledger_sha256": "fd64c3b464c1a32c3006105d5f034584c75470a82180ebd0fa7cee7aa4517a0d"
+        },
+        {
+          "case_id": "change_05_b",
+          "status": "completed",
+          "finding_count": 2,
+          "ledger_sha256": "46f45aafd5d24798213370d945c22cabe08329a9ba4f1339c45e3d68afc112f4"
+        },
+        {
+          "case_id": "change_06_a",
+          "status": "completed",
+          "finding_count": 1,
+          "ledger_sha256": "79f6a566910e8a68b8b847d643a4b5df193d6ab0a670a90a52bce8e261a656e1"
+        },
+        {
+          "case_id": "change_06_b",
+          "status": "completed",
+          "finding_count": 0,
+          "ledger_sha256": "8256ff3432f09ab7db6047fb45e607a9912693775c095550e0211de79093d01c"
+        },
+        {
+          "case_id": "change_07_a",
+          "status": "completed",
+          "finding_count": 0,
+          "ledger_sha256": "45aaf25334ca966f2cf924609f323f037c4530aeffa451a2b538f7870de1bc5c"
+        },
+        {
+          "case_id": "change_07_b",
+          "status": "completed",
+          "finding_count": 0,
+          "ledger_sha256": "0459dd93619b69d5d6bfd93288b1cb37f0f8dd5c6c1df4793e556bb5029db169"
+        },
+        {
+          "case_id": "change_08_a",
+          "status": "completed",
+          "finding_count": 0,
+          "ledger_sha256": "0ba67a53c418e890645d4e7a4c894a59af7ef142915ba765c64e9733916b84d3"
+        },
+        {
+          "case_id": "change_08_b",
+          "status": "completed",
+          "finding_count": 0,
+          "ledger_sha256": "b802d9b7228757f245a9056c44bcdb09195b1c794e5e790b084db35d0999ef90"
+        },
+        {
+          "case_id": "change_09_a",
+          "status": "completed",
+          "finding_count": 0,
+          "ledger_sha256": "5305f6c45fd03a1c7de5b02046ed93da2a31ce81739570f334bb6681b0c574e1"
+        },
+        {
+          "case_id": "change_09_b",
+          "status": "completed",
+          "finding_count": 0,
+          "ledger_sha256": "94005a4f992ed6716aa5cfcf23e360b46ef14fbaf04c96bc2a99344e5315f171"
+        },
+        {
+          "case_id": "change_10_a",
+          "status": "completed",
+          "finding_count": 0,
+          "ledger_sha256": "c699ce481315938e5ac84c7a08255583a32dda1f73b0df64aacc2c8f3416ac96"
+        },
+        {
+          "case_id": "change_10_b",
+          "status": "completed",
+          "finding_count": 0,
+          "ledger_sha256": "b6b458d8b125f22d5e54221e8f8f8040532bcf22eb4d6d722465feb93d5ed01c"
+        },
+        {
+          "case_id": "change_11_a",
+          "status": "completed",
+          "finding_count": 0,
+          "ledger_sha256": "e144145c5ad293d6016e671642bb011646639e4e669dcb0d66e21cf96c99ca56"
+        },
+        {
+          "case_id": "change_11_b",
+          "status": "completed",
+          "finding_count": 0,
+          "ledger_sha256": "26969a04c997a85fdf200bed2dd752f9f4207c7b47fc9147f3db521f9bfc53ac"
+        },
+        {
+          "case_id": "change_12_a",
+          "status": "completed",
+          "finding_count": 0,
+          "ledger_sha256": "13761b18b1cc9dcfa06982e16cae612ad783f488d49bf81b84b88b08b7ebb9b0"
+        },
+        {
+          "case_id": "change_12_b",
+          "status": "completed",
+          "finding_count": 0,
+          "ledger_sha256": "50b7df3a37da45252273189eb64a9b402ac69591bb727ca98d35fcb1372b4f44"
+        },
+        {
+          "case_id": "change_13_a",
+          "status": "completed",
+          "finding_count": 0,
+          "ledger_sha256": "300885ea6745bae13fc6ae7e560dc7fcdfd37b9b02c7712833f8d12e6f072d6b"
+        },
+        {
+          "case_id": "change_13_b",
+          "status": "completed",
+          "finding_count": 0,
+          "ledger_sha256": "ffc005e01f1069de1b8b2173d4d135572429ae6e5b3415675cc126e24b7782c9"
+        },
+        {
+          "case_id": "change_14_a",
+          "status": "completed",
+          "finding_count": 0,
+          "ledger_sha256": "df3db8880fdfa3e64220e96829cb411271165ddeb6a499e069050688b8a1e24d"
+        },
+        {
+          "case_id": "change_14_b",
+          "status": "completed",
+          "finding_count": 0,
+          "ledger_sha256": "e214d34e4694bbf558e33dd1ed029573b89e9131d3b92dfa89e06a24ed00f996"
+        },
+        {
+          "case_id": "change_15_a",
+          "status": "completed",
+          "finding_count": 0,
+          "ledger_sha256": "021ba8890ba1efe668cff2685657ef2d95797b85a8f790cae1f409102aadcb73"
+        },
+        {
+          "case_id": "change_15_b",
+          "status": "completed",
+          "finding_count": 0,
+          "ledger_sha256": "24bd3405c78506d469ce8313041542dee0a0e2f6602c71f62e13ce9e0c020d67"
+        },
+        {
+          "case_id": "change_16_a",
+          "status": "completed",
+          "finding_count": 0,
+          "ledger_sha256": "a135a363e536c7054d8061aed5c181e0b7641d596bea67dc822c7f517c635206"
+        },
+        {
+          "case_id": "change_16_b",
+          "status": "completed",
+          "finding_count": 0,
+          "ledger_sha256": "753190c67728980f7cc47a3a82416cfaac2388464569edb05ccc4232054a6a3b"
+        },
+        {
+          "case_id": "change_17_a",
+          "status": "completed",
+          "finding_count": 0,
+          "ledger_sha256": "ccac59b7dfe874c618a11d18348fe47d56d8edce7343cd4f13f68b15f8a58e86"
+        },
+        {
+          "case_id": "change_17_b",
+          "status": "completed",
+          "finding_count": 0,
+          "ledger_sha256": "05ae72f3e5099a75415563c81d38ef7a02c24487a043455529745f6059553643"
+        },
+        {
+          "case_id": "change_18_a",
+          "status": "completed",
+          "finding_count": 0,
+          "ledger_sha256": "9a7dcb455e453f4aac3132464fdc8ea81cc46b1c8b027ee3837f011f0ba2410a"
+        },
+        {
+          "case_id": "change_18_b",
+          "status": "completed",
+          "finding_count": 0,
+          "ledger_sha256": "e54846bcdd4dc37d89a0d93553f606782e902cf69b30955985cf8748447ef3c9"
+        },
+        {
+          "case_id": "change_19_a",
+          "status": "completed",
+          "finding_count": 0,
+          "ledger_sha256": "ad4bd30772718b04368152a4d41a1a89e32f695e9a61f1b080480eabe5e8b264"
+        },
+        {
+          "case_id": "change_19_b",
+          "status": "completed",
+          "finding_count": 0,
+          "ledger_sha256": "95a49b7b06b21684120ebc5b198ddd691c21ddd6834a4059b03feb0c20c56a2e"
+        },
+        {
+          "case_id": "change_20_a",
+          "status": "completed",
+          "finding_count": 1,
+          "ledger_sha256": "6cf57d53695284ae06bfefbfddc9e67d8d17dd944807646babf23c12a826abc5"
+        },
+        {
+          "case_id": "change_20_b",
+          "status": "completed",
+          "finding_count": 0,
+          "ledger_sha256": "9f3bad904e71d1a89a17d33b5e884df01fd6defd0e4f1d5f5bc8146884de04b0"
+        }
+      ]
+    },
+    {
+      "suite": "extended",
+      "report_path": "backend/evaluation-results/p02-final/extended.json",
+      "report_sha256": "fec964aeeb75eede3f105a536ca53ed150e68a7b5ada405e023f24c429afae0c",
+      "report_bytes": 2222541,
+      "summary": {
+        "true_positives": 6,
+        "false_positives": 4,
+        "false_negatives": 94,
+        "precision": 0.6,
+        "recall": 0.06,
+        "f1": 0.1090909090909091,
+        "total_cases": 200,
+        "completed_cases": 200,
+        "failed_cases": 0,
+        "provider": "offline",
+        "model": null,
+        "generated_at": "2026-12-23T14:05:06.764292Z",
+        "dataset_sha256": "042e6d39098cf2f520b03b0292eaa83802b3d94765570c05013aa71d65f12958",
+        "line_tolerance": 2,
+        "severity_performance": {
+          "CRITICAL": {
+            "true_positives": 0,
+            "false_positives": 0,
+            "false_negatives": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "HIGH": {
+            "true_positives": 3,
+            "false_positives": 0,
+            "false_negatives": 21,
+            "precision": 1.0,
+            "recall": 0.125,
+            "f1": 0.2222222222222222
+          },
+          "MEDIUM": {
+            "true_positives": 3,
+            "false_positives": 2,
+            "false_negatives": 73,
+            "precision": 0.6,
+            "recall": 0.039473684210526314,
+            "f1": 0.07407407407407407
+          },
+          "LOW": {
+            "true_positives": 0,
+            "false_positives": 2,
+            "false_negatives": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          }
+        },
+        "harmless_change_false_positives": 3,
+        "detection_metrics": {
+          "true_positives": 7,
+          "false_positives": 3,
+          "false_negatives": 93,
+          "precision": 0.7,
+          "recall": 0.07,
+          "f1": 0.1272727272727273
+        },
+        "severity_agreement": 0.8571428571428571,
+        "exact_case_accuracy": 0.52,
+        "negative_cases": 100,
+        "negative_cases_with_findings": 2,
+        "pipeline_sha256": "623c95d599a2f0c83f66bbd16a455f1e4bc9c8c79ffa5db51ecbc1dfdfe5de2e",
+        "configuration_sha256": "2dece987f2173ecabfc56d2415b3898c07302da251863ae0eb2a0ebc2c9396ce",
+        "dataset_name": "extended",
+        "models_used": [],
+        "model_token_usage": {},
+        "metrics_by_model": {
+          "unavailable": {
+            "true_positives": 6,
+            "false_positives": 4,
+            "false_negatives": 94,
+            "precision": 0.6,
+            "recall": 0.06,
+            "f1": 0.1090909090909091
+          }
+        },
+        "metrics_by_language": {
+          "javascript": {
+            "true_positives": 0,
+            "false_positives": 0,
+            "false_negatives": 10,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "python": {
+            "true_positives": 6,
+            "false_positives": 4,
+            "false_negatives": 74,
+            "precision": 0.6,
+            "recall": 0.075,
+            "f1": 0.13333333333333333
+          },
+          "typescript": {
+            "true_positives": 0,
+            "false_positives": 0,
+            "false_negatives": 10,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          }
+        },
+        "metrics_by_family": {
+          "return_contract": {
+            "true_positives": 0,
+            "false_positives": 0,
+            "false_negatives": 2,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "integer_boundaries": {
+            "true_positives": 0,
+            "false_positives": 0,
+            "false_negatives": 1,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "cross_site_scripting": {
+            "true_positives": 0,
+            "false_positives": 0,
+            "false_negatives": 2,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "range_validation": {
+            "true_positives": 0,
+            "false_positives": 0,
+            "false_negatives": 2,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "sql_injection": {
+            "true_positives": 1,
+            "false_positives": 2,
+            "false_negatives": 2,
+            "precision": 0.3333333333333333,
+            "recall": 0.3333333333333333,
+            "f1": 0.3333333333333333
+          },
+          "atomic_updates": {
+            "true_positives": 0,
+            "false_positives": 0,
+            "false_negatives": 2,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "archive_containment": {
+            "true_positives": 0,
+            "false_positives": 0,
+            "false_negatives": 1,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "expiry_validation": {
+            "true_positives": 0,
+            "false_positives": 0,
+            "false_negatives": 1,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "control_flow": {
+            "true_positives": 0,
+            "false_positives": 0,
+            "false_negatives": 1,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "concurrency_limits": {
+            "true_positives": 0,
+            "false_positives": 0,
+            "false_negatives": 1,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "mutable_defaults": {
+            "true_positives": 0,
+            "false_positives": 0,
+            "false_negatives": 1,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "authorization": {
+            "true_positives": 0,
+            "false_positives": 0,
+            "false_negatives": 5,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "nullability": {
+            "true_positives": 0,
+            "false_positives": 0,
+            "false_negatives": 3,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "sequence_bounds": {
+            "true_positives": 1,
+            "false_positives": 0,
+            "false_negatives": 1,
+            "precision": 1.0,
+            "recall": 0.5,
+            "f1": 0.6666666666666666
+          },
+          "async_completion": {
+            "true_positives": 0,
+            "false_positives": 0,
+            "false_negatives": 7,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "slice_bounds": {
+            "true_positives": 0,
+            "false_positives": 0,
+            "false_negatives": 1,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "numeric_boundaries": {
+            "true_positives": 0,
+            "false_positives": 0,
+            "false_negatives": 1,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "tls_verification": {
+            "true_positives": 1,
+            "false_positives": 0,
+            "false_negatives": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "numeric_precision": {
+            "true_positives": 0,
+            "false_positives": 0,
+            "false_negatives": 2,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "object_aliasing": {
+            "true_positives": 0,
+            "false_positives": 0,
+            "false_negatives": 2,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "time_units": {
+            "true_positives": 0,
+            "false_positives": 0,
+            "false_negatives": 3,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "unsafe_deserialization": {
+            "true_positives": 2,
+            "false_positives": 0,
+            "false_negatives": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "time_boundaries": {
+            "true_positives": 0,
+            "false_positives": 0,
+            "false_negatives": 1,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "constant_time_comparison": {
+            "true_positives": 0,
+            "false_positives": 0,
+            "false_negatives": 1,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "retry_termination": {
+            "true_positives": 0,
+            "false_positives": 0,
+            "false_negatives": 2,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "iteration_mutation": {
+            "true_positives": 0,
+            "false_positives": 0,
+            "false_negatives": 2,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "exception_contract": {
+            "true_positives": 0,
+            "false_positives": 0,
+            "false_negatives": 4,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "type_narrowing": {
+            "true_positives": 0,
+            "false_positives": 0,
+            "false_negatives": 2,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "identity_binding": {
+            "true_positives": 0,
+            "false_positives": 0,
+            "false_negatives": 1,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "identity_selection": {
+            "true_positives": 0,
+            "false_positives": 0,
+            "false_negatives": 1,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "falsy_values": {
+            "true_positives": 0,
+            "false_positives": 0,
+            "false_negatives": 1,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "boolean_logic": {
+            "true_positives": 0,
+            "false_positives": 0,
+            "false_negatives": 1,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "rounding_contract": {
+            "true_positives": 0,
+            "false_positives": 0,
+            "false_negatives": 1,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "timezone_handling": {
+            "true_positives": 0,
+            "false_positives": 0,
+            "false_negatives": 1,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "password_storage": {
+            "true_positives": 0,
+            "false_positives": 0,
+            "false_negatives": 1,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "iterator_exhaustion": {
+            "true_positives": 0,
+            "false_positives": 0,
+            "false_negatives": 2,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "memory_bounds": {
+            "true_positives": 0,
+            "false_positives": 0,
+            "false_negatives": 1,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "tenant_isolation": {
+            "true_positives": 0,
+            "false_positives": 0,
+            "false_negatives": 2,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "timeout_contract": {
+            "true_positives": 0,
+            "false_positives": 0,
+            "false_negatives": 1,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "sorting_contract": {
+            "true_positives": 0,
+            "false_positives": 0,
+            "false_negatives": 2,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "resource_lifetime": {
+            "true_positives": 0,
+            "false_positives": 0,
+            "false_negatives": 1,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "selection_contract": {
+            "true_positives": 0,
+            "false_positives": 0,
+            "false_negatives": 1,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "input_validation": {
+            "true_positives": 0,
+            "false_positives": 0,
+            "false_negatives": 1,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "copy_isolation": {
+            "true_positives": 0,
+            "false_positives": 0,
+            "false_negatives": 1,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "signature_verification": {
+            "true_positives": 0,
+            "false_positives": 0,
+            "false_negatives": 1,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "event_loop_blocking": {
+            "true_positives": 0,
+            "false_positives": 0,
+            "false_negatives": 1,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "loop_bounds": {
+            "true_positives": 0,
+            "false_positives": 0,
+            "false_negatives": 1,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "database_roundtrips": {
+            "true_positives": 0,
+            "false_positives": 0,
+            "false_negatives": 1,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "transaction_atomicity": {
+            "true_positives": 0,
+            "false_positives": 0,
+            "false_negatives": 1,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "credential_handling": {
+            "true_positives": 0,
+            "false_positives": 0,
+            "false_negatives": 1,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "prototype_pollution": {
+            "true_positives": 0,
+            "false_positives": 0,
+            "false_negatives": 1,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "numeric_units": {
+            "true_positives": 0,
+            "false_positives": 0,
+            "false_negatives": 1,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "cross_file_contract": {
+            "true_positives": 0,
+            "false_positives": 0,
+            "false_negatives": 2,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "path_containment": {
+            "true_positives": 0,
+            "false_positives": 0,
+            "false_negatives": 1,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "numeric_coercion": {
+            "true_positives": 0,
+            "false_positives": 0,
+            "false_negatives": 1,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "command_injection": {
+            "true_positives": 1,
+            "false_positives": 2,
+            "false_negatives": 0,
+            "precision": 0.3333333333333333,
+            "recall": 1.0,
+            "f1": 0.5
+          },
+          "default_evaluation_time": {
+            "true_positives": 0,
+            "false_positives": 0,
+            "false_negatives": 1,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "aggregation": {
+            "true_positives": 0,
+            "false_positives": 0,
+            "false_negatives": 1,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "cancellation_propagation": {
+            "true_positives": 0,
+            "false_positives": 0,
+            "false_negatives": 1,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "redirect_validation": {
+            "true_positives": 0,
+            "false_positives": 0,
+            "false_negatives": 1,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "operator_precedence": {
+            "true_positives": 0,
+            "false_positives": 0,
+            "false_negatives": 1,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "async_exception_contract": {
+            "true_positives": 0,
+            "false_positives": 0,
+            "false_negatives": 1,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "empty_input": {
+            "true_positives": 0,
+            "false_positives": 0,
+            "false_negatives": 1,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "password_hashing": {
+            "true_positives": 0,
+            "false_positives": 0,
+            "false_negatives": 1,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "ssrf": {
+            "true_positives": 0,
+            "false_positives": 0,
+            "false_negatives": 1,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "pagination_progress": {
+            "true_positives": 0,
+            "false_positives": 0,
+            "false_negatives": 1,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          }
+        },
+        "metrics_by_split": {
+          "development": {
+            "true_positives": 5,
+            "false_positives": 4,
+            "false_negatives": 54,
+            "precision": 0.5555555555555556,
+            "recall": 0.0847457627118644,
+            "f1": 0.14705882352941177
+          },
+          "validation": {
+            "true_positives": 1,
+            "false_positives": 0,
+            "false_negatives": 13,
+            "precision": 1.0,
+            "recall": 0.07142857142857142,
+            "f1": 0.13333333333333333
+          },
+          "holdout": {
+            "true_positives": 0,
+            "false_positives": 0,
+            "false_negatives": 27,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          }
+        },
+        "resumed_cases": 0,
+        "review_mode": "static_only",
+        "source_metrics": {
+          "static": {
+            "true_positives": 6,
+            "false_positives": 4,
+            "false_negatives": 94,
+            "precision": 0.6,
+            "recall": 0.06,
+            "f1": 0.1090909090909091
+          },
+          "additional_model": {
+            "true_positives": 0,
+            "false_positives": 0,
+            "false_negatives": 100,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "union": {
+            "true_positives": 6,
+            "false_positives": 4,
+            "false_negatives": 94,
+            "precision": 0.6,
+            "recall": 0.06,
+            "f1": 0.1090909090909091
+          }
+        },
+        "incremental_true_findings": 0
+      },
+      "cases": [
+        {
+          "case_id": "sample_00ca01745c660b6f",
+          "status": "completed",
+          "finding_count": 0,
+          "ledger_sha256": "000f11b65fd423426dad3005446c0bb43bfc3dbaedb534d4cc96012a162b25aa"
+        },
+        {
+          "case_id": "sample_0265d9fbf961d196",
+          "status": "completed",
+          "finding_count": 0,
+          "ledger_sha256": "7228e915e3d327d26060160c90e748a02b5fbba3d4d5593d5ebe60a08a1a2b1f"
+        },
+        {
+          "case_id": "sample_041a3d798e27fd0d",
+          "status": "completed",
+          "finding_count": 0,
+          "ledger_sha256": "fa6cc76507882e9c15d644a4cefd9ff1273955c6ecb52c3dfec4cbfd65d12899"
+        },
+        {
+          "case_id": "sample_04e12c322c0ddeb5",
+          "status": "completed",
+          "finding_count": 0,
+          "ledger_sha256": "b18f311118781bbf75ff85e4c821df6caab11cb8c04742a4678ef8d92449d23c"
+        },
+        {
+          "case_id": "sample_05735950278ac829",
+          "status": "completed",
+          "finding_count": 0,
+          "ledger_sha256": "bb21780ab1bd665ff043a29588a407dcb0bf32c5df7d63f78d9ed5d75ed357fb"
+        },
+        {
+          "case_id": "sample_05a33a90f275dc37",
+          "status": "completed",
+          "finding_count": 1,
+          "ledger_sha256": "21a219e783cccbd38ac7b6b7c197696fd2e208253de1a3f6c4b0d4ac81d434af"
+        },
+        {
+          "case_id": "sample_071bc6c580076b7d",
+          "status": "completed",
+          "finding_count": 0,
+          "ledger_sha256": "d41584612e6912d42ae1d7c139ba46f1e065d5817ea30c0ab45d2640b466c13d"
+        },
+        {
+          "case_id": "sample_0a929fd5dace94ca",
+          "status": "completed",
+          "finding_count": 0,
+          "ledger_sha256": "3893b6943742a6f41896c381bf172a442e57d780611b8f0cb22ff1df11b94e8b"
+        },
+        {
+          "case_id": "sample_0e11e2aa1ca0dc7f",
+          "status": "completed",
+          "finding_count": 0,
+          "ledger_sha256": "790578a97c5bc2bed6b7eb233e4c2c89aa3e468b2ddada95940c9e605a17d75c"
+        },
+        {
+          "case_id": "sample_121132c7b830cbaa",
+          "status": "completed",
+          "finding_count": 0,
+          "ledger_sha256": "6b74206c6fa1a26eafafe964c8aef26a63c8c414b4d8c71fe7b78eb48ded4c1a"
+        },
+        {
+          "case_id": "sample_148dfa2d33bba718",
+          "status": "completed",
+          "finding_count": 0,
+          "ledger_sha256": "c010a513a32024708257d9da7f1ab2837e739015a891077ef2e4272abf7b29d1"
+        },
+        {
+          "case_id": "sample_16eda7c85ef5ecd9",
+          "status": "completed",
+          "finding_count": 0,
+          "ledger_sha256": "591eacd447e6d63a49ec019420656978bef84467561542b3ddb9e1f244f889c9"
+        },
+        {
+          "case_id": "sample_175c6e179d90cd07",
+          "status": "completed",
+          "finding_count": 0,
+          "ledger_sha256": "d4ab139a7e0ac56a2179eb1e041284f9324d5087e19d80d4e07c37649c75ae50"
+        },
+        {
+          "case_id": "sample_1ad1bb25c0828e29",
+          "status": "completed",
+          "finding_count": 0,
+          "ledger_sha256": "df701f353ec176d719c40c0292bf2c33aa224f110c40a89f8f39af873e48f995"
+        },
+        {
+          "case_id": "sample_1b05d1f0c7186d2d",
+          "status": "completed",
+          "finding_count": 0,
+          "ledger_sha256": "710d2c18c928f068bf3e61cfb5bca8bb3e6452b8ba8b53fff961a3a6b9420c48"
+        },
+        {
+          "case_id": "sample_1b3ef09a57fe6391",
+          "status": "completed",
+          "finding_count": 0,
+          "ledger_sha256": "c0b06d78d1bba400468091e8c8c8edb820d137165a7164ec2d06d206b22644bf"
+        },
+        {
+          "case_id": "sample_1cf019bfd4f9ddc8",
+          "status": "completed",
+          "finding_count": 0,
+          "ledger_sha256": "badd625f81933567afc4ea4e4ffce971f445a422c03d96c328f13c1fd8b2d6aa"
+        },
+        {
+          "case_id": "sample_1f967e9f0c56b57a",
+          "status": "completed",
+          "finding_count": 1,
+          "ledger_sha256": "86138fa47d569aa2cdaffe1a3d643e7771a050e36975e77633af2cc9a30e52c7"
+        },
+        {
+          "case_id": "sample_21f78ffebf58e556",
+          "status": "completed",
+          "finding_count": 0,
+          "ledger_sha256": "d62b46b5e43591192783292b2352e434cc30cee862395e599c9e13495eefa6da"
+        },
+        {
+          "case_id": "sample_22e70b9c12d71bbe",
+          "status": "completed",
+          "finding_count": 0,
+          "ledger_sha256": "31f3286dd255967f94e6410ed867d4fe8686336e71db7dc407cfb91a91a557b8"
+        },
+        {
+          "case_id": "sample_2329367fc0a56663",
+          "status": "completed",
+          "finding_count": 0,
+          "ledger_sha256": "613cf77ab692e4a510ffbb4cb248b90b87f968a0398a162a40593f5bdc17f8eb"
+        },
+        {
+          "case_id": "sample_2380b0cfebf52d2d",
+          "status": "completed",
+          "finding_count": 1,
+          "ledger_sha256": "ad98b831dc15f98ee5460d10f301f604a9db354fbef710181823cba6c7042980"
+        },
+        {
+          "case_id": "sample_24eeaca16cfa87c0",
+          "status": "completed",
+          "finding_count": 0,
+          "ledger_sha256": "efcbadcf1370b78ed2a36371990196d6f1ca5e79685077eb17e511b7f3ce11c3"
+        },
+        {
+          "case_id": "sample_25e63bdd44e4f9f5",
+          "status": "completed",
+          "finding_count": 0,
+          "ledger_sha256": "f9889a51b4d7d1dbe0debf6448de5d8a8f1604c90accf0484c2a6a63c7d45e1e"
+        },
+        {
+          "case_id": "sample_26c9551349981f37",
+          "status": "completed",
+          "finding_count": 0,
+          "ledger_sha256": "03a75efb0b50465466ca6ac548b8cba80664cb1747a878c44f492b6f5b5a6c8b"
+        },
+        {
+          "case_id": "sample_276635661ba06786",
+          "status": "completed",
+          "finding_count": 0,
+          "ledger_sha256": "dde610a234e8a222f35626567b576af3d5e9de8a918a93ec11855c966721a619"
+        },
+        {
+          "case_id": "sample_2c5adc613c42e812",
+          "status": "completed",
+          "finding_count": 1,
+          "ledger_sha256": "2766c0609cded5985a8174d9e8e79bb3bc41e11c2f7085fa27693db7d66dd63d"
+        },
+        {
+          "case_id": "sample_2cf76f452de95bd1",
+          "status": "completed",
+          "finding_count": 0,
+          "ledger_sha256": "2a9557fe2c4c98555e9cbfae5178c25b3d351cc619cb4e195647ff7e7d8da9c6"
+        },
+        {
+          "case_id": "sample_2ed90142ad6c89c8",
+          "status": "completed",
+          "finding_count": 0,
+          "ledger_sha256": "4b31f09339ce51a07700fdf620ad8d030d4728d2a2635d2ecd451ea5a17edd99"
+        },
+        {
+          "case_id": "sample_30e5387b8def9653",
+          "status": "completed",
+          "finding_count": 0,
+          "ledger_sha256": "64d8de4dbf2c5c2f6f4c9c010df67cb4a1ff97bcf91d66597130bb48741fd008"
+        },
+        {
+          "case_id": "sample_325b2c4912a3faef",
+          "status": "completed",
+          "finding_count": 0,
+          "ledger_sha256": "c428992ca91582642d257756dfd0d0558cbd1067fbcf744f8ed87bc9bd785395"
+        },
+        {
+          "case_id": "sample_3330e88435fe8d17",
+          "status": "completed",
+          "finding_count": 0,
+          "ledger_sha256": "354f130a34e56b91bcfb5e5373b20ce2af6758eb9df28427b0bf4d6d21ec5da0"
+        },
+        {
+          "case_id": "sample_35798c212c6683a1",
+          "status": "completed",
+          "finding_count": 0,
+          "ledger_sha256": "225e6f89ad0dc132e02f806331e67c8e5c5e1304e56da85994d2a9428f386fa1"
+        },
+        {
+          "case_id": "sample_35cef8f8958fef1d",
+          "status": "completed",
+          "finding_count": 0,
+          "ledger_sha256": "d994ae6e910f9001492f8d56ac00d2f4871a1d75512203597f6b13859956ee55"
+        },
+        {
+          "case_id": "sample_378557f716054eed",
+          "status": "completed",
+          "finding_count": 0,
+          "ledger_sha256": "29c0984e8674b4db053a4248add327a3cfaf5d737823825707fbeace445e8452"
+        },
+        {
+          "case_id": "sample_38c6656a6dddba68",
+          "status": "completed",
+          "finding_count": 0,
+          "ledger_sha256": "7989961991160ca8f91656df327281b4b346dcba20c9ebfe897bcdc9bb0de5c2"
+        },
+        {
+          "case_id": "sample_392ab660d2a689b6",
+          "status": "completed",
+          "finding_count": 0,
+          "ledger_sha256": "f822b39427003f9c26172eb1e0f830fc831db31eaf06b1fcf16c976e7cf04e9f"
+        },
+        {
+          "case_id": "sample_3957452c06b45f17",
+          "status": "completed",
+          "finding_count": 0,
+          "ledger_sha256": "624947a56846078c0734be6fde3f126430a97a91d61de9715aef0ad66b7d2491"
+        },
+        {
+          "case_id": "sample_3a6a611c303c69be",
+          "status": "completed",
+          "finding_count": 1,
+          "ledger_sha256": "545935dd2c2844b26f92499286b0dafe73a672b403ed7a8d8cdf368e437bd1f8"
+        },
+        {
+          "case_id": "sample_3c8f78b5b0e39b1b",
+          "status": "completed",
+          "finding_count": 0,
+          "ledger_sha256": "7427bbe16287a6a47ed531b770d8788c6d29ebb2c71fe7c7a9e144fce7791ae6"
+        },
+        {
+          "case_id": "sample_3f0ec6068f5dcb33",
+          "status": "completed",
+          "finding_count": 0,
+          "ledger_sha256": "26b04f3130d8a1cc02ca2e1931fdd29d3cd35cd3d65f72207f5c833e187415b8"
+        },
+        {
+          "case_id": "sample_4292467329a2b9fe",
+          "status": "completed",
+          "finding_count": 0,
+          "ledger_sha256": "16c991783154c9c09513e02946f60835d30fc6a6a4b49ebcac54098b36ccf71e"
+        },
+        {
+          "case_id": "sample_436c972fee9d2e07",
+          "status": "completed",
+          "finding_count": 1,
+          "ledger_sha256": "de31c94d53382ef541f676132e9c4999b27d2dd7b37905c5be4e288f750cd024"
+        },
+        {
+          "case_id": "sample_4571f2fbe823a97a",
+          "status": "completed",
+          "finding_count": 0,
+          "ledger_sha256": "9244ac3aac478e29d43115bde8023bf4f97db265d60949099f8b5b4446da2a37"
+        },
+        {
+          "case_id": "sample_45aa059d4ae0ad7b",
+          "status": "completed",
+          "finding_count": 0,
+          "ledger_sha256": "0e10944f468e345e17ad6734334ceabe2e78c79859ce5919140565ca0c5b6183"
+        },
+        {
+          "case_id": "sample_467ed5b7e226efcb",
+          "status": "completed",
+          "finding_count": 0,
+          "ledger_sha256": "8c85fc6a352ac5b6f07c2cb867fff75a2ceb66466abd945acfecfa7267c978a6"
+        },
+        {
+          "case_id": "sample_46a2b8d8b362c1e7",
+          "status": "completed",
+          "finding_count": 0,
+          "ledger_sha256": "69a5c87b089cabeb892a43b4ca5c7b46e04cf1bd22c69775280dbdc61a6ca841"
+        },
+        {
+          "case_id": "sample_487e3efae11ef132",
+          "status": "completed",
+          "finding_count": 0,
+          "ledger_sha256": "30c42407cc8546373fd25f2c7b1551060b72dd9a7a2873a32b20f3fa1c9dca4c"
+        },
+        {
+          "case_id": "sample_48ceaeeceeeb869f",
+          "status": "completed",
+          "finding_count": 0,
+          "ledger_sha256": "b80dbedabcdf4f9831c8405485640fc8e11ecfcbc834fa2dedcb5974c7307048"
+        },
+        {
+          "case_id": "sample_4a0ecd1da170bfda",
+          "status": "completed",
+          "finding_count": 0,
+          "ledger_sha256": "77b88f1b1ebf3ad64db34c42525251449af644f39856da4b5cda02f27b48c6eb"
+        },
+        {
+          "case_id": "sample_4a631143ce628eef",
+          "status": "completed",
+          "finding_count": 0,
+          "ledger_sha256": "62fa0d1fc8e2ad1d8ebcf657f3dfa14d862b1a4a30fdd4c60084b17f415c03c3"
+        },
+        {
+          "case_id": "sample_4b167278ddf9d2ae",
+          "status": "completed",
+          "finding_count": 0,
+          "ledger_sha256": "813357362cd7903a76c88525a5ddf550d8240fed8e7e0cb201c94d7f28a666f7"
+        },
+        {
+          "case_id": "sample_4f4f06e2775bda46",
+          "status": "completed",
+          "finding_count": 0,
+          "ledger_sha256": "59e03912cc8169a2ed88ab71413619436a21f2386d0210f29b2a28ee0dc83dfc"
+        },
+        {
+          "case_id": "sample_4f8b163b6394ddd3",
+          "status": "completed",
+          "finding_count": 0,
+          "ledger_sha256": "6853e89aa29e4e871155e2767237b51cb1bf3816d57ef4b8e9bb3c37df6bdd84"
+        },
+        {
+          "case_id": "sample_5063be6ec1c5c6bd",
+          "status": "completed",
+          "finding_count": 0,
+          "ledger_sha256": "3d00519af91bf7e4ef117a1d2887cefff0dfb85cbc4dfaf8f025bec0e72b271d"
+        },
+        {
+          "case_id": "sample_5089709ef414990e",
+          "status": "completed",
+          "finding_count": 0,
+          "ledger_sha256": "b5bb956d10e03bc74df8ee7683997da4cd8ccd85d30b139e653b6209f263ced7"
+        },
+        {
+          "case_id": "sample_51c41ce2bf890e41",
+          "status": "completed",
+          "finding_count": 0,
+          "ledger_sha256": "f8af0a887a6e2d403472566df1dd931207bf9be0aaffbe7c5bc20544b4c89125"
+        },
+        {
+          "case_id": "sample_53727a869511b736",
+          "status": "completed",
+          "finding_count": 0,
+          "ledger_sha256": "5a7bb89313d19f97421986eebb04c59b2a21516e8169d3644864ec068eb750d4"
+        },
+        {
+          "case_id": "sample_543c292b520c8a42",
+          "status": "completed",
+          "finding_count": 0,
+          "ledger_sha256": "49dd6c08e597614557340f648bd323aa5bcc9711b1687eff492ed99bddf67f59"
+        },
+        {
+          "case_id": "sample_559e5cab2e95929d",
+          "status": "completed",
+          "finding_count": 0,
+          "ledger_sha256": "dd4eaa98507931cb8f76e2c56dae2c792949b2d55030a09d5396fadc561ff5a7"
+        },
+        {
+          "case_id": "sample_55ad3bfaf9a16b94",
+          "status": "completed",
+          "finding_count": 0,
+          "ledger_sha256": "d2c24f3700453a7be1ac4c533bcd8a27034e4fd5673e1c539dbd532993352440"
+        },
+        {
+          "case_id": "sample_56a3870291fdb1da",
+          "status": "completed",
+          "finding_count": 0,
+          "ledger_sha256": "02e804202e1d54cad5a13eaf7f6da127f8c1bdc03f962bb1d165e35c4de54867"
+        },
+        {
+          "case_id": "sample_57c4ffb210753d36",
+          "status": "completed",
+          "finding_count": 0,
+          "ledger_sha256": "ad863e7a09d4aa809f7a17de5c29320f1c5c328c614c092c2ae9bba1102daf10"
+        },
+        {
+          "case_id": "sample_5918935a69d586ce",
+          "status": "completed",
+          "finding_count": 0,
+          "ledger_sha256": "abb7615692196c8bc070b113dc348de5bc28acc46ccf2c13a88ebc67a8fbec3a"
+        },
+        {
+          "case_id": "sample_591ab32fb120a029",
+          "status": "completed",
+          "finding_count": 0,
+          "ledger_sha256": "cd8534d042195b9288d7479be165dc007d6ad68651853575586fd97f5b0ae695"
+        },
+        {
+          "case_id": "sample_599f8e023a155923",
+          "status": "completed",
+          "finding_count": 0,
+          "ledger_sha256": "8e9ae198c03cd9461787ba80e459c8454b1b17e70c9af083c10a9f8326cfe857"
+        },
+        {
+          "case_id": "sample_59abcb4ab1c3fc35",
+          "status": "completed",
+          "finding_count": 0,
+          "ledger_sha256": "1daa1079b634cd0ae36719866bd42403909867e96f83964b95651b8170c40491"
+        },
+        {
+          "case_id": "sample_5b2ccb7b61f97641",
+          "status": "completed",
+          "finding_count": 0,
+          "ledger_sha256": "18cdb7472d64e6da928b55075331d19e771d5f717373e3096f6e0a6e841d5499"
+        },
+        {
+          "case_id": "sample_5b8f2a8163755ad9",
+          "status": "completed",
+          "finding_count": 0,
+          "ledger_sha256": "2e325edb314c7728f6f143d23d752bdc9228302b0ed16c6d7e9d0c4a9e4d2dcb"
+        },
+        {
+          "case_id": "sample_5de40cb0170221fb",
+          "status": "completed",
+          "finding_count": 0,
+          "ledger_sha256": "ca3f09b8123d36b792456b1b628e44ba46449fb669448f3b210748991825fa37"
+        },
+        {
+          "case_id": "sample_5e3354e7ace20392",
+          "status": "completed",
+          "finding_count": 0,
+          "ledger_sha256": "2d87da9749406b537185bfde8568a136831d8f72f1fcb72b286b0a8c47a32b7e"
+        },
+        {
+          "case_id": "sample_5e9e118f1d10e327",
+          "status": "completed",
+          "finding_count": 0,
+          "ledger_sha256": "e2692b6458a87aa93cc6b00b10a1f72c390112b28d6bd2b697fdba92d1b51281"
+        },
+        {
+          "case_id": "sample_603d58359ed1b17e",
+          "status": "completed",
+          "finding_count": 1,
+          "ledger_sha256": "49990503ac40f0e4dd9dad50245fa7abbe2ee4e36e1b9170145d2bc69e6de121"
+        },
+        {
+          "case_id": "sample_629f0cafba4fa2dd",
+          "status": "completed",
+          "finding_count": 0,
+          "ledger_sha256": "e6813d5b8200f7b6a7933218b85f65701b42527ac3bb5604589ac49209e6b51f"
+        },
+        {
+          "case_id": "sample_6406ed2e88b1c205",
+          "status": "completed",
+          "finding_count": 0,
+          "ledger_sha256": "5e0a11234265a7d287894d28b7fc74e9159b8c067149b5d5d96f6e2cc3ae8a3f"
+        },
+        {
+          "case_id": "sample_65fbaa040b0543e0",
+          "status": "completed",
+          "finding_count": 0,
+          "ledger_sha256": "ced745da40fbb5b605f0921c2fbd34df4790dfe9442aa5a2f98cd6eb3b9ffd84"
+        },
+        {
+          "case_id": "sample_6639c258f16a43c6",
+          "status": "completed",
+          "finding_count": 0,
+          "ledger_sha256": "0d183c9b5bca53f0ce38f971944cf8269f6135c109898a76e75c71344bc3d44e"
+        },
+        {
+          "case_id": "sample_67a8fe61b46b08a2",
+          "status": "completed",
+          "finding_count": 0,
+          "ledger_sha256": "b3342f5c922c8ecbfea7b455d0c569373a13ac365af181e50752706c9138f22f"
+        },
+        {
+          "case_id": "sample_6c0d1000b404a6c0",
+          "status": "completed",
+          "finding_count": 0,
+          "ledger_sha256": "94ed5554b8bd0772909a22d5b91df99ba10dec57750aa42c33c46e7a73a3c27e"
+        },
+        {
+          "case_id": "sample_6d8336e8a0e86952",
+          "status": "completed",
+          "finding_count": 0,
+          "ledger_sha256": "2e502e45b153f2cd1feeaf3f01137a8b578485a04207ed2da2e73c134e9057ce"
+        },
+        {
+          "case_id": "sample_6e234ba532e979d2",
+          "status": "completed",
+          "finding_count": 0,
+          "ledger_sha256": "772bb95545a57bd1fc9fb0c87eadb5ec8cb020133deceaa012e31c08f569b7ca"
+        },
+        {
+          "case_id": "sample_6ffb9f5b6e28664d",
+          "status": "completed",
+          "finding_count": 0,
+          "ledger_sha256": "73d5e5bfb8255b9c231f93c045ab9bf96a33a6414708a5a5e99c87d0c60033cc"
+        },
+        {
+          "case_id": "sample_702655be293d1151",
+          "status": "completed",
+          "finding_count": 0,
+          "ledger_sha256": "5db415ecc142a51d3a947436b207207c453b590fe88c3f7172276e21296ade43"
+        },
+        {
+          "case_id": "sample_721926ed055c6cd9",
+          "status": "completed",
+          "finding_count": 0,
+          "ledger_sha256": "36d9d3e03a6b5d902d8b6af69d12f49786ab945a7d9ee91c2d43d69b3480ca1a"
+        },
+        {
+          "case_id": "sample_72728855a4c64fe4",
+          "status": "completed",
+          "finding_count": 0,
+          "ledger_sha256": "0712639e4c4ca1531663d00eba1a770f4120907ae13ae3f4741aedad5433f1cd"
+        },
+        {
+          "case_id": "sample_72b96988636eb569",
+          "status": "completed",
+          "finding_count": 0,
+          "ledger_sha256": "d076a84d5b45241601f043b4a1442a467d7671e0464da236663996f17b826400"
+        },
+        {
+          "case_id": "sample_73570cc5c9e414e7",
+          "status": "completed",
+          "finding_count": 0,
+          "ledger_sha256": "effcacd179ef75cc391b91a28ae301cafb78bce9502929d8fee49a8f6da501ec"
+        },
+        {
+          "case_id": "sample_75c19492ac1a73ce",
+          "status": "completed",
+          "finding_count": 0,
+          "ledger_sha256": "0c6b1541caafb9d58383e6f814491c10201b64fb9c598b2eb58a7c9afeedce79"
+        },
+        {
+          "case_id": "sample_775d920c30ce4f33",
+          "status": "completed",
+          "finding_count": 0,
+          "ledger_sha256": "65a0a5746b9c912d47437b9deb8e2ff6d1534c178afbdb8aede2d3d0964f2497"
+        },
+        {
+          "case_id": "sample_7849e21e959a3336",
+          "status": "completed",
+          "finding_count": 0,
+          "ledger_sha256": "d0cf710b93fd208f1803bfb72fe9f210ef6f77535924d2380399bd6aa937cca8"
+        },
+        {
+          "case_id": "sample_78977fc7481b9001",
+          "status": "completed",
+          "finding_count": 0,
+          "ledger_sha256": "02f2e5c74486e92830a29bcb956da1826a5fef3af560edbf2f49dfe3a2ad7c30"
+        },
+        {
+          "case_id": "sample_7a64faf876f144ed",
+          "status": "completed",
+          "finding_count": 0,
+          "ledger_sha256": "0fadc3859e6c0fc97b72faa1adc0ee547230a48687b47002a46cb08095765d3c"
+        },
+        {
+          "case_id": "sample_7a8e3c27de83cf26",
+          "status": "completed",
+          "finding_count": 0,
+          "ledger_sha256": "d78180f67b3de2f4dd70cbb864183c7b36eec49e0dbc4ec2bf11e51d82dc41c7"
+        },
+        {
+          "case_id": "sample_7bcd131471a28294",
+          "status": "completed",
+          "finding_count": 0,
+          "ledger_sha256": "7e913b928891c9414904d6c2bce9b28a1c30c3b48b4c7abf46e93a262219ad1a"
+        },
+        {
+          "case_id": "sample_7c2cffae5314505d",
+          "status": "completed",
+          "finding_count": 0,
+          "ledger_sha256": "d660dfa22fb37c47f92694ce203366c7b7fadd9f9d52bf846cb43f4cc8bdd56e"
+        },
+        {
+          "case_id": "sample_7cf7582ee7b461d9",
+          "status": "completed",
+          "finding_count": 0,
+          "ledger_sha256": "454ab51fc74ebfdeb221b728152b285510e33ecda8d719a7eed52a2a23e4ba1a"
+        },
+        {
+          "case_id": "sample_7e1abd7ff5348746",
+          "status": "completed",
+          "finding_count": 0,
+          "ledger_sha256": "963706bc07f2d46be7bcbe93182a86ca3619b8a838cae37d18bc385135bb9d42"
+        },
+        {
+          "case_id": "sample_7fdf56d2a779d9c4",
+          "status": "completed",
+          "finding_count": 0,
+          "ledger_sha256": "8a67b6c64d36ad5e72d876070c91381c6b33c839727a524284216c7b5e4ea99e"
+        },
+        {
+          "case_id": "sample_8224202115090380",
+          "status": "completed",
+          "finding_count": 0,
+          "ledger_sha256": "88558031960359cff73a2ed065b06b01ca0b7b1afce4c742d06275077712e742"
+        },
+        {
+          "case_id": "sample_8267ea80348aee76",
+          "status": "completed",
+          "finding_count": 0,
+          "ledger_sha256": "0d32d6de26753355bbb2745b8808d15357051e2501b2e2bf88ee5e5a4c7c49e0"
+        },
+        {
+          "case_id": "sample_82bf2f6ac629028f",
+          "status": "completed",
+          "finding_count": 0,
+          "ledger_sha256": "381dae256d8d7ef8ff99fda8bba25b9b169e54df2489328d2d30303689cb0b1a"
+        },
+        {
+          "case_id": "sample_836ecda77b7423d3",
+          "status": "completed",
+          "finding_count": 0,
+          "ledger_sha256": "f887df4c01a9a304b49cb0a51da999d4964075eba879167881db597053464948"
+        },
+        {
+          "case_id": "sample_8579edd56292d964",
+          "status": "completed",
+          "finding_count": 0,
+          "ledger_sha256": "341ca89414290e21a0d921ce64e9fe47a190a7a9812b687e50f732c741777557"
+        },
+        {
+          "case_id": "sample_8700993ffc3dd7e3",
+          "status": "completed",
+          "finding_count": 0,
+          "ledger_sha256": "66cfe71e1f6e96f545350d98e09ab205c3bba15f9bcd931b4f076036a4cab170"
+        },
+        {
+          "case_id": "sample_885ff4a5b71b32e8",
+          "status": "completed",
+          "finding_count": 0,
+          "ledger_sha256": "b1e957da6c18ba7ff7ea4fdd2faaf448c628ceaca51f9086be6651fbd11bf51d"
+        },
+        {
+          "case_id": "sample_88b3f83840cbaa74",
+          "status": "completed",
+          "finding_count": 0,
+          "ledger_sha256": "3c84b4b90ad1fd9cfa178a58b4e4a4ec49acf7dafcbc71f0b7015ff7f67eadad"
+        },
+        {
+          "case_id": "sample_8a3243a3f71ec5d6",
+          "status": "completed",
+          "finding_count": 0,
+          "ledger_sha256": "a25603568728462f57d15117c7f0393fa2338dc98daa6836b5602189fc3edf45"
+        },
+        {
+          "case_id": "sample_8a3bc9ada1227661",
+          "status": "completed",
+          "finding_count": 0,
+          "ledger_sha256": "bd7d2ee06e6ff4ec555c30b350f6f0f1a8444d240f30640ef46fd911c20df49c"
+        },
+        {
+          "case_id": "sample_8c52a3125abc31ac",
+          "status": "completed",
+          "finding_count": 0,
+          "ledger_sha256": "0c9553e90e191a3f7069ad6eb94c16a74c68e93c2906bd52c6e3c248c57c4844"
+        },
+        {
+          "case_id": "sample_8d2981debe4d037b",
+          "status": "completed",
+          "finding_count": 0,
+          "ledger_sha256": "35af4cbb06bd0ed6f248b97a4425ec96cc83f2a4405dd4eec183e35fb3d77667"
+        },
+        {
+          "case_id": "sample_8f7a9389fc7d68c8",
+          "status": "completed",
+          "finding_count": 0,
+          "ledger_sha256": "cd514582194aa406f0446ae3e656f9058705a48024b9b83b3e2d3ac3259a1d22"
+        },
+        {
+          "case_id": "sample_8f9abcf73c35ff52",
+          "status": "completed",
+          "finding_count": 0,
+          "ledger_sha256": "d689310bdfd5cd3fde83b2429d0ad96a61cbe5f76b170c06a5d0bbcd664db460"
+        },
+        {
+          "case_id": "sample_93b505ad679b16ae",
+          "status": "completed",
+          "finding_count": 0,
+          "ledger_sha256": "afd0aa919cc3aa83a4586eac45705b61e72896d5b38a3702a73075c77fa8c561"
+        },
+        {
+          "case_id": "sample_9426f669717ad204",
+          "status": "completed",
+          "finding_count": 0,
+          "ledger_sha256": "5b047700f971a47a8061110b43901dccbe956f94c0365c36ef95f531534f3cfe"
+        },
+        {
+          "case_id": "sample_9437ca4e40b0a479",
+          "status": "completed",
+          "finding_count": 0,
+          "ledger_sha256": "5bcda7e750cc3c892710542f998f18e4e9a9eb006e822652250b9b527724775c"
+        },
+        {
+          "case_id": "sample_95c4b243447d7e8b",
+          "status": "completed",
+          "finding_count": 0,
+          "ledger_sha256": "0f6ba21dc35d41823607a305ae0f43bceb6c988146180e5e89ea6b957422872f"
+        },
+        {
+          "case_id": "sample_9737cf0fe7eee0f8",
+          "status": "completed",
+          "finding_count": 0,
+          "ledger_sha256": "785f4c78c6499267762d28768d05ff04e4372ed7a6f20d8b981c099c9b614b04"
+        },
+        {
+          "case_id": "sample_980b2e0cfbfeef47",
+          "status": "completed",
+          "finding_count": 0,
+          "ledger_sha256": "66aa960bfdcf607cbdbeee8c44e541106b722887f1298dac8da4cdc348f28209"
+        },
+        {
+          "case_id": "sample_99d089d8d6dd72e8",
+          "status": "completed",
+          "finding_count": 2,
+          "ledger_sha256": "5aafc8daa9f388327ffb92b944a6e4fb1a96e1cd58d0887696ccf8974209853f"
+        },
+        {
+          "case_id": "sample_9ba5c64171fb61aa",
+          "status": "completed",
+          "finding_count": 0,
+          "ledger_sha256": "e22312042e5aaa32cf90b5203c611be4991d726c8eb1762293e1b08659fbd353"
+        },
+        {
+          "case_id": "sample_9e3cf86ae466df50",
+          "status": "completed",
+          "finding_count": 0,
+          "ledger_sha256": "2d3f457bba8c03d3e111621401b397b39668853b42455ae9f438640e66a54dc9"
+        },
+        {
+          "case_id": "sample_9e8c452ecd8f39ca",
+          "status": "completed",
+          "finding_count": 0,
+          "ledger_sha256": "1e1fb04f00e64bcb9488b59b7a2cdb29893623d75b38e852dd0a95cca8c4fcb2"
+        },
+        {
+          "case_id": "sample_a197e2d4df1fc4ff",
+          "status": "completed",
+          "finding_count": 0,
+          "ledger_sha256": "dc6395b791095be79971f77811a9deaf78ece63b9c2126d3f5ecf44e153dcf8a"
+        },
+        {
+          "case_id": "sample_a34a4219dc9d2853",
+          "status": "completed",
+          "finding_count": 0,
+          "ledger_sha256": "ce03047f72fad18dca804d9b4db44d64450ae442b4d8c7d0903238b207f47622"
+        },
+        {
+          "case_id": "sample_a394c3ffae01b5d9",
+          "status": "completed",
+          "finding_count": 0,
+          "ledger_sha256": "6f90c2165f26fcc8ff4a90f4e3c6db30a4cc9b06ba0426d61599ad69dd5cec57"
+        },
+        {
+          "case_id": "sample_a4544efba11490c8",
+          "status": "completed",
+          "finding_count": 0,
+          "ledger_sha256": "fb3e26bcf214d7df7240b4218bc3ea7b83949404c9d0e98ca6b06e7c519f58aa"
+        },
+        {
+          "case_id": "sample_a45933ee65c6dd8c",
+          "status": "completed",
+          "finding_count": 0,
+          "ledger_sha256": "3f5c190eb575fa87f3e8d594915199baad999dd89505189234f840f9243effe2"
+        },
+        {
+          "case_id": "sample_a511bd163bc6a1ea",
+          "status": "completed",
+          "finding_count": 1,
+          "ledger_sha256": "93d09e0576a9563dc9e409386507f3910257034bb2e137480c68726b503debc0"
+        },
+        {
+          "case_id": "sample_a6a96e4ed27ccc6b",
+          "status": "completed",
+          "finding_count": 0,
+          "ledger_sha256": "f356f91f9bfb232522f7fd421c4d7f29c65a97bf5d8bb350364d781ba74e53c6"
+        },
+        {
+          "case_id": "sample_acf4ee6b8b8adeb6",
+          "status": "completed",
+          "finding_count": 0,
+          "ledger_sha256": "fedb66007a7d8fd82ffe037b845babdbada13d006f5df859294c819611b02f1a"
+        },
+        {
+          "case_id": "sample_ad507ff96a597b54",
+          "status": "completed",
+          "finding_count": 0,
+          "ledger_sha256": "47ceb418f66a86a810366a7dc4665915bfce7aafcacdf9cebdd85833eee74290"
+        },
+        {
+          "case_id": "sample_af52f9d50e553750",
+          "status": "completed",
+          "finding_count": 0,
+          "ledger_sha256": "881aa98039c6eb653dd1b63fdccad679ca5c51f7b8f2190456a5b3025ee9680b"
+        },
+        {
+          "case_id": "sample_af99cc8acaae0095",
+          "status": "completed",
+          "finding_count": 0,
+          "ledger_sha256": "126a3b9e856e58d6723fe3993ffc2fa20457c830b35f11b90bdcbccb0f02f3ad"
+        },
+        {
+          "case_id": "sample_b02db38052b392a8",
+          "status": "completed",
+          "finding_count": 0,
+          "ledger_sha256": "cc5475dd121265822344fc509039c187ba5ea01ddb2a1e30f677b76ffa3f8a0a"
+        },
+        {
+          "case_id": "sample_b56d53d79652dc33",
+          "status": "completed",
+          "finding_count": 0,
+          "ledger_sha256": "fde5e3760562c3fdb4abe05aa11c30b2f51d4e62d3f8b1acac006ed5c0b6e5e3"
+        },
+        {
+          "case_id": "sample_b60cf55822933d6f",
+          "status": "completed",
+          "finding_count": 0,
+          "ledger_sha256": "81ba9b14d26a15ae8f25a4f66d423d85957a65fe791a47e13d99b020f22a5c55"
+        },
+        {
+          "case_id": "sample_b7577e50479d6425",
+          "status": "completed",
+          "finding_count": 0,
+          "ledger_sha256": "f13c12cec05a0303e0e5200e0d2f41cdb06d2ec97a7bc01a5e5d4d142eb7ad9a"
+        },
+        {
+          "case_id": "sample_b7591f91dc90b5c6",
+          "status": "completed",
+          "finding_count": 0,
+          "ledger_sha256": "2464df9a43b9abfc4ceb85e425ffa3f4c38f344a489921750cfe9397f13147b3"
+        },
+        {
+          "case_id": "sample_b79464dcf348f9b9",
+          "status": "completed",
+          "finding_count": 0,
+          "ledger_sha256": "b61951d3f4a43e3b9d749524e0c625cbec336924c5710d6d1159bf6e05e920d9"
+        },
+        {
+          "case_id": "sample_b7e24b81f224addd",
+          "status": "completed",
+          "finding_count": 0,
+          "ledger_sha256": "1a7fd704e677f0c3c33591f851427749c9f047e5e9b2cd9d16d86a2ed81a99a5"
+        },
+        {
+          "case_id": "sample_b80a3f5ddb4f04f5",
+          "status": "completed",
+          "finding_count": 0,
+          "ledger_sha256": "4f61d4123f126d91ac35f1c80aeb4af8be6205e35c33412ae4c691ca1bde7394"
+        },
+        {
+          "case_id": "sample_bb090b02677d85b2",
+          "status": "completed",
+          "finding_count": 0,
+          "ledger_sha256": "51abf91d52fc82f7dae14ab6143a6050e62e1a1ad8e9a8fb17415cacac928bdd"
+        },
+        {
+          "case_id": "sample_bb644c0d49c437a6",
+          "status": "completed",
+          "finding_count": 0,
+          "ledger_sha256": "ec60dccd4593ddc29d3a43ed5ba1f6c67650a524c77820f709f5e6bea26498d0"
+        },
+        {
+          "case_id": "sample_bede7cb4a0e61ba2",
+          "status": "completed",
+          "finding_count": 0,
+          "ledger_sha256": "4f6be2dd3361ae8e81158ec122df377c15dacafd7493abbfee0b28c425b115f6"
+        },
+        {
+          "case_id": "sample_bee8c6b1b9d4e068",
+          "status": "completed",
+          "finding_count": 0,
+          "ledger_sha256": "f3c2409470178d181d8954f32a8cf5e78619f9412f91812db13bd8046f0cd446"
+        },
+        {
+          "case_id": "sample_bf83ff260154a04b",
+          "status": "completed",
+          "finding_count": 0,
+          "ledger_sha256": "877a4dc4dfc67b501651fb07c70300114ba09b45ec06fe3ef344b0b95dc286f3"
+        },
+        {
+          "case_id": "sample_c00ffe45a6da1dca",
+          "status": "completed",
+          "finding_count": 0,
+          "ledger_sha256": "435ec51e9db081c8b2a44badab98fae3ede5546aae78c067502954e7f911f4b8"
+        },
+        {
+          "case_id": "sample_c13ba260edb63ff6",
+          "status": "completed",
+          "finding_count": 0,
+          "ledger_sha256": "910e2f675731ea8ca967fee68eae53a603078e68275d7232e98f50d131ab05ef"
+        },
+        {
+          "case_id": "sample_c1c7e948192df9c6",
+          "status": "completed",
+          "finding_count": 0,
+          "ledger_sha256": "53c460fe8711869e1f3fa7ed551898bcf35d6df43f9214a29a3b2eba9c24871f"
+        },
+        {
+          "case_id": "sample_c28d2f33e6f03257",
+          "status": "completed",
+          "finding_count": 0,
+          "ledger_sha256": "04f58b6a78485f3aad9b0c7d41c9bd4e526fee191760a2bc83e0253fd88a2a83"
+        },
+        {
+          "case_id": "sample_c40bb480e7041974",
+          "status": "completed",
+          "finding_count": 0,
+          "ledger_sha256": "238752df6af1fb0c9d7b72e3d3a9be57c61ab23a7e9615733fc500c5c2e81b8e"
+        },
+        {
+          "case_id": "sample_c50abe75165af32b",
+          "status": "completed",
+          "finding_count": 0,
+          "ledger_sha256": "f95a372f3cf89ab2d76c2d8b7e522e99f5a61fa69ad0b9b4ede220c23ab74c9c"
+        },
+        {
+          "case_id": "sample_c735f81fedd9ac64",
+          "status": "completed",
+          "finding_count": 0,
+          "ledger_sha256": "feea095420e8e950682961458cd64856aa46b4e857dbf311bfd46a2b4fb72f1a"
+        },
+        {
+          "case_id": "sample_c8bcf5f8b6d74871",
+          "status": "completed",
+          "finding_count": 0,
+          "ledger_sha256": "c8a0e1d9c670dfab495cc58b3589c60ab40e02e2664de7ceac40369d983411fe"
+        },
+        {
+          "case_id": "sample_cb1fba2570a76bb4",
+          "status": "completed",
+          "finding_count": 0,
+          "ledger_sha256": "0434768e0395c3c4274bc4f30dca87b60d1af48df3bd8f15376fabd31a2cf853"
+        },
+        {
+          "case_id": "sample_cb529d86935ba8f0",
+          "status": "completed",
+          "finding_count": 0,
+          "ledger_sha256": "a3607443cc8a51f83945c537c936a2391b303d2bd11bb5b71d01ae6320cfc74c"
+        },
+        {
+          "case_id": "sample_cc4352ede62063bd",
+          "status": "completed",
+          "finding_count": 0,
+          "ledger_sha256": "cab6c7ac4fff2dcc7d76628027e368346ef87f091bce9c918f1cf9c61b1caef2"
+        },
+        {
+          "case_id": "sample_cd522acfc3f08d55",
+          "status": "completed",
+          "finding_count": 0,
+          "ledger_sha256": "cd4999ed98b50ffa738051a9640db6b43c62f8e66aeffec27de3327157420347"
+        },
+        {
+          "case_id": "sample_cea9fa1537c80a1b",
+          "status": "completed",
+          "finding_count": 0,
+          "ledger_sha256": "2db30cd6eba9391e76a47cfe545e048f62004277bae13c33bf4a8fef9efd8c5a"
+        },
+        {
+          "case_id": "sample_cf735b71fae892c8",
+          "status": "completed",
+          "finding_count": 0,
+          "ledger_sha256": "59e58c1af369376e6732bc35df7109e989a82725d846643d3af11ccc63a32476"
+        },
+        {
+          "case_id": "sample_d2970c915a1b9d7f",
+          "status": "completed",
+          "finding_count": 0,
+          "ledger_sha256": "b7589c3ab174f8bca960ebea11c54a5234849080611f6efabf4c85a84eeac028"
+        },
+        {
+          "case_id": "sample_d3bb2e906b7f4534",
+          "status": "completed",
+          "finding_count": 0,
+          "ledger_sha256": "eaa955b0b3c104647d9fc67d4109d2b73e0e8b566a0d7ab3b3bc7cdbded096be"
+        },
+        {
+          "case_id": "sample_d3f076f50700cb40",
+          "status": "completed",
+          "finding_count": 0,
+          "ledger_sha256": "813682c1cd2fef029d195a13312f0834ad4845b860b50a5cad0620906d44d352"
+        },
+        {
+          "case_id": "sample_d5f1a80abf401ee4",
+          "status": "completed",
+          "finding_count": 0,
+          "ledger_sha256": "37c5a23d5c26c39da41a04f21a56d857d02a8bf5fcf03406817d5b2965a5261b"
+        },
+        {
+          "case_id": "sample_d5f6c37d2cc4052a",
+          "status": "completed",
+          "finding_count": 0,
+          "ledger_sha256": "c415fdc36758077fd4a0d34f1d66dc74684b53decf7f564e0d88ce78e29ad848"
+        },
+        {
+          "case_id": "sample_d604110e86fd8e72",
+          "status": "completed",
+          "finding_count": 0,
+          "ledger_sha256": "1a80d45d1ee70faa10c41dd7ddecb05ad13773334eb638cbb97fc5e765d4c5af"
+        },
+        {
+          "case_id": "sample_d6db454d6c5fe283",
+          "status": "completed",
+          "finding_count": 0,
+          "ledger_sha256": "eef4961c8f4f2108ec94c26e96431e5e22b3a303f17c33772d31919bb5c58d09"
+        },
+        {
+          "case_id": "sample_d725a5f9af591468",
+          "status": "completed",
+          "finding_count": 0,
+          "ledger_sha256": "4edcaead3e4ffe66d8573c12fe915817d87d8b6d7e3ed0422034f3e975da52e7"
+        },
+        {
+          "case_id": "sample_d784b8d91119ec84",
+          "status": "completed",
+          "finding_count": 0,
+          "ledger_sha256": "1329ac757507c2b4e0b6bf8b2ff8e7335462020f85311ec64483af9e5191cad5"
+        },
+        {
+          "case_id": "sample_d945857674cbddf7",
+          "status": "completed",
+          "finding_count": 0,
+          "ledger_sha256": "3ab7a9ec967bb61efce0307fe59cce219dc7015ade922089e2791916b5651e73"
+        },
+        {
+          "case_id": "sample_dcb73b91c0d3a694",
+          "status": "completed",
+          "finding_count": 0,
+          "ledger_sha256": "07a80c01762d65900471950a6b2df0494a4b70491a2e6d5088de800b5a99b250"
+        },
+        {
+          "case_id": "sample_dfaa204cd9a20d43",
+          "status": "completed",
+          "finding_count": 0,
+          "ledger_sha256": "4cae978f72aa29a6176f48c233174820ecbcb5ea507df4da0d7358694a663cd0"
+        },
+        {
+          "case_id": "sample_e38f4fac426c2871",
+          "status": "completed",
+          "finding_count": 0,
+          "ledger_sha256": "a6fb228f4764f312d188fd3c212491cdff49d0a1bab9e148f05f150f8f794c7a"
+        },
+        {
+          "case_id": "sample_e3dcc974f6a682b4",
+          "status": "completed",
+          "finding_count": 0,
+          "ledger_sha256": "e6c7d6ef9c03bc07afa1a3b61d786669b5305037bf41214ec57fc00c6cc825e2"
+        },
+        {
+          "case_id": "sample_e44eb073274e15cd",
+          "status": "completed",
+          "finding_count": 0,
+          "ledger_sha256": "33ef04660b2237a691308f80b37b0aaa598db8d97212fb1526ab1be2875271e3"
+        },
+        {
+          "case_id": "sample_e5b0588e5c1b15e8",
+          "status": "completed",
+          "finding_count": 0,
+          "ledger_sha256": "aa6adebeb875e63d2645cc395e1594c51b933f3d08fd500a71f83355c6b23436"
+        },
+        {
+          "case_id": "sample_e6392d9cc3b2ed14",
+          "status": "completed",
+          "finding_count": 0,
+          "ledger_sha256": "9a515ca47ee34567e0c9b589c6f9542766d9190bd3451b29c46a584a047f9922"
+        },
+        {
+          "case_id": "sample_e7258ff1fdafd48e",
+          "status": "completed",
+          "finding_count": 0,
+          "ledger_sha256": "c916f6b5d62458a896fac2c0b3541c93eb3d506de9cd5cfed2238b779052401d"
+        },
+        {
+          "case_id": "sample_e73c6cf289a44ddd",
+          "status": "completed",
+          "finding_count": 0,
+          "ledger_sha256": "743814cc6305d54a1a2b7244deb6dcb57d59f4e64b6a2b1eca0a8dfce9fcab9e"
+        },
+        {
+          "case_id": "sample_eb69fa575b5ef54e",
+          "status": "completed",
+          "finding_count": 0,
+          "ledger_sha256": "05a189f9bbec15053036e51e2060732a879e0153872d898d0a1f735e6fcd62e0"
+        },
+        {
+          "case_id": "sample_edc493faf5409182",
+          "status": "completed",
+          "finding_count": 0,
+          "ledger_sha256": "5eb56cdf43f8c1606d7509846d120c2d3ceb7943f92d19e4c4589d03d708e324"
+        },
+        {
+          "case_id": "sample_eec93b42886e62ab",
+          "status": "completed",
+          "finding_count": 0,
+          "ledger_sha256": "c8a6a7219f5c4d545b3c047d093eb4a838d36e99ae5df942d3785e5736ed768c"
+        },
+        {
+          "case_id": "sample_eee98c8716ef47b6",
+          "status": "completed",
+          "finding_count": 0,
+          "ledger_sha256": "65ea72f1249e0379739521abaf994c0e33b13b12c627ff462124a67ab0a3b2cd"
+        },
+        {
+          "case_id": "sample_eeeef8eaa5c804f4",
+          "status": "completed",
+          "finding_count": 0,
+          "ledger_sha256": "77f2efb651db311f01767db1ea43902a79a6408519bfbe764c41fcfcd38761fe"
+        },
+        {
+          "case_id": "sample_ef9c0267fe0c9afc",
+          "status": "completed",
+          "finding_count": 0,
+          "ledger_sha256": "b94cadf15b14401284f65ed374641848c5d23da97998adb2ca45d0a5475d0f09"
+        },
+        {
+          "case_id": "sample_f0220fcd97e9c451",
+          "status": "completed",
+          "finding_count": 0,
+          "ledger_sha256": "7539a2d8a6f3354303700e266ab92a771c93c444cb0c89570a33fc7a528123fc"
+        },
+        {
+          "case_id": "sample_f05867c7d2714e28",
+          "status": "completed",
+          "finding_count": 0,
+          "ledger_sha256": "9450d4ba57a86684de0af9417adc2e98a9049a0cbed21a58970ac397ebaed5d2"
+        },
+        {
+          "case_id": "sample_f0e202389a7ee78d",
+          "status": "completed",
+          "finding_count": 0,
+          "ledger_sha256": "1daf4709a9859ca49be8f04cd93cf0921e1658ad136fe25c69a2b55e91557d7a"
+        },
+        {
+          "case_id": "sample_f0f8b83468531e21",
+          "status": "completed",
+          "finding_count": 0,
+          "ledger_sha256": "1546d8e557dabe1cb28266bb54728f600639bac99015c6da51fa15ba04ba9cbe"
+        },
+        {
+          "case_id": "sample_f23c490fa7b236e4",
+          "status": "completed",
+          "finding_count": 0,
+          "ledger_sha256": "d6bf03f5e6321e591285698a56c8b809a8a3cafad2b584f7f1958909816ae88b"
+        },
+        {
+          "case_id": "sample_f3060bcea6e57d3f",
+          "status": "completed",
+          "finding_count": 0,
+          "ledger_sha256": "5756fe6da1fe142256da47ed68cee4255da84345e55fb6b8c90b50eae4b7d746"
+        },
+        {
+          "case_id": "sample_f39cdb86634a397f",
+          "status": "completed",
+          "finding_count": 0,
+          "ledger_sha256": "ca44dc6a81c9df98cbf3965ba04681433f086fcbd1e57df2a8b9c264fab5ac26"
+        },
+        {
+          "case_id": "sample_f4db5921ba18c290",
+          "status": "completed",
+          "finding_count": 0,
+          "ledger_sha256": "3b6057b475adf5328bb56f5c29485dabc52886193a39123d6efb1e2291c011f2"
+        },
+        {
+          "case_id": "sample_f6571bdc3225b6e8",
+          "status": "completed",
+          "finding_count": 0,
+          "ledger_sha256": "f5573078fd3e9649529a3739a073abcc41efe0465a33e9cde113d7e1515e1c35"
+        },
+        {
+          "case_id": "sample_f74a0802d497ffb9",
+          "status": "completed",
+          "finding_count": 0,
+          "ledger_sha256": "d7850887d4c666129d26a75357b9d3879528275424923b88bbd217fc216c0752"
+        },
+        {
+          "case_id": "sample_f7652431fa8c5dee",
+          "status": "completed",
+          "finding_count": 0,
+          "ledger_sha256": "1cc7b60dee1168eca7330ab63b8d2caa25c480b701dac25d43a6ee63add583c8"
+        },
+        {
+          "case_id": "sample_f7c3d6a0aae17853",
+          "status": "completed",
+          "finding_count": 0,
+          "ledger_sha256": "d264f9d8e6eea25cc227239b86aea2a547b671c0d88a77f473b5f02a66c037de"
+        },
+        {
+          "case_id": "sample_fa500db85516bdf1",
+          "status": "completed",
+          "finding_count": 0,
+          "ledger_sha256": "30681f694798123b3408c69aa05ef041959f1c390b0f488ce939c256883ee5c3"
+        },
+        {
+          "case_id": "sample_fc424d3fcbf2e9c2",
+          "status": "completed",
+          "finding_count": 0,
+          "ledger_sha256": "13f6e7bac36ea42aee048d036fa8a98764158cd343a5c9f4120bc7b232ffbd14"
+        },
+        {
+          "case_id": "sample_fd69b5ee9d5242a8",
+          "status": "completed",
+          "finding_count": 0,
+          "ledger_sha256": "a9e02f1485cb5ba9a02a6328e44a648386d5a5c6f15c0e662a8ad56fa6eadabc"
+        }
+      ]
+    }
+  ]
+}

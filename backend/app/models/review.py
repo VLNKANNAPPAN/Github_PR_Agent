@@ -23,6 +23,7 @@ class ReviewRecord(Base):
     summary: Mapped[str] = mapped_column(Text)
     warnings: Mapped[list[str]] = mapped_column(JSON, default=list)
     model_usage: Mapped[list] = mapped_column(JSON, default=list, server_default=text("'[]'"))
+    evidence_ledger: Mapped[dict] = mapped_column(JSON, default=dict, server_default=text("'{}'"))
     execution_time_ms: Mapped[int] = mapped_column(Integer)
     token_usage: Mapped[int] = mapped_column(Integer)
     created_at: Mapped[datetime] = mapped_column(

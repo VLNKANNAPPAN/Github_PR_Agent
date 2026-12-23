@@ -4,6 +4,7 @@ from pathlib import Path
 
 from app.agent.llm_client import create_llm_client
 from app.core.config import Settings
+from app.core.report_io import read_report_bytes
 from app.schemas.evaluation import EvaluationCheckpoint
 from app.services.evaluation_service import (
     DATASET_ROOT,
@@ -63,10 +64,10 @@ def main() -> int:
     }
     completed = {}
     if args.resume:
-        if not checkpoint.exists() or checkpoint.stat().st_size > 5_000_000:
+        if not checkpoint.exists():
             parser.error("A bounded checkpoint is required for --resume")
         try:
-            saved = EvaluationCheckpoint.model_validate_json(checkpoint.read_text(encoding="utf-8"))
+            saved = EvaluationCheckpoint.model_validate_json(read_report_bytes(checkpoint))
         except (OSError, ValueError):
             parser.error("Invalid checkpoint contents")
         if any(getattr(saved, key) != value for key, value in identity.items()):

@@ -158,7 +158,49 @@ export function ReviewDetails() {
                   </span>
                 </div>
                 <h3>{finding.title}</h3>
+                <p className="subtle">
+                  {finding.verification_label === "source_backed"
+                    ? "Source-backed hypothesis"
+                    : finding.verification_label === "analyzer_reported"
+                      ? "Analyzer-reported diagnostic"
+                      : "Unverified finding"}
+                  {finding.structural_validated
+                    ? " · Structural checks passed"
+                    : " · Structural checks not recorded"}
+                  {" · Semantic correctness unverified · Not reproduced"}
+                </p>
                 <p className="finding-description">{finding.description}</p>
+                {finding.hypothesis && (
+                  <details>
+                    <summary>Inspect hypothesis and source citations</summary>
+                    <p>Symbol: {finding.hypothesis.symbol}</p>
+                    <p>
+                      Causal mechanism: {finding.hypothesis.causal_mechanism}
+                    </p>
+                    {finding.hypothesis.alternatives_considered.map(
+                      (alternative, index) => (
+                        <p key={index}>
+                          Alternative considered by model: {alternative}
+                        </p>
+                      ),
+                    )}
+                    {[
+                      ...finding.hypothesis.contract_provenance,
+                      finding.hypothesis.changed_statement,
+                      ...finding.hypothesis.supporting_evidence,
+                    ].map((ref, index) => (
+                      <div className="code-block" key={index}>
+                        <div>
+                          {ref.artifact_id} · {ref.side} · {ref.start_line}–
+                          {ref.end_line}
+                        </div>
+                        <pre>
+                          <code>{ref.quote}</code>
+                        </pre>
+                      </div>
+                    ))}
+                  </details>
+                )}
                 <div className="code-block">
                   <div>
                     Evidence · line {finding.line_number}
@@ -184,7 +226,10 @@ export function ReviewDetails() {
                       : "Static analysis"}
                   </span>
                   <span>
-                    {Math.round(finding.confidence * 100)}% confidence
+                    {Math.round(finding.confidence * 100)}%{" "}
+                    {finding.source === "LLM"
+                      ? "model self-assessment"
+                      : "analyzer confidence"}
                   </span>
                 </footer>
               </article>
@@ -192,6 +237,23 @@ export function ReviewDetails() {
           </section>
         );
       })}
+      {review.evidence_ledger && "artifacts" in review.evidence_ledger && (
+        <section className="panel">
+          <h2>Evidence ledger</h2>
+          <p className="subtle">
+            Acquired source and tool observations do not confirm a defect.
+          </p>
+          {review.evidence_ledger.truncated && (
+            <p>Evidence budget reached; coverage is incomplete.</p>
+          )}
+          <details>
+            <summary>Inspect source artifacts and investigation events</summary>
+            <pre style={{ whiteSpace: "pre-wrap", overflowWrap: "anywhere" }}>
+              {JSON.stringify(review.evidence_ledger, null, 2)}
+            </pre>
+          </details>
+        </section>
+      )}
     </>
   );
 }

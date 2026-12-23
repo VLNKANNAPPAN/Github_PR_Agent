@@ -34,6 +34,7 @@ class Settings(BaseSettings):
     max_files: int = Field(default=100, ge=1, le=500)
     max_file_bytes: int = Field(default=200_000, ge=1000)
     max_context_bytes: int = Field(default=80_000, ge=1000)
+    max_evidence_bytes: int = Field(default=600_000, ge=10_000, le=4_000_000)
     max_tool_iterations: int = Field(default=6, ge=1, le=20)
     max_tool_calls: int = Field(default=18, ge=1, le=100)
     max_token_budget: int = Field(default=32_000, ge=1000)

@@ -1,5 +1,24 @@
 export type Severity = "CRITICAL" | "HIGH" | "MEDIUM" | "LOW";
 export const severities: Severity[] = ["CRITICAL", "HIGH", "MEDIUM", "LOW"];
+export interface EvidenceReference {
+  artifact_id: string;
+  side: "head" | "base";
+  start_line: number;
+  end_line: number;
+  quote: string;
+}
+export interface RegressionHypothesis {
+  contract: string;
+  contract_provenance: EvidenceReference[];
+  trigger: string;
+  impact: string;
+  introduced_by_change: string;
+  changed_statement: EvidenceReference;
+  supporting_evidence: EvidenceReference[];
+  symbol: string;
+  causal_mechanism: string;
+  alternatives_considered: string[];
+}
 export interface Finding {
   id: string;
   file_path: string;
@@ -13,6 +32,10 @@ export interface Finding {
   confidence: number;
   source: "LLM" | "STATIC_ANALYSIS";
   is_deletion_related?: boolean;
+  hypothesis?: RegressionHypothesis | null;
+  verification_label?: "unverified" | "source_backed" | "analyzer_reported";
+  structural_validated?: boolean;
+  observation_ids?: string[];
 }
 export interface Review {
   id: string;
@@ -26,6 +49,26 @@ export interface Review {
   summary: string;
   findings: Finding[];
   warnings: string[];
+  evidence_ledger?:
+    | {
+        schema_version: number;
+        head_revision: string | null;
+        base_revision: string | null;
+        artifacts: {
+          id: string;
+          kind: string;
+          path: string | null;
+          sha256: string;
+          source_locator: string;
+          complete: boolean;
+          lines: { side: string; number: number; content: string }[];
+          payload: Record<string, unknown>;
+        }[];
+        events: Record<string, unknown>[];
+        truncated: boolean;
+        limitations: string[];
+      }
+    | Record<string, never>;
   model_usage?: {
     model: string;
     status: string;

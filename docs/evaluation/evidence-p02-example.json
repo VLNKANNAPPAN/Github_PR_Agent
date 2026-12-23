@@ -1,0 +1,223 @@
+{
+  "kind": "scripted_contract_demo_not_model_performance",
+  "limitations": [
+    "No provider calls, independent adjudication or witness execution.",
+    "Source checks do not establish the narrative's semantic correctness."
+  ],
+  "complete": false,
+  "summary": "Scripted source checks; forged verification claim withheld.",
+  "warnings": [
+    "Rejected 1 invalid finding(s); valid findings were retained."
+  ],
+  "findings": [
+    {
+      "file_path": "average.py",
+      "line_number": 3,
+      "severity": "MEDIUM",
+      "category": "BUG",
+      "title": "Removed empty-input guard",
+      "description": "Contract: Empty input must return zero.\nTrigger: Call average([]).\nImpact: The zero denominator would raise ZeroDivisionError.\nIntroduced by change: Removing the guard makes the division reachable for empty input.",
+      "evidence": "if not values:\nreturn sum(values) / len(values)",
+      "suggested_fix": "Restore the documented empty-input behavior.",
+      "confidence": 0.9,
+      "source": "LLM",
+      "is_deletion_related": true,
+      "hypothesis": {
+        "contract": "Empty input must return zero.",
+        "contract_provenance": [
+          {
+            "artifact_id": "diff:average.py",
+            "side": "head",
+            "start_line": 1,
+            "end_line": 1,
+            "quote": "# Contract: empty input returns zero."
+          }
+        ],
+        "trigger": "Call average([]).",
+        "impact": "The zero denominator would raise ZeroDivisionError.",
+        "introduced_by_change": "Removing the guard makes the division reachable for empty input.",
+        "changed_statement": {
+          "artifact_id": "diff:average.py",
+          "side": "head",
+          "start_line": 3,
+          "end_line": 3,
+          "quote": "return sum(values) / len(values)"
+        },
+        "supporting_evidence": [
+          {
+            "artifact_id": "diff:average.py",
+            "side": "base",
+            "start_line": 3,
+            "end_line": 4,
+            "quote": "if not values:\n        return 0"
+          }
+        ],
+        "symbol": "average",
+        "causal_mechanism": "Deleted guard permits division by an empty length.",
+        "alternatives_considered": [
+          "The supplied comment still states the empty-input contract."
+        ]
+      },
+      "id": "bb27e00a-f54e-4d04-92fb-360b73c063ef",
+      "verification_label": "source_backed",
+      "structural_validated": true,
+      "observation_ids": [
+        "diff:average.py"
+      ]
+    }
+  ],
+  "evidence_ledger": {
+    "schema_version": 1,
+    "head_revision": null,
+    "base_revision": null,
+    "artifacts": [
+      {
+        "id": "diff:average.py",
+        "kind": "diff",
+        "path": "average.py",
+        "lines": [
+          {
+            "side": "head",
+            "number": 1,
+            "content": "# Contract: empty input returns zero."
+          },
+          {
+            "side": "base",
+            "number": 1,
+            "content": "# Contract: empty input returns zero."
+          },
+          {
+            "side": "head",
+            "number": 2,
+            "content": "def average(values):"
+          },
+          {
+            "side": "base",
+            "number": 2,
+            "content": "def average(values):"
+          },
+          {
+            "side": "base",
+            "number": 3,
+            "content": "    if not values:"
+          },
+          {
+            "side": "base",
+            "number": 4,
+            "content": "        return 0"
+          },
+          {
+            "side": "head",
+            "number": 3,
+            "content": "    return sum(values) / len(values)"
+          },
+          {
+            "side": "base",
+            "number": 5,
+            "content": "    return sum(values) / len(values)"
+          }
+        ],
+        "payload": {},
+        "complete": false,
+        "reason": "reviewed_change",
+        "source_locator": "provided_diff:average.py",
+        "sha256": "69eaef5914edab24627ef3388384a57561d30ab63d2a01c3843248a34557f521"
+      }
+    ],
+    "events": [
+      {
+        "sequence": 1,
+        "kind": "hypothesis",
+        "phase": "proposal",
+        "candidate": {
+          "file_path": "average.py",
+          "line_number": 3,
+          "severity": "MEDIUM",
+          "category": "BUG",
+          "title": "Removed empty-input guard",
+          "description": "Free-form text is not the final narrative.",
+          "evidence": "if not values:\nreturn sum(values) / len(values)",
+          "suggested_fix": "Restore the documented empty-input behavior.",
+          "confidence": 0.9,
+          "source": "LLM",
+          "is_deletion_related": true,
+          "hypothesis": {
+            "contract": "Empty input must return zero.",
+            "contract_provenance": [
+              {
+                "artifact_id": "diff:average.py",
+                "side": "head",
+                "start_line": 1,
+                "end_line": 1,
+                "quote": "# Contract: empty input returns zero."
+              }
+            ],
+            "trigger": "Call average([]).",
+            "impact": "The zero denominator would raise ZeroDivisionError.",
+            "introduced_by_change": "Removing the guard makes the division reachable for empty input.",
+            "changed_statement": {
+              "artifact_id": "diff:average.py",
+              "side": "head",
+              "start_line": 3,
+              "end_line": 3,
+              "quote": "return sum(values) / len(values)"
+            },
+            "supporting_evidence": [
+              {
+                "artifact_id": "diff:average.py",
+                "side": "base",
+                "start_line": 3,
+                "end_line": 4,
+                "quote": "if not values:\n        return 0"
+              }
+            ],
+            "symbol": "average",
+            "causal_mechanism": "Deleted guard permits division by an empty length.",
+            "alternatives_considered": [
+              "The supplied comment still states the empty-input contract."
+            ]
+          }
+        }
+      },
+      {
+        "sequence": 2,
+        "kind": "validation",
+        "phase": "proposal",
+        "outcome": "withheld",
+        "reason": "invalid_structure_location_or_unacquired_evidence"
+      },
+      {
+        "sequence": 3,
+        "kind": "candidate_assessment",
+        "phase": "proposal",
+        "accepted": 1,
+        "withheld": 1,
+        "semantic_correctness": "not_established",
+        "reproduction": "not_performed"
+      },
+      {
+        "sequence": 4,
+        "kind": "final_assessment",
+        "findings": [
+          {
+            "id": "bb27e00a-f54e-4d04-92fb-360b73c063ef",
+            "verification_label": "source_backed",
+            "structural_validated": true,
+            "observation_ids": [
+              "diff:average.py"
+            ]
+          }
+        ],
+        "semantic_correctness": "not_established",
+        "reproduction": "not_performed"
+      }
+    ],
+    "truncated": false,
+    "limitations": [
+      "Evidence locations and schema checks do not establish semantic correctness.",
+      "No witness execution or independent verification was performed.",
+      "Base/head revision pinning is incomplete when revision identity is null.",
+      "Revision metadata is declared; source hashes identify supplied bytes."
+    ]
+  }
+}
